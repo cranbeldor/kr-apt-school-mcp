@@ -1,7 +1,8 @@
 name: CI
 
-# Runs the registry preflight and the zero-dependency integration test suite
-# (166 checks) on every push / pull request. Stdlib only — no secrets needed.
+# Runs the registry preflight and the integration test suite (166 checks) on
+# every push / pull request. The package itself has zero third-party runtime
+# dependencies; PyYAML is installed for test tooling only (OpenAPI YAML parse).
 on:
   push:
     branches: [main]
@@ -25,6 +26,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+
+      - name: Install test tooling (PyYAML for OpenAPI YAML parsing)
+        run: python -m pip install --upgrade pyyaml
 
       - name: Registry / marketplace preflight (strict)
         run: python scripts/preflight_registry.py --strict
