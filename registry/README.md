@@ -12,8 +12,8 @@
 | 보안 하드닝(읽기 전용·입력검증·정제된 오류·레이트리밋·타임아웃·동시연결 상한) | 완료, 통합 테스트 166/166 통과 |
 | 공개 GitHub 저장소 | `https://github.com/cranbeldor/kr-apt-school-mcp` (공개, 내부 문서 제외) |
 | ODbL 1.0 공개 offer | `https://cranbeldor.github.io/kr-apt-school-mcp/odbl/osm_derived_fields.json.gz` (HTTP 200) — `/v1/sources`·ATTRIBUTION에 기재 |
-| 공식 MCP Registry `server.json` | 배포 URL 반영 완료, `preflight_registry.py --strict` FAIL 0, `mcp-publisher validate` 통과. GitHub Actions OIDC 워크플로(`.github/workflows/publish-mcp-registry.yml`)로 `io.github.cranbeldor/kr-apt-school-mcp` 게시 |
-| Glama `glama.json` / Smithery `smithery.yaml` | 저장소에 포함. Glama는 계정 가입(Google/GitHub/이메일 + CAPTCHA) 후 제출 가능. Smithery는 2026-10-31 프록시/호스팅 종료로 등록 불가 |
+| 공식 MCP Registry `server.json` | **게시 완료 — active** (`io.github.cranbeldor/kr-apt-school-mcp` 1.1.0, 2026-12-21T09:44:20Z). GitHub Actions OIDC 워크플로(`.github/workflows/publish-mcp-registry.yml`)로 게시 |
+| Glama `glama.json` / Smithery `smithery.yaml` | Glama: 2026-12-21 제출, **검토 대기**(확인 메일 수신; 승인 후 Dockerfile 제출 단계). Smithery: 2026-10-31 프록시/호스팅 종료로 등록 불가 |
 | Apify PPE `.actor/pay_per_event.json` | 선언만 포함 (Console Monetization 미설정 → 과금 없음) |
 | MCPize 유료 템플릿 | 무료 배포에는 **미포함** (유료화 승인 시 `mcpize.yaml` 별도 작성) |
 | 유료화·결제 | **미설정 (0원 · 비유료 배포)** |

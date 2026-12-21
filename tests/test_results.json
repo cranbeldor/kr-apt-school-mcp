@@ -1,26 +1,26 @@
 {
- "ran_at": "2026-12-21T09:44:01Z",
+ "ran_at": "2026-12-21T09:47:02Z",
  "passed": 166,
  "failed": 0,
  "total": 166,
  "benchmark_ms": {
   "search": {
-   "mean_ms": 0.69,
-   "p95_ms": 0.78,
-   "max_ms": 2.05
+   "mean_ms": 0.65,
+   "p95_ms": 0.68,
+   "max_ms": 0.77
   },
   "recommend": {
-   "mean_ms": 0.8,
-   "p95_ms": 0.93,
-   "max_ms": 1.96
+   "mean_ms": 0.74,
+   "p95_ms": 0.78,
+   "max_ms": 0.97
   },
   "metrics": {
    "mean_ms": 0.02,
-   "p95_ms": 0.03,
-   "max_ms": 0.08
+   "p95_ms": 0.02,
+   "max_ms": 0.06
   },
-  "index_load_ms": 302.0,
-  "details_load_ms": 646.5
+  "index_load_ms": 289.2,
+  "details_load_ms": 648.2
  },
  "results": [
   {
@@ -196,7 +196,7 @@
   {
    "test": "all warm queries < 50 ms (p95 & max)",
    "ok": true,
-   "detail": "{'search': {'mean_ms': 0.69, 'p95_ms': 0.78, 'max_ms': 2.05}, 'recommend': {'mean_ms': 0.8, 'p95_ms': 0.93, 'max_ms': 1.96}, 'metrics': {'mean_ms': 0.02, 'p95_ms': 0.03, 'max_ms': 0.08}, 'index_load_ms': 302.0, 'details_load_ms': 646.5}"
+   "detail": "{'search': {'mean_ms': 0.65, 'p95_ms': 0.68, 'max_ms': 0.77}, 'recommend': {'mean_ms': 0.74, 'p95_ms': 0.78, 'max_ms': 0.97}, 'metrics': {'mean_ms': 0.02, 'p95_ms': 0.02, 'max_ms': 0.06}, 'index_load_ms': 289.2, 'details_load_ms': 648.2}"
   },
   {
    "test": "CLI search --q 중흥 --limit 2",
@@ -276,7 +276,7 @@
   {
    "test": "server /health ready",
    "ok": true,
-   "detail": "{'ok': True, 'status': 'ok', 'product': 'kr-apt-school-mcp', 'version': '1.1.0', 'dataset_version': '1.8.0', 'data_as_of': '2026-12-20', 'complexes': 9737, 'regions': 82, 'load_ms': 222.3, 'charging': {'apify_run_detected': False, 'charging_disabled': False, 'events': {'search_complex': 'search-complex', 'get_complex_metrics': 'get-complex-metrics', 'recommend_by_budget': 'recommend-by-budget'}, 'charged_ok': 0, 'failed': 0}}"
+   "detail": "{'ok': True, 'status': 'ok', 'product': 'kr-apt-school-mcp', 'version': '1.1.0', 'dataset_version': '1.8.0', 'data_as_of': '2026-12-20', 'complexes': 9737, 'regions': 82, 'load_ms': 221.7, 'charging': {'apify_run_detected': False, 'charging_disabled': False, 'events': {'search_complex': 'search-complex', 'get_complex_metrics': 'get-complex-metrics', 'recommend_by_budget': 'recommend-by-budget'}, 'charged_ok': 0, 'failed': 0}}"
   },
   {
    "test": "GET /v1/search_complex q=중흥",
@@ -286,7 +286,7 @@
   {
    "test": "CORS header + X-Elapsed-Ms present",
    "ok": true,
-   "detail": "5.05"
+   "detail": "5.17"
   },
   {
    "test": "GET /v1/complex/bp-101",
