@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,15 +8,44 @@ version = "1.1.0"
 description = "Korean apartment · resale price · maintenance fee · school data MCP server & REST API (Seoul/Gyeonggi/Incheon, 9,737 complexes)"
 readme = "README.md"
 requires-python = ">=3.10"
-license = {text = "MIT"}
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{name = "kr-apt-school-mcp"}]
+keywords = [
+  "mcp",
+  "model-context-protocol",
+  "korea",
+  "apartment",
+  "real-estate",
+  "maintenance-fee",
+  "school",
+  "open-data",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: GIS",
+  "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+]
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/cranbeldor/kr-apt-school-mcp"
+Repository = "https://github.com/cranbeldor/kr-apt-school-mcp"
+Issues = "https://github.com/cranbeldor/kr-apt-school-mcp/issues"
+"Live MCP endpoint" = "https://kr-apt-school-mcp.onrender.com/healthz"
 
 [project.scripts]
 kr-apt-school-mcp = "kr_apt_mcp.cli:main"
 
 [tool.setuptools]
 packages = ["kr_apt_mcp"]
+include-package-data = false
 
 [tool.setuptools.package-data]
-kr_apt_mcp = ["../data/*.json", "../data/*.json.gz"]
+kr_apt_mcp = ["data/*.json", "data/*.json.gz"]

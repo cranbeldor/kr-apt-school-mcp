@@ -3,6 +3,7 @@
 [![kr-apt-school-mcp MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/cranbeldor/kr-apt-school-mcp/badges/card.svg)](https://glama.ai/mcp/servers/cranbeldor/kr-apt-school-mcp)
 [![Official MCP Registry – active](https://img.shields.io/badge/MCP%20Registry-active%20%C2%B7%20io.github.cranbeldor%2Fkr--apt--school--mcp-2f855a)](https://registry.modelcontextprotocol.io/v0/servers?search=kr-apt-school-mcp)
 [![Live MCP endpoint](https://img.shields.io/badge/MCP-kr--apt--school--mcp.onrender.com%2Fmcp-0b7285)](https://kr-apt-school-mcp.onrender.com/healthz)
+[![GitLab mirror](https://img.shields.io/badge/GitLab-mirror-FC6D26)](https://gitlab.com/cranbeldor1/kr-apt-school-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **Korean apartment · resale price · maintenance fee · school data — MCP server and REST API for Seoul, Gyeonggi, and Incheon.**
@@ -515,6 +516,7 @@ RapidAPI takes a **25% marketplace fee** (since 2025-11-15), pays out via PayPal
 **Deployment status (free, non-monetized release)**
 
 - **Public GitHub repository**: <https://github.com/cranbeldor/kr-apt-school-mcp>
+- **GitLab mirror (public)**: <https://gitlab.com/cranbeldor1/kr-apt-school-mcp> — mirrors the same `main` branch (GitHub OAuth account `cranbeldor`).
 - **Live remote MCP / REST endpoint**: <https://kr-apt-school-mcp.onrender.com/mcp> (Render free Docker web service, Singapore; health check `/healthz`). Verified: `GET /healthz` → 200, `POST /mcp` `server/discover` → 200 (MCP 2026-07-28), legacy `initialize` → 200, `tools/list` → 4 tools, `tools/call search_complex` → 200.
 - **`server.json`** carries the live URL; `python scripts/preflight_registry.py --strict` → 0 FAIL, 0 WARN; `python scripts/test_api.py` → 166/166.
 - **Official MCP Registry** (`io.github.cranbeldor/kr-apt-school-mcp`, version 1.1.0, status **active**, published 2026-12-21T09:44:20Z): published from this repository through the GitHub Actions OIDC workflow `.github/workflows/publish-mcp-registry.yml` (`mcp-publisher login github-oidc` → `mcp-publisher publish`). No stored secrets or account tokens are used. Check the entry: <https://registry.modelcontextprotocol.io/v0/servers?search=kr-apt-school-mcp>.
@@ -744,6 +746,7 @@ curl -s "http://localhost:8787/v1/recommend_by_budget?sido=인천광역시&regio
 5. **MCP 2026-07-28 무상태(Stateless) Streamable HTTP**: `POST /mcp`에서 `server/discover`, 요청별 `_meta`, `MCP-Protocol-Version`/`Mcp-Method`/`Mcp-Name` 헤더를 지원하고, 기존 `initialize` 기반 클라이언트(2025-11-25·2025-06-18·2025-03-26·2024-11-05)도 같은 엔드포인트에서 함께 지원합니다. 헬스체크는 `/healthz`(별칭 `/health`).
 6. **보안·가드**: 전부 읽기 전용, 엄격한 입력 스키마 검증, 정제된 오류 메시지(스택 트레이스 비노출), 기본 레이트리밋 120회/분·읽기 타임아웃 15초·동시연결 64·본문 64KB 상한이 켜져 있습니다.
 7. 상업 게시 전 각 공공데이터 원천의 이용허락범위(출처표시·재배포 조건)와 OSM ODbL 표시를 최종 확인하고 증빙을 보관합니다.
+8. **GitLab 공개 미러**: <https://gitlab.com/cranbeldor1/kr-apt-school-mcp> — GitHub `main`과 같은 소스(README의 `학군`·`관리비미터`·`계산해봄`·`리틀리` 링크 포함).
 
 ---
 

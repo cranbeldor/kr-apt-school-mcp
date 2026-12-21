@@ -11,5 +11,11 @@ scripts/make_review_prompt_r*.py
 **/*.pyc
 *.log
 
+# Python packaging output
+/dist/
+/build/
+*.egg-info/
+kr_apt_mcp/data/
+
 # Monetization template is intentionally not shipped in the free release
 registry/mcpize.yaml
