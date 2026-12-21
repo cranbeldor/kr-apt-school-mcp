@@ -48,11 +48,51 @@ def _load_json(path):
         return json.load(f)
 
 
+def _mini_yaml_load(text):
+    """Tiny indentation-based YAML subset loader (mappings + scalars) used when PyYAML
+    is not installed, so the zero-dependency preflight also runs on bare Python runners."""
+    def scalar(v):
+        v = v.strip()
+        if len(v) >= 2 and v[0] == v[-1] and v[0] in ("'", '"'):
+            return v[1:-1]
+        low = v.lower()
+        if low in ("true", "false"):
+            return low == "true"
+        if low in ("null", "~", ""):
+            return None
+        if re.fullmatch(r"-?\d+", v):
+            return int(v)
+        if re.fullmatch(r"-?\d+\.\d+", v):
+            return float(v)
+        return v
+
+    root = {}
+    stack = [(-1, root)]
+    for raw in text.splitlines():
+        line = raw.split(" #", 1)[0].rstrip() if not raw.lstrip().startswith("#") else ""
+        if not line.strip() or ":" not in line:
+            continue
+        indent = len(line) - len(line.lstrip(" "))
+        key, _, rest = line.strip().partition(":")
+        key = key.strip().strip("'\"")
+        rest = rest.strip()
+        while stack and indent <= stack[-1][0]:
+            stack.pop()
+        parent = stack[-1][1]
+        if rest:
+            parent[key] = scalar(rest)
+        else:
+            node = {}
+            parent[key] = node
+            stack.append((indent, node))
+    return root
+
+
 def _load_yaml(path):
     with open(path, encoding="utf-8") as f:
         text = f.read()
     if yaml is None:
-        raise RuntimeError("PyYAML is required to validate YAML manifests")
+        return text, _mini_yaml_load(text)
     return text, yaml.safe_load(text)
 
 
