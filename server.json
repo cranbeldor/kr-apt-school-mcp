@@ -7,7 +7,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://REPLACE-WITH-DEPLOYED-HOST/mcp"
+      "url": "https://kr-apt-school-mcp.onrender.com/mcp"
     }
   ],
   "_meta": {
@@ -16,9 +16,23 @@
       "readOnly": true,
       "datasetVersion": "1.8.0",
       "dataAsOf": "2026-12-20",
-      "protocols": ["2026-07-28", "2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"],
-      "transports": ["streamable-http", "stdio"],
-      "tools": ["search_complex", "get_complex_metrics", "recommend_by_budget", "list_regions"],
+      "protocols": [
+        "2026-07-28",
+        "2025-11-25",
+        "2025-06-18",
+        "2025-03-26",
+        "2024-11-05"
+      ],
+      "transports": [
+        "streamable-http",
+        "stdio"
+      ],
+      "tools": [
+        "search_complex",
+        "get_complex_metrics",
+        "recommend_by_budget",
+        "list_regions"
+      ],
       "healthEndpoint": "/healthz",
       "openapi": "/openapi.yaml",
       "llmsTxt": "/llms.txt"

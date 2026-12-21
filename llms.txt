@@ -1,5 +1,7 @@
 # kr-apt-school-mcp — Korea Apartment & School Data MCP / API (Seoul · Gyeonggi · Incheon)
 
+> Live (free, read-only): POST https://kr-apt-school-mcp.onrender.com/mcp · GET https://kr-apt-school-mcp.onrender.com/healthz · source https://github.com/cranbeldor/kr-apt-school-mcp (Render free instance: sleeps when idle, first request may take a while to wake)
+
 > Read-only MCP server and REST API over a 2026-12-20 normalized snapshot of 9,737 apartment complexes in Seoul, Gyeonggi, and Incheon (South Korea): MOLIT resale/jeonse/monthly/presale prices, K-apt common-area maintenance fees & reserve fund & parking, assigned elementary schools, nearest middle/high schools and schoolinfo advancement rates, academies (500m/1km/3km), daycare/kindergarten, subway access, living amenities, population, and transparent 0–100 percentile scores. No API keys required on a default instance. No personal data. In-process warm queries complete in ~1 ms (excluding network RTT).
 
 ## Tools (MCP) / Endpoints (REST)

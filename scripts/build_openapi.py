@@ -509,7 +509,7 @@ def main():
             "contact": {"name": "kr-apt-school-mcp", "url": "https://apify.com/"},
             "license": {"name": "MIT", "url": "https://opensource.org/licenses/MIT"},
         },
-        "servers": [{"url": "https://{host}", "description": "Replace {host} with your Apify Server Actor host (e.g. your-username--kr-apt-school-mcp.apify.actor) or your own HTTPS domain. For RapidAPI, the RapidAPI proxy URL is used instead of this server entry.", "variables": {"host": {"default": "api.example.com", "description": "Host of the deployed kr-apt-school-mcp server"}}}, {"url": "http://localhost:8787", "description": "Local development server (python -m kr_apt_mcp serve)"}],
+        "servers": [{"url": "https://{host}", "description": "Deployed kr-apt-school-mcp host. Default is the free live instance https://kr-apt-school-mcp.onrender.com (Render free tier: sleeps when idle). Substitute your own HTTPS domain or an Apify Server Actor host if self-hosting. For RapidAPI, the RapidAPI proxy URL is used instead of this server entry.", "variables": {"host": {"default": "kr-apt-school-mcp.onrender.com", "description": "Host of the deployed kr-apt-school-mcp server (live: kr-apt-school-mcp.onrender.com)"}}}, {"url": "http://localhost:8787", "description": "Local development server (python -m kr_apt_mcp serve)"}],
         "tags": [{"name": "search", "description": "Search apartment complexes"}, {"name": "metrics", "description": "Full metrics for one complex"}, {"name": "recommend", "description": "Sort complexes by budget and weights"}, {"name": "meta", "description": "Dataset metadata, sources, regions"}],
         "security": [{"RapidApiKey": []}, {"ApiKeyAuth": []}, {}],
         "paths": paths,

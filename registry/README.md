@@ -1,6 +1,6 @@
 # kr-apt-school-mcp — Registry · 마켓플레이스 등록 및 수익화 체크리스트
 
-작성 2026-12-21 (v1.1.0). 이 문서는 **사용자 확인·계정 로그인 전까지 아무것도 실제 게시하지 않은 상태**의 준비 패키지 설명서입니다.
+작성 2026-12-21 (v1.1.0). **무료·비유료 배포 상태**입니다 — 결제·유료 과금 없이 공개 저장소·무료 원격 호스팅·ODbL 1.0 공개 offer·공식 MCP Registry 게시까지 마쳤습니다.
 
 > **무료(비유료) 배포 기준**: 이 배포는 결제·유료 과금을 전혀 설정하지 않습니다. 아래 유료화(Apify Monetization·MCPize x402·RapidAPI 유료 플랜) 항목은 참고용 설계 문서이며, x402 유료 매니페스트(`mcpize.yaml`)는 패키지에 포함하지 않습니다.
 
@@ -8,13 +8,15 @@
 
 | 구분 | 상태 |
 |---|---|
-| Remote Streamable HTTP (MCP 2026-07-28 무상태 + legacy 병행) | 코드·로컬 검증 완료 (`POST /mcp`, `GET /healthz`) |
-| 보안 하드닝(읽기 전용·입력검증·정제된 오류·레이트리밋·타임아웃·동시연결 상한) | 완료, 통합 테스트 통과 |
-| 공식 MCP Registry `server.json` | 준비 완료 (배포 URL 자리표시자 `REPLACE-WITH-DEPLOYED-HOST`) |
-| Glama `glama.json` / Smithery `smithery.yaml` | 준비 완료 (GitHub 저장소 공개 여부는 미결) |
-| Apify PPE `.actor/pay_per_event.json` | 준비 완료 (Console Monetization 미설정 → 과금 안 됨) |
+| Remote Streamable HTTP (MCP 2026-07-28 무상태 + legacy 병행) | **배포됨** — `https://kr-apt-school-mcp.onrender.com/mcp` (Render 무료 Docker Web Service, 싱가포르, `/healthz` 200) |
+| 보안 하드닝(읽기 전용·입력검증·정제된 오류·레이트리밋·타임아웃·동시연결 상한) | 완료, 통합 테스트 166/166 통과 |
+| 공개 GitHub 저장소 | `https://github.com/cranbeldor/kr-apt-school-mcp` (공개, 내부 문서 제외) |
+| ODbL 1.0 공개 offer | `https://cranbeldor.github.io/kr-apt-school-mcp/odbl/osm_derived_fields.json.gz` (HTTP 200) — `/v1/sources`·ATTRIBUTION에 기재 |
+| 공식 MCP Registry `server.json` | 배포 URL 반영 완료, `preflight_registry.py --strict` FAIL 0, `mcp-publisher validate` 통과. GitHub Actions OIDC 워크플로(`.github/workflows/publish-mcp-registry.yml`)로 `io.github.cranbeldor/kr-apt-school-mcp` 게시 |
+| Glama `glama.json` / Smithery `smithery.yaml` | 저장소에 포함. Glama는 계정 가입(Google/GitHub/이메일 + CAPTCHA) 후 제출 가능. Smithery는 2026-10-31 프록시/호스팅 종료로 등록 불가 |
+| Apify PPE `.actor/pay_per_event.json` | 선언만 포함 (Console Monetization 미설정 → 과금 없음) |
 | MCPize 유료 템플릿 | 무료 배포에는 **미포함** (유료화 승인 시 `mcpize.yaml` 별도 작성) |
-| 실제 배포·등록·계정 연결·유료화 | **미실행 — 사용자 확인 후 진행** |
+| 유료화·결제 | **미설정 (0원 · 비유료 배포)** |
 
 검증 명령:
 
@@ -29,7 +31,7 @@ python scripts/preflight_registry.py --set-url https://<배포호스트>/mcp   #
 
 | 파일 | 대상 | 내용 |
 |---|---|---|
-| `server.json` | 공식 MCP Registry | `name: io.github.cranbeldor/kr-apt-school-mcp`, `version: 1.1.0`, `description` 94자, `remotes[0] = {type: streamable-http, url: https://REPLACE-WITH-DEPLOYED-HOST/mcp}`, `_meta` publisher-provided(readOnly·datasetVersion·protocols·tools) |
+| `server.json` | 공식 MCP Registry | `name: io.github.cranbeldor/kr-apt-school-mcp`, `version: 1.1.0`, `description` 94자, `remotes[0] = {type: streamable-http, url: https://kr-apt-school-mcp.onrender.com/mcp}`, `_meta` publisher-provided(readOnly·datasetVersion·protocols·tools) |
 | `glama.json` | Glama | `maintainers: ["cranbeldor"]` — 조직 소유 저장소가 아니어도 GitHub 계정으로 소유권 주장 가능 |
 | `smithery.yaml` | Smithery | `runtime: container`, `startCommand.type: http`, **모든 항목 선택(optional)** `configSchema` 4개(레이트리밋·API키·허용 Origin·동시연결) → Smithery 채점의 config schema/optional 항목 충족 |
 | `.actor/pay_per_event.json` | Apify Store | PPE 이벤트 3종 선언(`search-complex` $0.005, `get-complex-metrics` $0.01, `recommend-by-budget` $0.01). `list_regions` 무료 |

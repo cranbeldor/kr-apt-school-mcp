@@ -6,6 +6,9 @@ A self-contained, zero-dependency Python package (standard library only) that se
 
 > Built for AI agents (Claude, ChatGPT, Gemini, Cursor, n8n) and developers who need structured, English-keyed Korean housing data without parsing MOLIT, K-apt, schoolinfo, and education-office files or managing public-data API keys.
 
+> **Live, free and read-only:** `POST https://kr-apt-school-mcp.onrender.com/mcp` · `GET https://kr-apt-school-mcp.onrender.com/healthz` · source: <https://github.com/cranbeldor/kr-apt-school-mcp> · ODbL 1.0 offer: <https://cranbeldor.github.io/kr-apt-school-mcp/odbl/osm_derived_fields.json.gz>
+> The live instance runs on Render's free tier (0.1 CPU · 512 MB RAM · spins down after inactivity, so the first request after a sleep may take a while to wake). No API key, no payment, no write operations.
+
 ---
 
 ## Highlights
@@ -500,26 +503,34 @@ RapidAPI takes a **25% marketplace fee** (since 2025-11-15), pays out via PayPal
 5. Test: run once with `{"tool":"list_regions"}` → dataset + `OUTPUT` record; call `https://<host>/health` and `https://<host>/mcp`. The MCP URL is shown in the Actor's Server tab.
 6. In Store: publish as an **MCP Server** actor, categories Real Estate / Data, using this README.
 
-### Registry / marketplace registration (prepared package)
+### Registry / marketplace registration
 
-All registration files are prepared and validated locally. **Nothing is published yet** — publishing requires the operator's account login (GitHub / MCP Registry / Glama / Smithery / Apify / MCPize).
+**Deployment status (free, non-monetized release)**
+
+- **Public GitHub repository**: <https://github.com/cranbeldor/kr-apt-school-mcp>
+- **Live remote MCP / REST endpoint**: <https://kr-apt-school-mcp.onrender.com/mcp> (Render free Docker web service, Singapore; health check `/healthz`). Verified: `GET /healthz` → 200, `POST /mcp` `server/discover` → 200 (MCP 2026-07-28), legacy `initialize` → 200, `tools/list` → 4 tools, `tools/call search_complex` → 200.
+- **`server.json`** carries the live URL; `python scripts/preflight_registry.py --strict` → 0 FAIL, 0 WARN; `python scripts/test_api.py` → 166/166.
+- **Official MCP Registry** (`io.github.cranbeldor/kr-apt-school-mcp`): published from this repository through the GitHub Actions OIDC workflow `.github/workflows/publish-mcp-registry.yml` (`mcp-publisher login github-oidc` → `mcp-publisher publish`). No stored secrets or account tokens are used.
+- **Glama / Smithery**: `glama.json` and `smithery.yaml` are in the repository. Submitting to Glama's directory needs a Glama account sign-up (Google/GitHub/email + CAPTCHA) at <https://glama.ai/mcp/servers> → Add Server; Smithery's MCP proxy/hosting was shut down (Oct 31) and the site now redirects to Arcade, so there is no Smithery listing to create.
+- **Paid channels (Apify Monetization, RapidAPI paid plans, MCPize x402)**: intentionally **not enabled** in this release.
 
 ```bash
 # validate server.json, glama.json, smithery.yaml, .actor/pay_per_event.json, README/llms
 python scripts/preflight_registry.py
 
-# after deploying an HTTPS endpoint that serves POST /mcp:
+# the live URL is already set in server.json; the strict gate passes:
+python scripts/preflight_registry.py --strict
+# (re-set it if the host changes)
 python scripts/preflight_registry.py --set-url https://your-host/mcp
-python scripts/preflight_registry.py --strict      # publishing gate: fails on placeholders
 ```
 
-1. **Official MCP Registry**: install `mcp-publisher`, authenticate with GitHub (`io.github.cranbeldor/...` namespace), run `mcp-publisher publish` from this folder (reads `server.json`). A remote-only entry needs no package ownership verification, but the URL must be publicly reachable.
-2. **Glama**: push the repo to GitHub (public, `glama.json` + `Dockerfile` included) and submit via Add Server, or let Glama import the published Registry entry; claim with GitHub. For a hosted connector, submit the HTTPS `/mcp` URL.
-3. **Smithery**: connect the GitHub repo (container runtime from `smithery.yaml` + `Dockerfile`; the container listens on `$PORT` and serves `/mcp`), or `npx @smithery/cli mcp publish <https-url/mcp> -n cranbeldor/kr-apt-school-mcp`.
-4. **Apify**: `apify push` → Server on → `$0` first → after approval enable Monetization with the three events in `.actor/pay_per_event.json`.
+1. **Official MCP Registry**: run the `Publish to the Official MCP Registry` workflow on GitHub (Actions → Run workflow). It installs `mcp-publisher`, logs in with GitHub Actions OIDC (`io.github.cranbeldor/...` namespace ownership is proven from the workflow's OIDC token), validates `server.json` and publishes it.
+2. **Glama**: submit <https://github.com/cranbeldor/kr-apt-school-mcp> via Add Server (needs a Glama account), or paste the HTTPS `/mcp` URL as a hosted connector.
+3. **Smithery**: `smithery.yaml` remains for reference; Smithery's proxy/hosting was shut down on October 31, 2026, so no Smithery listing is possible.
+4. **Apify**: `apify push` → Server on → `$0` first; Monetization stays off in this release.
 5. **MCPize**: not part of this free release — the paid x402 template is intentionally excluded. Add `mcpize.yaml` at the repository root only after monetization is approved.
 
-See `registry/README.md` for the full checklist including open decisions (hosting, ODbL/OSM data publication, GitHub public vs private, operator compliance/tax notes).
+See `registry/README.md` for the full registration & monetization checklist.
 
 ### RapidAPI
 
@@ -714,14 +725,16 @@ curl -s "http://localhost:8787/v1/recommend_by_budget?sido=인천광역시&regio
 - 인천 복합단지의 HIRA 소아청소년과·약국 지표(`pediatric_clinic_dist_m`, `pediatric_clinic_1km`, `pharmacy_1km`)는 원천 HIRA 인천 커버리지가 불완전해 이 스냅샷에서 null로 처리했습니다(서울 0건률 0.1% 대비 인천 약국 41%·소아과 76%). 인천의 `life`·`infant` 점수에서는 해당 가중치를 빼고 나머지로 재계산하며, 해당 단지 응답에 `data_quality.incheon_hira_amenities` 안내가 포함됩니다.
 - 응답의 일부 범주형 값은 원문 한국어(예: `개별난방`, `혼합식`, `과밀(28명+)`, `남학교`)이며 `/v1/meta`의 `enum_dictionary`에서 영문 의미를 확인할 수 있습니다.
 
-### 배포 순서
+### 배포 현황 (무료·비유료 배포)
 
-1. Apify 계정 로그인 → 이 폴더에서 `apify push` → Console에서 Server(멀티테넌트)·Memory 1024MB(최소 512MB)·필요 시 Monetization 이벤트 설정(`.actor/pay_per_event.json`의 `search-complex`/`get-complex-metrics`/`recommend-by-budget`) → 먼저 `$0`로 게시해 수요 확인. `odbl/` 폴더를 공개 URL에 올리고 주소를 ATTRIBUTION·`/v1/sources`에 기재합니다.
-2. RapidAPI Provider Hub → `openapi.yaml` Import → Base URL을 운영 서버 주소로 설정 → 플랜(Free/Pro/Ultra/Mega) 등록 → PayPal 정산 연결. 백엔드에는 `KR_APT_MCP_RAPIDAPI_PROXY_SECRET`을 설정해 RapidAPI 프록시 시크릿 헤더를 검증합니다.
-3. 공식 MCP Registry·Glama·Smithery 등록 패키지가 준비되어 있습니다(`server.json`, `glama.json`, `smithery.yaml`; 무료 배포이므로 유료화 템플릿 제외). 실제 배포 URL이 정해지면 `python scripts/preflight_registry.py --set-url https://<host>/mcp` → `--strict` 통과 후 각 플랫폼에 로그인해 게시합니다. 상세 체크리스트는 `registry/README.md`. **게시·유료화는 운영자 확인 후에만 진행합니다.**
-4. 상업 게시 전 각 공공데이터 원천의 이용허락범위(출처표시·재배포 조건)와 OSM ODbL 표시를 최종 확인하고 증빙을 보관합니다.
-5. **MCP 2026-07-28 무상태(Stateless) Streamable HTTP**: `POST /mcp`에서 `server/discover`, 요청별 `_meta`, `MCP-Protocol-Version`/`Mcp-Method`/`Mcp-Name` 헤더를 지원하고, 기존 `initialize` 기반 클라이언트(2025-11-25·2025-06-18·2025-03-26·2024-11-05)도 같은 엔드포인트에서 함께 지원합니다. 헬스체크는 `/healthz`(별칭 `/health`).
-6. **보안·가드**: 전부 읽기 전용, 엄격한 입력 스키마 검증, 정제된 오류 메시지(스택 트레이스 비노출), 기본 레이트리밋 120회/분·읽기 타임아웃 15초·동시연결 64·본문 64KB 상한이 켜져 있습니다.
+1. **원격 배포 완료**: Render 무료 Docker Web Service(싱가포르, `/healthz`) — `https://kr-apt-school-mcp.onrender.com/mcp` · `GET /healthz`. 무료 인스턴스라 유휴 시 sleep되며, 첫 요청은 재기동에 시간이 걸릴 수 있습니다.
+2. **ODbL 1.0 공개 offer**: `https://cranbeldor.github.io/kr-apt-school-mcp/odbl/osm_derived_fields.json.gz` — `ATTRIBUTION.md`, `data/sources.json`, `/v1/sources`(`odbl_offer_url`)에 기재.
+3. **공식 MCP Registry**: `server.json`에 실제 URL 반영, `python scripts/preflight_registry.py --strict` FAIL 0, `mcp-publisher validate` 통과. GitHub Actions OIDC 워크플로(`.github/workflows/publish-mcp-registry.yml`)로 `io.github.cranbeldor/kr-apt-school-mcp` 게시.
+4. **Glama·Smithery**: `glama.json`은 계정 가입(Google/GitHub/이메일 + CAPTCHA) 후 Glama Add Server에서 제출할 수 있습니다. Smithery는 2026-10-31 프록시/호스팅 종료로 등록 불가합니다.
+5. **Apify·RapidAPI·MCPize(유료 단계)**: 이 무료 배포에서는 Monetization·유료 플랜을 켜지 않았고, MCPize x402 유료 매니페스트는 포함하지 않았습니다. `apify push`/RapidAPI Import는 계정 로그인 후 선택 사항입니다.
+6. **MCP 2026-07-28 무상태(Stateless) Streamable HTTP**: `POST /mcp`에서 `server/discover`, 요청별 `_meta`, `MCP-Protocol-Version`/`Mcp-Method`/`Mcp-Name` 헤더를 지원하고, 기존 `initialize` 기반 클라이언트(2025-11-25·2025-06-18·2025-03-26·2024-11-05)도 같은 엔드포인트에서 함께 지원합니다. 헬스체크는 `/healthz`(별칭 `/health`).
+7. **보안·가드**: 전부 읽기 전용, 엄격한 입력 스키마 검증, 정제된 오류 메시지(스택 트레이스 비노출), 기본 레이트리밋 120회/분·읽기 타임아웃 15초·동시연결 64·본문 64KB 상한이 켜져 있습니다.
+8. 상업 게시 전 각 공공데이터 원천의 이용허락범위(출처표시·재배포 조건)와 OSM ODbL 표시를 최종 확인하고 증빙을 보관합니다.
 
 ---
 

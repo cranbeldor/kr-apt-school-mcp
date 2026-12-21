@@ -1,26 +1,26 @@
 {
- "ran_at": "2026-12-21T08:54:19Z",
+ "ran_at": "2026-12-21T09:44:01Z",
  "passed": 166,
  "failed": 0,
  "total": 166,
  "benchmark_ms": {
   "search": {
-   "mean_ms": 0.73,
-   "p95_ms": 1.16,
-   "max_ms": 2.11
+   "mean_ms": 0.69,
+   "p95_ms": 0.78,
+   "max_ms": 2.05
   },
   "recommend": {
-   "mean_ms": 0.91,
-   "p95_ms": 1.95,
-   "max_ms": 3.8
+   "mean_ms": 0.8,
+   "p95_ms": 0.93,
+   "max_ms": 1.96
   },
   "metrics": {
    "mean_ms": 0.02,
-   "p95_ms": 0.05,
+   "p95_ms": 0.03,
    "max_ms": 0.08
   },
-  "index_load_ms": 259.9,
-  "details_load_ms": 603.8
+  "index_load_ms": 302.0,
+  "details_load_ms": 646.5
  },
  "results": [
   {
@@ -196,7 +196,7 @@
   {
    "test": "all warm queries < 50 ms (p95 & max)",
    "ok": true,
-   "detail": "{'search': {'mean_ms': 0.73, 'p95_ms': 1.16, 'max_ms': 2.11}, 'recommend': {'mean_ms': 0.91, 'p95_ms': 1.95, 'max_ms': 3.8}, 'metrics': {'mean_ms': 0.02, 'p95_ms': 0.05, 'max_ms': 0.08}, 'index_load_ms': 259.9, 'details_load_ms': 603.8}"
+   "detail": "{'search': {'mean_ms': 0.69, 'p95_ms': 0.78, 'max_ms': 2.05}, 'recommend': {'mean_ms': 0.8, 'p95_ms': 0.93, 'max_ms': 1.96}, 'metrics': {'mean_ms': 0.02, 'p95_ms': 0.03, 'max_ms': 0.08}, 'index_load_ms': 302.0, 'details_load_ms': 646.5}"
   },
   {
    "test": "CLI search --q 중흥 --limit 2",
@@ -276,7 +276,7 @@
   {
    "test": "server /health ready",
    "ok": true,
-   "detail": "{'ok': True, 'status': 'ok', 'product': 'kr-apt-school-mcp', 'version': '1.1.0', 'dataset_version': '1.8.0', 'data_as_of': '2026-12-20', 'complexes': 9737, 'regions': 82, 'load_ms': 231.2, 'charging': {'apify_run_detected': False, 'charging_disabled': False, 'events': {'search_complex': 'search-complex', 'get_complex_metrics': 'get-complex-metrics', 'recommend_by_budget': 'recommend-by-budget'}, 'charged_ok': 0, 'failed': 0}}"
+   "detail": "{'ok': True, 'status': 'ok', 'product': 'kr-apt-school-mcp', 'version': '1.1.0', 'dataset_version': '1.8.0', 'data_as_of': '2026-12-20', 'complexes': 9737, 'regions': 82, 'load_ms': 222.3, 'charging': {'apify_run_detected': False, 'charging_disabled': False, 'events': {'search_complex': 'search-complex', 'get_complex_metrics': 'get-complex-metrics', 'recommend_by_budget': 'recommend-by-budget'}, 'charged_ok': 0, 'failed': 0}}"
   },
   {
    "test": "GET /v1/search_complex q=중흥",
@@ -286,7 +286,7 @@
   {
    "test": "CORS header + X-Elapsed-Ms present",
    "ok": true,
-   "detail": "6.42"
+   "detail": "5.05"
   },
   {
    "test": "GET /v1/complex/bp-101",
@@ -321,7 +321,7 @@
   {
    "test": "GET /openapi.yaml served (OpenAPI 3.0)",
    "ok": true,
-   "detail": "91853"
+   "detail": "92496"
   },
   {
    "test": "POST /mcp initialize (JSON response)",
@@ -819,24 +819,19 @@
    "detail": "200"
   },
   {
-   "test": "registry preflight: 0 FAIL on the repo package",
+   "test": "registry preflight: 0 FAIL, 0 WARN on the repo package",
+   "ok": true,
+   "detail": "[[], []]"
+  },
+  {
+   "test": "registry preflight --strict passes (no placeholders remain)",
    "ok": true,
    "detail": "[]"
   },
   {
-   "test": "registry preflight: only the 2 intentional placeholders warn (deploy URL, MCPize wallet)",
+   "test": "server.json remote is streamable-http, deployed https /mcp URL, namespace io.github.cranbeldor",
    "ok": true,
-   "detail": "['remote URL is the deployed host (not a placeholder)', 'mcpize.yaml pricing recipient wallet set']"
-  },
-  {
-   "test": "registry preflight --strict blocks publishing while placeholders remain",
-   "ok": true,
-   "detail": "['remote URL is the deployed host (not a placeholder)', 'mcpize.yaml pricing recipient wallet set']"
-  },
-  {
-   "test": "server.json remote is streamable-http and namespace is io.github.cranbeldor",
-   "ok": true,
-   "detail": ""
+   "detail": "https://kr-apt-school-mcp.onrender.com/mcp"
   },
   {
    "test": "OpenAPI 1.1.0 documents /healthz and 408/413/415/503 responses",
@@ -844,9 +839,14 @@
    "detail": "1.1.0"
   },
   {
-   "test": "preflight --set-url writes the deployed URL and clears the URL warning",
+   "test": "free release ships no paid x402 MCPize template (preflight notes it as optional)",
    "ok": true,
-   "detail": "['mcpize.yaml pricing recipient wallet set']"
+   "detail": ""
+  },
+  {
+   "test": "preflight --set-url writes the URL on a temp copy (0 FAIL, 0 WARN)",
+   "ok": true,
+   "detail": "([], [])"
   },
   {
    "test": "preflight --set-url rejects non-https URLs",
