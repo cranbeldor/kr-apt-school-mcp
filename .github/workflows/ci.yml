@@ -1,0 +1,33 @@
+name: CI
+
+# Runs the registry preflight and the zero-dependency integration test suite
+# (166 checks) on every push / pull request. Stdlib only — no secrets needed.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Registry / marketplace preflight (strict)
+        run: python scripts/preflight_registry.py --strict
+
+      - name: Integration tests (166 checks)
+        run: python scripts/test_api.py
