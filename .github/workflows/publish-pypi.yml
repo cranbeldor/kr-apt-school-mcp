@@ -1,0 +1,60 @@
+name: Publish to PyPI
+
+# Manual trigger only. Uses PyPI Trusted Publishing (GitHub Actions OIDC) — no
+# API token or password is stored in the repository.
+#
+# One-time setup on PyPI (after the PyPI account exists, 2FA enabled):
+#   Publishing → Add a new pending publisher → GitHub
+#     PyPI Project Name : kr-apt-school-mcp
+#     Owner             : cranbeldor
+#     Repository name   : kr-apt-school-mcp
+#     Workflow name     : publish-pypi.yml
+#     Environment name  : pypi
+# Then run this workflow from Actions → "Publish to PyPI" → Run workflow.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build tooling
+        run: python -m pip install --upgrade build twine
+
+      - name: Build sdist + wheel (data snapshot bundled) and run twine check
+        run: python scripts/build_pypi.py --clean
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/kr-apt-school-mcp/
+    permissions:
+      id-token: write
+    steps:
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+      - name: Publish to PyPI (Trusted Publishing)
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist/
