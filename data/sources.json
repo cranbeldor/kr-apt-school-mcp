@@ -1,0 +1,122 @@
+{
+ "sources": [
+  {
+   "id": "kapt",
+   "name": "K-apt 공동주택관리정보시스템 / 국토교통부 공용관리비 정보",
+   "provider": "국토교통부 · 한국부동산원",
+   "used_for": "단지 기본정보(세대수·준공연도·동수·층수·난방·복도·관리방식·승강기·주차면수) 및 공용관리비·장기수선충당금",
+   "license": "공공데이터포털(data.go.kr) 공개 데이터 — 출처표시. 상업적 재배포 전 각 데이터셋 이용허락범위 확인 필요.",
+   "url": "https://www.data.go.kr/data/15057937/openapi.do",
+   "as_of": "2026-12"
+  },
+  {
+   "id": "molit_trade",
+   "name": "국토교통부 실거래가 공개시스템 (매매·전월세·분양권)",
+   "provider": "국토교통부",
+   "used_for": "최근 1년 매매·전월세·분양권 전매 실거래. 매매 3개월 중위(2026-10~12)·3.3㎡당 실거래가·전세가율·전월세 보증금/월세",
+   "license": "공공데이터포털 공개 데이터 — 출처표시.",
+   "url": "https://rt.molit.go.kr/",
+   "as_of": "2026-12-20"
+  },
+  {
+   "id": "applyhome",
+   "name": "한국부동산원 청약홈 APT 분양정보 · 입주자모집공고",
+   "provider": "한국부동산원",
+   "used_for": "입주예정월·입주 전 단지 목록·공급세대수 보강",
+   "license": "공공데이터포털 공개 데이터 — 출처표시.",
+   "url": "https://www.applyhome.co.kr/",
+   "as_of": "2026-12"
+  },
+  {
+   "id": "school_zone",
+   "name": "한국교육시설안전원 초등학교 통학구역·학교-학구도 연계정보·초중등학교 위치",
+   "provider": "한국교육시설안전원",
+   "used_for": "배정 초등학교(통학구역)·배정초 거리·최근접 초·중·고등학교 위치/거리",
+   "license": "이용허락범위 제한 없음(공공데이터포털 안내 기준)",
+   "url": "https://www.data.go.kr/",
+   "as_of": "2026-10-01"
+  },
+  {
+   "id": "schoolinfo",
+   "name": "학교알리미 공개용 데이터 · 졸업생의 진로 현황",
+   "provider": "한국교육학술정보원(KERIS) · 교육부",
+   "used_for": "학급당 학생 수·교원 1인당 학생 수·과밀학급·초등돌봄교실·학교폭력 예방교육 실적·중학교 특목/자율고 진학률·고교 4년제 진학 비중",
+   "license": "공공누리 제1유형(출처표시) — 상업적 이용 가능",
+   "url": "https://www.schoolinfo.go.kr/",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "edu_office",
+   "name": "인천광역시교육청 학교현황 · 경기도교육청 유초중등 교육통계 · 서울 열린데이터광장 학교 기본정보 · 유치원 현황",
+   "provider": "인천광역시교육청 · 경기도교육청 · 서울특별시교육청",
+   "used_for": "학교별 학생·학급·교원 수, 남녀공학, 고교 유형, 유치원 원아 수",
+   "license": "공공누리 제1유형(출처표시) 또는 각 포털 공개 조건 — 출처표시.",
+   "url": "https://data.go.kr/",
+   "as_of": "2026-04-01"
+  },
+  {
+   "id": "academy",
+   "name": "소상공인시장진흥공단 상가(상권)정보 + 인천·경기·서울 교육청 학원 명부",
+   "provider": "소상공인시장진흥공단 · 인천광역시교육청 · 경기도교육청",
+   "used_for": "반경 500m·1km·3km 학원·교습소 수(교과/예체능), 교습비·정원·교습분야, 독서실·스터디카페 수",
+   "license": "상권정보: 이용허락 제한 없음(공공데이터포털 안내 기준). 교육청 학원 명부: 각 교육청 공개 조건 — 출처표시.",
+   "url": "https://www.data.go.kr/",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "daycare",
+   "name": "전국어린이집표준데이터",
+   "provider": "교육부 · 한국사회보장정보원",
+   "used_for": "반경 500m·1km 어린이집 수·정원·유형(국공립/민간/가정)",
+   "license": "공공누리 제1유형(출처표시) — 상업적 이용 가능",
+   "url": "https://www.data.go.kr/data/15013108/standard.do",
+   "as_of": "2026-09"
+  },
+  {
+   "id": "kinder",
+   "name": "유치원알리미 정보공시지표(원비현황) · 유치원 현황",
+   "provider": "교육부 · 한국교육학술정보원",
+   "used_for": "반경 500m·1km 유치원 수·원아 수·시군구 평균 원비(사립 만3·4세)",
+   "license": "공공누리 제1유형(출처표시) — 출처표시.",
+   "url": "https://e-childschoolinfo.moe.go.kr/",
+   "as_of": "2026-10-01"
+  },
+  {
+   "id": "hira",
+   "name": "건강보험심사평가원 전국 병의원 및 약국 현황",
+   "provider": "건강보험심사평가원",
+   "used_for": "최근접 병원·소아청소년과 거리, 반경 1km 소아청소년과·약국 수",
+   "license": "공공저작물 출처표시(공공누리 제1유형)",
+   "url": "https://www.data.go.kr/data/15051059/fileData.do",
+   "as_of": "2026-09-30"
+  },
+  {
+   "id": "mois",
+   "name": "행정안전부 주민등록인구통계",
+   "provider": "행정안전부",
+   "used_for": "행정동 인구·학령인구·연령별 비율",
+   "license": "공공누리 제1유형(출처표시)",
+   "url": "https://jumin.mois.go.kr/",
+   "as_of": "2026-11"
+  },
+  {
+   "id": "osm",
+   "name": "OpenStreetMap 기여자 (지하철역·노선·공원·도서관·대형마트·마트/편의점·도로)",
+   "provider": "© OpenStreetMap contributors",
+   "used_for": "지하철역·노선·도보 추정, 공원·도서관·대형마트 거리, 도서관·마트/편의점 반경 개수, 통학길 큰길 교차 추정, 일부 단지의 동 단위 근사 좌표(ODbL 1.0). ※ 학교 거리(elem/mid/high)는 학교위치 공시(한국교육시설안전원), 소아청소년과·약국 수는 심평원, 학원·독서실은 상가·교육청 자료입니다.",
+   "license": "ODbL 1.0 (Open Database License) — © OpenStreetMap contributors · https://www.openstreetmap.org/copyright",
+   "url": "https://www.openstreetmap.org/copyright",
+   "as_of": "2026-12"
+  },
+  {
+   "id": "derived",
+   "name": "kr-apt-school-mcp 파생 지표(백분위 점수·가격 환산 참고가·전세가율)",
+   "provider": "kr-apt-school-mcp",
+   "used_for": "5축 백분위 점수, 나이별 가중 점수, 84㎡ 환산 참고가, 전세가율",
+   "license": "파생 지표는 원천별 라이선스(공공데이터 출처표시 / OSM ODbL 1.0)를 승계합니다.",
+   "url": "",
+   "as_of": "2026-12-20"
+  }
+ ],
+ "generated_at": "2026-12-20T11:41:16Z"
+}

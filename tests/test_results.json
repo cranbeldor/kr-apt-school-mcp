@@ -1,0 +1,857 @@
+{
+ "ran_at": "2026-12-21T08:54:19Z",
+ "passed": 166,
+ "failed": 0,
+ "total": 166,
+ "benchmark_ms": {
+  "search": {
+   "mean_ms": 0.73,
+   "p95_ms": 1.16,
+   "max_ms": 2.11
+  },
+  "recommend": {
+   "mean_ms": 0.91,
+   "p95_ms": 1.95,
+   "max_ms": 3.8
+  },
+  "metrics": {
+   "mean_ms": 0.02,
+   "p95_ms": 0.05,
+   "max_ms": 0.08
+  },
+  "index_load_ms": 259.9,
+  "details_load_ms": 603.8
+ },
+ "results": [
+  {
+   "test": "dataset loads 9,737 complexes",
+   "ok": true,
+   "detail": "9737"
+  },
+  {
+   "test": "82 regions",
+   "ok": true,
+   "detail": "82"
+  },
+  {
+   "test": "dataset version 1.8.0 / as of 2026-12-20",
+   "ok": true,
+   "detail": "('1.8.0', '2026-12-20')"
+  },
+  {
+   "test": "no personal data marker",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "attribution includes MOLIT/K-apt/schoolinfo/OSM",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "no phone/email patterns in 2,000 sampled summary records",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "test": "summary scoring counts match source site v1.8.0 (5-axis 9,299)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "details load 9,737 records",
+   "ok": true,
+   "detail": "9737"
+  },
+  {
+   "test": "every summary has a detail key",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "Q1 search_complex(q=중흥) finds 42 and includes 검단중흥S-클래스에듀파크 (paginated 25+17)",
+   "ok": true,
+   "detail": "total=42"
+  },
+  {
+   "test": "Q1 pagination fields (limit 25 max, has_more)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "Q2 search_complex(region=부평구, budget_max_eok=5, sort=balance) returns sorted matches",
+   "ok": true,
+   "detail": "total=111 top=[('부개주공3단지', 4.279, 71), ('갈산주공1단지', 4.0224, 69), ('부개주공5단지', 4.866, 68)]"
+  },
+  {
+   "test": "Q3 get_complex_metrics(id=bp-101) 더샵부평센트럴시티 core metrics",
+   "ok": true,
+   "detail": "('더샵부평센트럴시티', 4.69, 72532)"
+  },
+  {
+   "test": "Q3 includes scores and source meta",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "Q3 monthly series has 12 month labels + latest_sale_ym derived",
+   "ok": true,
+   "detail": "({'month': '2026-01', 'price_per_pyeong_10k_krw': 2763}, '2026-12')"
+  },
+  {
+   "test": "Q3 renamed students_per_teacher + readable maintenance breakdown",
+   "ok": true,
+   "detail": "['labor_krw', 'office_supplies_krw', 'taxes_and_dues_krw', 'uniforms_krw', 'vehicle_maintenance_krw', 'other_krw', 'cleaning_krw', 'security_guard_krw', 'disinfection_krw', 'elevator_krw']"
+  },
+  {
+   "test": "Q3 school notes + road_address present",
+   "ok": true,
+   "detail": "인천광역시 부평구 열우물로 90"
+  },
+  {
+   "test": "Q3 Incheon HIRA pediatric/pharmacy indicators null + data_quality flag",
+   "ok": true,
+   "detail": "{'incheon_hira_amenities': 'pediatric_clinic_dist_m, pediatric_clinic_1km and pharmacy_1km are null for Incheon complexes because source HIRA coverage for Incheon is incomplete in this snapshot; they are excluded from the life/infant scores for Incheon.'}"
+  },
+  {
+   "test": "Q3 all Incheon summary records null HIRA pediatric/pharmacy",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "test": "Q3 Seoul/Gyeonggi retain HIRA pediatric/pharmacy indicators",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "Q4 get_complex_metrics(kapt_code=A44080402) -> 동진맨션",
+   "ok": true,
+   "detail": "동진맨션"
+  },
+  {
+   "test": "Q5 recommend_by_budget(인천, 5억, elem, school_weight=0.5) -> 589 candidates, sorted top 10 (order + score_breakdown)",
+   "ok": true,
+   "detail": "total=589 finals=[89, 87, 85, 84, 83]"
+  },
+  {
+   "test": "Q5 weights_used exposes readable field names (not internal codes)",
+   "ok": true,
+   "detail": "['assigned_elem_dist_m', 'assigned_elem_per_class', 'academy_3km', 'academy_course_3km', 'library_dist_m', 'park_dist_m', 'daycare_1km']"
+  },
+  {
+   "test": "Q5b recommend filters min_households/built_after reduce candidates & report filtered_out",
+   "ok": true,
+   "detail": "(115, {'coord_approx': 38, 'no_price': 403, 'over_budget': 256, 'filtered_out': 476, 'insufficient_data': 1})"
+  },
+  {
+   "test": "Q6 recommend_by_budget(서울, 10억, high) -> 572 candidates, 5 sorted results",
+   "ok": true,
+   "detail": "572"
+  },
+  {
+   "test": "Q6b custom axis weights works",
+   "ok": true,
+   "detail": "{'axes': {'school': 0.5, 'transit': 0.3, 'housing': 0.2}, 'normalized': {'school': 0.5, 'transit': 0.3, 'housing': 0.2}}"
+  },
+  {
+   "test": "limit caps (search 25, recommend 20) and offset caps (250, 100) enforced",
+   "ok": true,
+   "detail": "['INVALID_ARGUMENT', 'INVALID_ARGUMENT', 'INVALID_ARGUMENT', 'INVALID_ARGUMENT']"
+  },
+  {
+   "test": "Q7 list_regions(인천광역시) -> 10 regions incl. 부평구 216",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "Q7b cards carry data_quality flag for Incheon only",
+   "ok": true,
+   "detail": "('bp-101', 'gA42084906')"
+  },
+  {
+   "test": "recommend plan-profile counts match site v1.8.0 documented figures (6 combos)",
+   "ok": true,
+   "detail": "[(9299, 9299), (571, 571), (2397, 2397), (586, 586), (107, 107), (3065, 3065)]"
+  },
+  {
+   "test": "NOT_FOUND 404 for unknown complex",
+   "ok": true,
+   "detail": "('NOT_FOUND', 404)"
+  },
+  {
+   "test": "INVALID_ARGUMENT 400 for bad budget/sort/sido/profile/missing",
+   "ok": true,
+   "detail": "{'not_found': ('NOT_FOUND', 404), 'bad_budget': ('INVALID_ARGUMENT', 400), 'bad_sort': ('INVALID_ARGUMENT', 400), 'missing_arg': ('INVALID_ARGUMENT', 400), 'ambiguous': ('AMBIGUOUS_MATCH', 400, 10), 'bad_sido': ('INVALID_ARGUMENT', 400), 'bad_profile': ('INVALID_ARGUMENT', 400), 'unknown_tool': ('UNKNOWN_TOOL', 400)}"
+  },
+  {
+   "test": "AMBIGUOUS_MATCH lists candidate ids",
+   "ok": true,
+   "detail": "('AMBIGUOUS_MATCH', 400, 10)"
+  },
+  {
+   "test": "UNKNOWN_TOOL error from dispatcher",
+   "ok": true,
+   "detail": "('UNKNOWN_TOOL', 400)"
+  },
+  {
+   "test": "all warm queries < 50 ms (p95 & max)",
+   "ok": true,
+   "detail": "{'search': {'mean_ms': 0.73, 'p95_ms': 1.16, 'max_ms': 2.11}, 'recommend': {'mean_ms': 0.91, 'p95_ms': 1.95, 'max_ms': 3.8}, 'metrics': {'mean_ms': 0.02, 'p95_ms': 0.05, 'max_ms': 0.08}, 'index_load_ms': 259.9, 'details_load_ms': 603.8}"
+  },
+  {
+   "test": "CLI search --q 중흥 --limit 2",
+   "ok": true,
+   "detail": "(0, '')"
+  },
+  {
+   "test": "CLI metrics --id bp-101",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "CLI recommend --budget 5 --sido 인천광역시 --profile elem --school-weight 0.5",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "CLI regions --sido 경기도",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "CLI returns JSON error with exit code 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "MCP initialize returns serverInfo & tools capability",
+   "ok": true,
+   "detail": "{'name': 'kr-apt-school-mcp', 'version': '1.1.0'}"
+  },
+  {
+   "test": "MCP tools/list exposes 4 tools with inputSchema + outputSchema",
+   "ok": true,
+   "detail": "['search_complex', 'get_complex_metrics', 'recommend_by_budget', 'list_regions']"
+  },
+  {
+   "test": "MCP tools/call search_complex returns isError=false + JSON text + structuredContent",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "MCP tools/call get_complex_metrics",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "MCP tools/call recommend_by_budget",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "MCP tools/call list_regions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "MCP tools/call error returns isError=true, text error, no structuredContent (outputSchema-safe)",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "test": "MCP unknown tool -> JSON-RPC error -32602",
+   "ok": true,
+   "detail": "{'code': -32602, 'message': 'Unknown tool: no_such_tool. Available: search_complex, get_complex_metrics, recommend_by_budget, list_regions'}"
+  },
+  {
+   "test": "MCP ping",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "MCP resources/read kr-apt://meta",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "server /health ready",
+   "ok": true,
+   "detail": "{'ok': True, 'status': 'ok', 'product': 'kr-apt-school-mcp', 'version': '1.1.0', 'dataset_version': '1.8.0', 'data_as_of': '2026-12-20', 'complexes': 9737, 'regions': 82, 'load_ms': 231.2, 'charging': {'apify_run_detected': False, 'charging_disabled': False, 'events': {'search_complex': 'search-complex', 'get_complex_metrics': 'get-complex-metrics', 'recommend_by_budget': 'recommend-by-budget'}, 'charged_ok': 0, 'failed': 0}}"
+  },
+  {
+   "test": "GET /v1/search_complex q=중흥",
+   "ok": true,
+   "detail": "42"
+  },
+  {
+   "test": "CORS header + X-Elapsed-Ms present",
+   "ok": true,
+   "detail": "6.42"
+  },
+  {
+   "test": "GET /v1/complex/bp-101",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "POST /v1/recommend_by_budget (string numbers accepted)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "GET /v1/regions? sido=서울특별시 -> 25",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "GET /v1/meta public metadata",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "GET bad sort -> HTTP 400 JSON error",
+   "ok": true,
+   "detail": "400"
+  },
+  {
+   "test": "GET unknown complex -> HTTP 404 JSON error",
+   "ok": true,
+   "detail": "404"
+  },
+  {
+   "test": "GET /openapi.yaml served (OpenAPI 3.0)",
+   "ok": true,
+   "detail": "91853"
+  },
+  {
+   "test": "POST /mcp initialize (JSON response)",
+   "ok": true,
+   "detail": "2025-03-26"
+  },
+  {
+   "test": "POST /mcp tools/call search_complex",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "GET limit > 25 rejected (anti-dump cap)",
+   "ok": true,
+   "detail": "400"
+  },
+  {
+   "test": "POST /mcp rejects cross-origin Origin (DNS rebinding protection)",
+   "ok": true,
+   "detail": "403"
+  },
+  {
+   "test": "POST /mcp accepts same-host Origin",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "test": "GET /mcp without SSE Accept returns 405",
+   "ok": true,
+   "detail": "405"
+  },
+  {
+   "test": "DELETE /mcp returns 204 (stateless session termination)",
+   "ok": true,
+   "detail": "204"
+  },
+  {
+   "test": "/health exposes charging stats",
+   "ok": true,
+   "detail": "{'apify_run_detected': False, 'charging_disabled': False, 'events': {'search_complex': 'search-complex', 'get_complex_metrics': 'get-complex-metrics', 'recommend_by_budget': 'recommend-by-budget'}, 'charged_ok': 0, 'failed': 0}"
+  },
+  {
+   "test": "auth server rejects missing credentials (401)",
+   "ok": true,
+   "detail": "401"
+  },
+  {
+   "test": "arbitrary x-rapidapi-key does NOT bypass auth",
+   "ok": true,
+   "detail": "401"
+  },
+  {
+   "test": "valid x-api-key succeeds",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "test": "valid X-RapidAPI-Proxy-Secret succeeds",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "test": "wrong X-RapidAPI-Proxy-Secret rejected",
+   "ok": true,
+   "detail": "401"
+  },
+  {
+   "test": "RapidAPI per-user daily quota blocks after cap (429)",
+   "ok": true,
+   "detail": "(200, 200, 429)"
+  },
+  {
+   "test": "RapidAPI daily quota is per user (bob unaffected)",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "test": "Legacy MCP HTTP+SSE /sse + /messages round-trip",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "test": "main.py --args recommend_by_budget works",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "main.py stdin input works",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "main.py invalid id returns ok=false exit 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "OpenAPI is 3.0.x with all required paths & methods",
+   "ok": true,
+   "detail": "['/health', '/healthz', '/v1/meta', '/v1/sources', '/v1/regions', '/v1/search_complex', '/v1/complex/{id}', '/v1/get_complex_metrics', '/v1/recommend_by_budget']"
+  },
+  {
+   "test": "OpenAPI component schemas present",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "OpenAPI includes RapidAPI header security + server variables",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "/healthz ready (alias of /health)",
+   "ok": true,
+   "detail": "1.1.0"
+  },
+  {
+   "test": "security headers + Server banner without Python version + default rate-limit headers",
+   "ok": true,
+   "detail": "('kr-apt-school-mcp/1.1.0', '120')"
+  },
+  {
+   "test": "modern server/discover: resultType=complete, supportedVersions[0]=2026-07-28, capabilities, _meta.serverInfo, ttlMs/cacheScope",
+   "ok": true,
+   "detail": "['2026-07-28', '2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05']"
+  },
+  {
+   "test": "modern responses never issue Mcp-Session-Id",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "test": "modern tools/list: 4 tools, resultType, ttlMs, all readOnlyHint=true, additionalProperties=false",
+   "ok": true,
+   "detail": "['search_complex', 'get_complex_metrics', 'recommend_by_budget', 'list_regions']"
+  },
+  {
+   "test": "modern tools/call search_complex: resultType complete, serverInfo, isError=false, total 42",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "test": "modern tools/call get_complex_metrics",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "test": "modern tools/call recommend_by_budget",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "test": "modern tools/call error -> isError true + resultType complete, no structuredContent",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "test": "modern resources/list: 2 resources + resultType + ttlMs",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "modern resources/read kr-apt://meta (+Mcp-Name) -> complete + ttlMs",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "test": "modern resources/read not found -> -32602 (2026-07-28 change)",
+   "ok": true,
+   "detail": "{'code': -32602, 'message': 'Resource not found: kr-apt://nope'}"
+  },
+  {
+   "test": "modern notification -> 202 Accepted with empty body",
+   "ok": true,
+   "detail": "(202, None)"
+  },
+  {
+   "test": "modern ping (removed in 2026-07-28) -> HTTP 404 + -32601",
+   "ok": true,
+   "detail": "(404, {'code': -32601, 'message': 'Method not found: ping'})"
+  },
+  {
+   "test": "modern initialize (removed in 2026-07-28) -> HTTP 404 + -32601",
+   "ok": true,
+   "detail": "(404, {'code': -32601, 'message': 'Method not found: initialize'})"
+  },
+  {
+   "test": "modern JSON-RPC batch rejected (400 HeaderMismatch/-32020)",
+   "ok": true,
+   "detail": "(400, {'code': -32020, 'message': 'HeaderMismatch: batch requests are not supported with MCP-Protocol-Version headers.'})"
+  },
+  {
+   "test": "missing MCP-Protocol-Version header -> 400 -32020",
+   "ok": true,
+   "detail": "(400, {'code': -32020, 'message': 'HeaderMismatch: missing MCP-Protocol-Version header.'})"
+  },
+  {
+   "test": "missing Mcp-Method header -> 400 -32020",
+   "ok": true,
+   "detail": "(400, {'code': -32020, 'message': 'HeaderMismatch: missing Mcp-Method header.'})"
+  },
+  {
+   "test": "Mcp-Method mismatch -> 400 -32020",
+   "ok": true,
+   "detail": "(400, {'code': -32020, 'message': 'HeaderMismatch: Mcp-Method header does not match the JSON-RPC method.'})"
+  },
+  {
+   "test": "missing Mcp-Name on tools/call -> 400 -32020",
+   "ok": true,
+   "detail": "(400, {'code': -32020, 'message': 'HeaderMismatch: missing Mcp-Name header for tools/call.'})"
+  },
+  {
+   "test": "Mcp-Name mismatch -> 400 -32020",
+   "ok": true,
+   "detail": "(400, {'code': -32020, 'message': 'HeaderMismatch: Mcp-Name header does not match params.name.'})"
+  },
+  {
+   "test": "MCP-Protocol-Version header vs _meta mismatch -> 400 -32020",
+   "ok": true,
+   "detail": "(400, {'code': -32020, 'message': \"HeaderMismatch: params._meta['io.modelcontextprotocol/protocolVersion'] must equal '2026-07-28'.\"})"
+  },
+  {
+   "test": "unsupported version -> 400 -32022 with supported list + requested",
+   "ok": true,
+   "detail": "{'code': -32022, 'message': 'Unsupported protocol version', 'data': {'supported': ['2026-07-28', '2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'], 'requested': '1900-01-01'}}"
+  },
+  {
+   "test": "base64 sentinel Mcp-Name accepted",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "test": "modern POST with Accept: text/event-stream returns single SSE event",
+   "ok": true,
+   "detail": "text/event-stream; charset=utf-8"
+  },
+  {
+   "test": "dual-era: legacy initialize with 2025-06-18 header -> legacy shape without resultType",
+   "ok": true,
+   "detail": "(200, '2025-06-18')"
+  },
+  {
+   "test": "dual-era: legacy headerless tools/call keeps legacy shape",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "GET /mcp (even with SSE Accept) -> 405 Allow: POST",
+   "ok": true,
+   "detail": "405"
+  },
+  {
+   "test": "invalid JSON-RPC id type -> 400 -32600",
+   "ok": true,
+   "detail": "(400, {'code': -32600, 'message': 'Invalid Request: id must be a string (<=128 chars), integer, or null.'})"
+  },
+  {
+   "test": "oversized JSON-RPC id -> 400 -32600, id null, response short",
+   "ok": true,
+   "detail": "400"
+  },
+  {
+   "test": "JSON NaN rejected (400 INVALID_JSON, sanitized message)",
+   "ok": true,
+   "detail": "{'code': 'INVALID_JSON', 'message': 'Request body is not valid JSON.'}"
+  },
+  {
+   "test": "JSON Infinity rejected (400 INVALID_JSON)",
+   "ok": true,
+   "detail": "400"
+  },
+  {
+   "test": "malformed JSON error message leaks no parser detail",
+   "ok": true,
+   "detail": "{'code': 'INVALID_JSON', 'message': 'Request body is not valid JSON.'}"
+  },
+  {
+   "test": "deeply nested JSON rejected (depth guard)",
+   "ok": true,
+   "detail": "(400, {'code': 'INVALID_JSON', 'message': 'Request body is nested too deeply.'})"
+  },
+  {
+   "test": "overflowing float 1e400 rejected as non-finite INVALID_ARGUMENT",
+   "ok": true,
+   "detail": "(400, {'code': 'INVALID_ARGUMENT', 'message': \"'budget_max_eok' must be a finite number.\"})"
+  },
+  {
+   "test": "huge integer limit handled as 400 INVALID_ARGUMENT (no 500/OverflowError)",
+   "ok": true,
+   "detail": "(400, {'code': 'INVALID_ARGUMENT', 'message': \"'limit' must be an integer (got 999999999999999999999999999999…).\"})"
+  },
+  {
+   "test": "boolean rejected as numeric REST argument",
+   "ok": true,
+   "detail": "(400, {'code': 'INVALID_ARGUMENT', 'message': \"'limit' must be an integer.\"})"
+  },
+  {
+   "test": "POST /v1/* with text/plain -> 415",
+   "ok": true,
+   "detail": "415"
+  },
+  {
+   "test": "POST /mcp with text/plain -> 415 JSON-RPC error",
+   "ok": true,
+   "detail": "(415, {'code': -32600, 'message': 'Content-Type must be application/json.'})"
+  },
+  {
+   "test": "Transfer-Encoding request rejected (400 INVALID_REQUEST)",
+   "ok": true,
+   "detail": "(400, {'code': 'INVALID_REQUEST', 'message': 'Transfer-Encoding is not supported; send a Content-Length request body.'})"
+  },
+  {
+   "test": "request body > 64 KB rejected with 413",
+   "ok": true,
+   "detail": "HTTP/1.1 413 Request Entity Too Large"
+  },
+  {
+   "test": "unknown POST parameter rejected (strict pick)",
+   "ok": true,
+   "detail": "(400, {'code': 'INVALID_ARGUMENT', 'message': 'Unknown parameter(s): evil.'})"
+  },
+  {
+   "test": "unknown GET query parameter rejected",
+   "ok": true,
+   "detail": "(400, {'code': 'INVALID_ARGUMENT', 'message': 'Unknown parameter(s): evil.'})"
+  },
+  {
+   "test": "overlong sido rejected with short message (no big echo)",
+   "ok": true,
+   "detail": "(400, 38)"
+  },
+  {
+   "test": "unknown region echo truncated with ellipsis",
+   "ok": true,
+   "detail": "(400, 151)"
+  },
+  {
+   "test": "unknown path echo truncated in 404",
+   "ok": true,
+   "detail": "(404, 140)"
+  },
+  {
+   "test": "PUT on read-only API -> 405 METHOD_NOT_ALLOWED with Allow",
+   "ok": true,
+   "detail": "405"
+  },
+  {
+   "test": "PATCH -> 405",
+   "ok": true,
+   "detail": "405"
+  },
+  {
+   "test": "TRACE -> 405",
+   "ok": true,
+   "detail": "405"
+  },
+  {
+   "test": "unknown POST path -> 404 (no hidden write endpoints)",
+   "ok": true,
+   "detail": "404"
+  },
+  {
+   "test": "URI longer than 2048 chars -> 414 URI_TOO_LONG",
+   "ok": true,
+   "detail": "414"
+  },
+  {
+   "test": "array JSON body rejected for REST POST",
+   "ok": true,
+   "detail": "400"
+  },
+  {
+   "test": "wrong-typed REST id rejected as 400 INVALID_ARGUMENT (no 500)",
+   "ok": true,
+   "detail": "(400, {'code': 'INVALID_ARGUMENT', 'message': \"'id' must be a string.\"})"
+  },
+  {
+   "test": "MCP unknown argument rejected (INVALID_ARGUMENT)",
+   "ok": true,
+   "detail": "{'code': 'INVALID_ARGUMENT', 'message': 'Unknown argument(s): evil. Allowed: q, sido, region, budget_max_eok, budget_min_eok, min_school_score, min_balance_score, max_maint_fee_84, min_households, built_after, max_station_walk_min, sort, limit, offset.'}"
+  },
+  {
+   "test": "MCP q must be a string (no coercion)",
+   "ok": true,
+   "detail": "{'code': 'INVALID_ARGUMENT', 'message': \"'q' must be a string.\"}"
+  },
+  {
+   "test": "MCP limit must be a JSON integer",
+   "ok": true,
+   "detail": "{'code': 'INVALID_ARGUMENT', 'message': \"'limit' must be an integer.\"}"
+  },
+  {
+   "test": "MCP boolean is not a number",
+   "ok": true,
+   "detail": "{'code': 'INVALID_ARGUMENT', 'message': \"'budget_max_eok' must be a number.\"}"
+  },
+  {
+   "test": "MCP sido must be a string",
+   "ok": true,
+   "detail": "{'code': 'INVALID_ARGUMENT', 'message': \"'sido' must be a string.\"}"
+  },
+  {
+   "test": "MCP control characters in string rejected",
+   "ok": true,
+   "detail": "{'code': 'INVALID_ARGUMENT', 'message': \"'q' contains control characters.\"}"
+  },
+  {
+   "test": "MCP q longer than 100 chars rejected",
+   "ok": true,
+   "detail": "{'code': 'INVALID_ARGUMENT', 'message': \"'q' must be 100 characters or fewer.\"}"
+  },
+  {
+   "test": "MCP oversized name rejected with bounded message",
+   "ok": true,
+   "detail": "39"
+  },
+  {
+   "test": "MCP weights negative rejected",
+   "ok": true,
+   "detail": "{'code': 'INVALID_ARGUMENT', 'message': \"'weights.school' must be between 0 and 1000.\"}"
+  },
+  {
+   "test": "MCP weights unknown axis rejected",
+   "ok": true,
+   "detail": "{'code': 'INVALID_ARGUMENT', 'message': \"Unknown axis 'foo' in weights. Valid: school, care, transit, life, housing.\"}"
+  },
+  {
+   "test": "MCP weights boolean rejected",
+   "ok": true,
+   "detail": "{'code': 'INVALID_ARGUMENT', 'message': \"'weights.school' must be a finite number.\"}"
+  },
+  {
+   "test": "MCP weights non-object rejected",
+   "ok": true,
+   "detail": "{'code': 'INVALID_ARGUMENT', 'message': \"'weights' must be a non-empty object with keys among: school, care, transit, life, housing.\"}"
+  },
+  {
+   "test": "MCP age_profile non-string rejected",
+   "ok": true,
+   "detail": "{'code': 'INVALID_ARGUMENT', 'message': \"'age_profile' must be a string.\"}"
+  },
+  {
+   "test": "MCP id non-string rejected",
+   "ok": true,
+   "detail": "{'code': 'INVALID_ARGUMENT', 'message': \"'id' must be a string.\"}"
+  },
+  {
+   "test": "MCP out-of-range number handled by data bounds",
+   "ok": true,
+   "detail": "{'code': 'INVALID_ARGUMENT', 'message': \"'budget_max_eok' must be <= 1000 (got 1e+300).\"}"
+  },
+  {
+   "test": "MCP arguments non-object rejected",
+   "ok": true,
+   "detail": "{'code': 'INVALID_ARGUMENT', 'message': 'arguments must be a JSON object.'}"
+  },
+  {
+   "test": "MCP valid minimal call still succeeds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "MCP body > 64 KB -> 413 JSON-RPC error",
+   "ok": true,
+   "detail": "HTTP/1.1 413 Request Entity Too Large"
+  },
+  {
+   "test": "all MCP tools are annotated read-only (readOnlyHint=true, idempotent, openWorldHint=false)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "exactly 4 tools and none of them mutating",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "rate limit (3/min): allows remaining requests then 429 with Retry-After + limit headers",
+   "ok": true,
+   "detail": "[200, 200, 429]"
+  },
+  {
+   "test": "slowloris/partial body hits the read timeout (HTTP 408 within ~1s)",
+   "ok": true,
+   "detail": "('HTTP/1.1 408 Request Timeout', 1.0)"
+  },
+  {
+   "test": "concurrent connection cap (max 1): second connection gets 503 SERVER_BUSY",
+   "ok": true,
+   "detail": "503"
+  },
+  {
+   "test": "connection slot is released after the held connection closes",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "test": "registry preflight: 0 FAIL on the repo package",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "test": "registry preflight: only the 2 intentional placeholders warn (deploy URL, MCPize wallet)",
+   "ok": true,
+   "detail": "['remote URL is the deployed host (not a placeholder)', 'mcpize.yaml pricing recipient wallet set']"
+  },
+  {
+   "test": "registry preflight --strict blocks publishing while placeholders remain",
+   "ok": true,
+   "detail": "['remote URL is the deployed host (not a placeholder)', 'mcpize.yaml pricing recipient wallet set']"
+  },
+  {
+   "test": "server.json remote is streamable-http and namespace is io.github.cranbeldor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "test": "OpenAPI 1.1.0 documents /healthz and 408/413/415/503 responses",
+   "ok": true,
+   "detail": "1.1.0"
+  },
+  {
+   "test": "preflight --set-url writes the deployed URL and clears the URL warning",
+   "ok": true,
+   "detail": "['mcpize.yaml pricing recipient wallet set']"
+  },
+  {
+   "test": "preflight --set-url rejects non-https URLs",
+   "ok": true,
+   "detail": "2"
+  }
+ ]
+}

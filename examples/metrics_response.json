@@ -1,0 +1,353 @@
+{
+  "ok": true,
+  "tool": "get_complex_metrics",
+  "complex": {
+    "id": "bp-101",
+    "kapt_code": "A10023810",
+    "name": "더샵부평센트럴시티",
+    "sido": "인천광역시",
+    "region_id": "bp",
+    "region_label": "부평구",
+    "gu": "부평구",
+    "dong": "십정동",
+    "road_address": "인천광역시 부평구 열우물로 90",
+    "lat": 37.47691759445248,
+    "lng": 126.69864635130229,
+    "coord_approx": false,
+    "is_presale_or_upcoming": false,
+    "move_in_month": null,
+    "basic": {
+      "households": 5678,
+      "built_year": 2022,
+      "floors_max": 48,
+      "dongs": 28,
+      "heating": "개별난방",
+      "hall": "혼합식",
+      "builder": "포스코",
+      "management_type": "위탁관리",
+      "elevators": 164,
+      "elevators_per_100_households": 2.9,
+      "total_floor_area_m2": 510630.84,
+      "private_area_m2": 346129.7
+    },
+    "price": {
+      "sale_median_3m_eok": 4.69,
+      "price_per_pyeong_10k_krw": 2593,
+      "price_84m2_eok": 6.5888,
+      "latest_sale_eok": 4.5,
+      "latest_sale_ym": "2026-12",
+      "low_3m_eok": 4.3,
+      "high_3m_eok": 4.9,
+      "sale_count_3m": 10,
+      "sale_count_12m": 47,
+      "change_1y_pct": -4.2,
+      "representative_area_band": "전용 57㎡대",
+      "representative_area_m2": 57,
+      "jeonse_deposit_3m_eok": 3.15,
+      "jeonse_count_3m": 5,
+      "jeonse_rate_pct": 67.2,
+      "monthly_deposit_3m_eok": 1.15,
+      "monthly_rent_3m_10k_krw": 45,
+      "monthly_count_3m": 32,
+      "monthly_price_per_pyeong_series_10k_krw": [
+        {
+          "month": "2026-01",
+          "price_per_pyeong_10k_krw": 2763
+        },
+        {
+          "month": "2026-02",
+          "price_per_pyeong_10k_krw": 2653
+        },
+        {
+          "month": "2026-03",
+          "price_per_pyeong_10k_krw": 2570
+        },
+        {
+          "month": "2026-04",
+          "price_per_pyeong_10k_krw": 2537
+        },
+        {
+          "month": "2026-05",
+          "price_per_pyeong_10k_krw": 2609
+        },
+        {
+          "month": "2026-06",
+          "price_per_pyeong_10k_krw": 2515
+        },
+        {
+          "month": "2026-07",
+          "price_per_pyeong_10k_krw": 2570
+        },
+        {
+          "month": "2026-08",
+          "price_per_pyeong_10k_krw": 2670
+        },
+        {
+          "month": "2026-09",
+          "price_per_pyeong_10k_krw": null
+        },
+        {
+          "month": "2026-10",
+          "price_per_pyeong_10k_krw": 2593
+        },
+        {
+          "month": "2026-11",
+          "price_per_pyeong_10k_krw": 2681
+        },
+        {
+          "month": "2026-12",
+          "price_per_pyeong_10k_krw": 2488
+        }
+      ],
+      "monthly_series_note": "12 monthly medians (2026-01 through 2026-12, oldest to newest; 2026-12 is partial). null = no qualifying transaction that month.",
+      "price_basis_note": "All price fields are MOLIT reported transactions only (no asking prices). price_per_pyeong_10k_krw is based on EXCLUSIVE floor area per 3.3m2. price_84m2_eok = price_per_pyeong_10k_krw × 84 ÷ 3.3058 ÷ 10,000 (pyeong-based reference conversion, not an actual 84m2 transaction)."
+    },
+    "presale": null,
+    "maintenance": {
+      "month": "202610",
+      "common_maint_fee_84m2_krw": 72532,
+      "common_maint_fee_m2_krw": 863.5,
+      "total_common_cost_krw": 440918124,
+      "reserve_fund_total_krw": 22863370,
+      "reserve_fund_m2_krw": 44.8,
+      "reserve_fund_per_household_krw": 4027,
+      "complete_10_items": true,
+      "breakdown_krw": {
+        "labor_krw": 149831136,
+        "office_supplies_krw": 4397500,
+        "taxes_and_dues_krw": 1219170,
+        "uniforms_krw": 0,
+        "vehicle_maintenance_krw": 72250,
+        "other_krw": 4217480,
+        "cleaning_krw": 135565264,
+        "security_guard_krw": 110529824,
+        "disinfection_krw": 4500000,
+        "elevator_krw": 30585500
+      },
+      "note": "K-apt common-area maintenance cost only (excludes individual utilities such as electricity/water/heating and the long-term repair reserve fund). 84m2 is based on BILLED area (부과면적; roughly exclusive 57-64m2), not exclusive floor area 84m2."
+    },
+    "parking": {
+      "parking_per_household": 1.08,
+      "parking_total_spaces": 6152,
+      "parking_ground_spaces": 0,
+      "parking_underground_spaces": 6152
+    },
+    "school": {
+      "assigned_elem": "인천하정초등학교",
+      "assigned_elem_dist_m": 290,
+      "assigned_elem_hakgudo": null,
+      "assigned_elem_per_class": 20.7,
+      "assigned_elem_students_per_teacher": 15.4,
+      "assigned_elem_overcrowd": "기준 미만",
+      "assigned_elem_care_rooms": 3,
+      "assigned_elem_care_students": 61,
+      "assigned_elem_violence_prevent_min": 13.6,
+      "elem_cross_bigroad": "없음",
+      "nearest_elem": "인천하정초등학교",
+      "elem_dist_m": 290,
+      "elem_per_class": 20.7,
+      "elem_students": 477,
+      "elem_classes": 23,
+      "elem_students_per_teacher": 15.4,
+      "elem_cnt_1km": 5,
+      "nearest_mid": "인천상정중학교",
+      "mid_dist_m": 438,
+      "mid_cnt_1_5km": 6,
+      "mid_gender": "공학",
+      "mid_per_class": 21.7,
+      "mid_students": 391,
+      "mid_students_per_teacher": 13.0,
+      "mid_special_private_rate": 0.7,
+      "mid_science_foreign_private_rate": 0.7,
+      "mid_violence_prevent_min": 28.1,
+      "mid_science_rate": 0.0,
+      "mid_foreign_rate": 0.0,
+      "mid_arts_pe_rate": 0.0,
+      "mid_meister_rate": 0.0,
+      "mid_jasa_rate": 0.7,
+      "mid_jagong_rate": 0.0,
+      "nearest_high": "인천상정고등학교",
+      "high_dist_m": 438,
+      "high_cnt_2km": 7,
+      "high_gender": "남",
+      "high_type": "일반",
+      "high_per_class": 24.8,
+      "high_students": 546,
+      "high_students_per_teacher": 13.0,
+      "high_univ4y_rate": 73.3,
+      "general_high_name": "인천상정고등학교",
+      "general_high_dist_m": 438,
+      "general_high_univ4y_rate": 73.3,
+      "special_high_nearest": "인천예술고등학교",
+      "special_high_cnt_3km": 1,
+      "special_high_dist_m": 2078,
+      "note": "Elementary school (assigned_elem*) is the attendance-zone assignment; nearest_elem/mid/high and *_dist_m are nearest by coordinates (NOT an assignment). *_students_per_teacher = students per teacher (lower is roomier). mid_special_private_rate = nearest middle school's special-purpose/autonomous high school advancement rate (denominator differs by province: Seoul/Incheon = graduates, Gyeonggi = enrolled applicants). general_high_univ4y_rate = 4-year university share among university entrants at the nearest general high school (re-takers, employed, non-enrolled excluded from the denominator); high_univ4y_rate is the same metric regardless of high-school type."
+    },
+    "academy": {
+      "academy_1km": 66,
+      "academy_500m": 33,
+      "academy_3km": 1045,
+      "academy_course_3km": 556,
+      "academy_arts_3km": 364,
+      "academy_course_1km": 29,
+      "academy_arts_1km": 27,
+      "academy_3km_pct_sido": 65,
+      "academy_registered_1km": 32,
+      "academy_gyoseupso_1km": 13,
+      "academy_capacity_1km": 2155,
+      "academy_fee_median_1km_krw": 185000,
+      "academy_fee_samples_1km": 45,
+      "academy_kinds_1km": 3,
+      "nearest_academy": "이화더샵음악학원",
+      "nearest_academy_m": 213
+    },
+    "childcare": {
+      "daycare_1km": 22,
+      "daycare_500m": 9,
+      "daycare_capacity_1km": 1471,
+      "daycare_public_1km": 7,
+      "daycare_private_1km": 10,
+      "daycare_home_1km": 5,
+      "kinder_1km": 5,
+      "kinder_500m": 3,
+      "kinder_nearest": "인천상정초등학교병설유치원",
+      "kinder_nearest_m": 290,
+      "kinder_enrolled_1km": 27,
+      "kinder_public_1km": 4,
+      "kinder_private_1km": 1,
+      "kinder_capacity_1km": 200,
+      "kindergarten_region_fee": {
+        "private_monthly_age3_krw": 71510,
+        "private_monthly_age4_krw": 13966,
+        "private_after_school_age3_krw": 47335
+      },
+      "kindergarten_fee_source": "유치원알리미 정보공시지표 원비현황(2026년 2차)"
+    },
+    "transit": {
+      "station": "동암",
+      "station_lines": [
+        "1호선"
+      ],
+      "station_dist_m": 752,
+      "station_walk_min": 15,
+      "stations_1_5km": [
+        {
+          "name": "동암",
+          "lines": [
+            "1호선"
+          ],
+          "dist_m": 752
+        },
+        {
+          "name": "백운",
+          "lines": [
+            "1호선"
+          ],
+          "dist_m": 1017
+        },
+        {
+          "name": "부평삼거리",
+          "lines": [
+            "인천1호선"
+          ],
+          "dist_m": 1039
+        },
+        {
+          "name": "간석오거리",
+          "lines": [
+            "인천1호선"
+          ],
+          "dist_m": 1361
+        },
+        {
+          "name": "간석",
+          "lines": [
+            "1호선"
+          ],
+          "dist_m": 1428
+        }
+      ],
+      "stations_1_5km_cnt": 5,
+      "lines_1_5km": [
+        "1호선",
+        "인천1호선"
+      ],
+      "lines_1_5km_text": "1호선 · 인천1호선",
+      "lines_1_5km_cnt": 2
+    },
+    "life": {
+      "park_dist_m": 280,
+      "hospital_dist_m": 518,
+      "pediatric_clinic_dist_m": null,
+      "pediatric_clinic_1km": null,
+      "library_dist_m": 1041,
+      "library_1km": 0,
+      "bigmart_dist_m": 212,
+      "mart_convenience_500m": 3,
+      "pharmacy_1km": null
+    },
+    "study": {
+      "study_cafe_1km": 3,
+      "study_only_cafe_1km": 0,
+      "study_cafe_500m": 2,
+      "study_cafe_3km": 65,
+      "study_only_cafe_3km": 40
+    },
+    "population": {
+      "admin_dong": "십정1동",
+      "total": 23677,
+      "school_age_6_17": 1684,
+      "school_age_pct": 7.1,
+      "elem_age_6_11": 766,
+      "elem_age_pct": 3.2,
+      "age_0_5_pct": 6.2,
+      "age_65_plus_pct": 18.8
+    },
+    "scores": {
+      "school": 58,
+      "care": 51,
+      "transit": 61,
+      "life": 33,
+      "housing": 88,
+      "balance": 55,
+      "profile": {
+        "infant": 48,
+        "elem": 46,
+        "mid": 35,
+        "high": 45,
+        "plan": 55
+      }
+    },
+    "data_quality": {
+      "incheon_hira_amenities": "pediatric_clinic_dist_m, pediatric_clinic_1km and pharmacy_1km are null for Incheon complexes because source HIRA coverage for Incheon is incomplete in this snapshot; they are excluded from the life/infant scores for Incheon."
+    }
+  },
+  "meta": {
+    "product": "kr-apt-school-mcp",
+    "version": "1.1.0",
+    "dataset_version": "1.8.0",
+    "data_as_of": "2026-12-20",
+    "price_window": "2026-10 ~ 2026-12 (3-month median resale price; lease: new contracts after 2026-09)",
+    "attribution": [
+      "국토교통부 실거래가 공개시스템 (MOLIT Real Transaction Public System)",
+      "K-apt 공동주택관리정보시스템 / 국토교통부 공용관리비 정보",
+      "한국부동산원 청약홈 APT 분양정보",
+      "학교알리미 공개용 데이터 (KERIS) · 교육부",
+      "한국교육시설안전원 초등학교 통학구역·학교 위치",
+      "인천광역시교육청 · 경기도교육청 · 서울특별시교육청",
+      "소상공인시장진흥공단 상가(상권)정보",
+      "건강보험심사평가원 전국 병의원 및 약국 현황",
+      "전국어린이집표준데이터",
+      "유치원알리미 정보공시지표",
+      "행정안전부 주민등록인구통계",
+      "© OpenStreetMap contributors (ODbL 1.0)"
+    ],
+    "disclaimer": "Reference index derived from public Korean data (MOLIT real transactions, K-apt, schoolinfo, education offices, HIRA, MOIS, and OpenStreetMap ODbL 1.0). Percentile scores are relative positions among the 9,737 monitored complexes and are NOT evaluations, rankings, or guarantees of any apartment, school, or neighborhood. No personal data is included. Values are not appraisals; verify with the original sources before any financial or housing decision.",
+    "licenses": {
+      "osm_derived_fields": "ODbL 1.0 — © OpenStreetMap contributors (https://www.openstreetmap.org/copyright)",
+      "public_data": "공공누리/공공데이터포털 조건 — 출처표시 (see data/sources.json)",
+      "code": "MIT"
+    },
+    "personal_data": "none"
+  }
+}

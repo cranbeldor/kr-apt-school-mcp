@@ -1,0 +1,5 @@
+# No third-party Python dependencies.
+# kr-apt-school-mcp runs on the Python 3.10+ standard library alone.
+# Inside Apify, the optional `apify` SDK (preinstalled in Apify's Python images) is used
+# only for dataset/KV storage and Pay-Per-Event charging; a zero-dependency REST fallback
+# in main.py covers plain python:3.12-slim images (this Dockerfile).

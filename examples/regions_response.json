@@ -1,0 +1,530 @@
+{
+  "ok": true,
+  "tool": "list_regions",
+  "query": {
+    "sido": null
+  },
+  "count": 82,
+  "results": [
+    {
+      "region_id": "bp",
+      "label": "부평구",
+      "sido": "인천광역시",
+      "complexes": 216
+    },
+    {
+      "region_id": "gy",
+      "label": "계양구",
+      "sido": "인천광역시",
+      "complexes": 152
+    },
+    {
+      "region_id": "sh",
+      "label": "서해구",
+      "sido": "인천광역시",
+      "complexes": 139
+    },
+    {
+      "region_id": "gd",
+      "label": "검단구",
+      "sido": "인천광역시",
+      "complexes": 161
+    },
+    {
+      "region_id": "nd",
+      "label": "남동구",
+      "sido": "인천광역시",
+      "complexes": 169
+    },
+    {
+      "region_id": "mc",
+      "label": "미추홀구",
+      "sido": "인천광역시",
+      "complexes": 123
+    },
+    {
+      "region_id": "ys",
+      "label": "연수구",
+      "sido": "인천광역시",
+      "complexes": 211
+    },
+    {
+      "region_id": "jp",
+      "label": "제물포구",
+      "sido": "인천광역시",
+      "complexes": 47
+    },
+    {
+      "region_id": "yj",
+      "label": "영종구",
+      "sido": "인천광역시",
+      "complexes": 62
+    },
+    {
+      "region_id": "gh",
+      "label": "강화·옹진",
+      "sido": "인천광역시",
+      "complexes": 9
+    },
+    {
+      "region_id": "g41111",
+      "label": "수원시 장안구",
+      "sido": "경기도",
+      "complexes": 92
+    },
+    {
+      "region_id": "g41113",
+      "label": "수원시 권선구",
+      "sido": "경기도",
+      "complexes": 144
+    },
+    {
+      "region_id": "g41115",
+      "label": "수원시 팔달구",
+      "sido": "경기도",
+      "complexes": 70
+    },
+    {
+      "region_id": "g41117",
+      "label": "수원시 영통구",
+      "sido": "경기도",
+      "complexes": 133
+    },
+    {
+      "region_id": "g41131",
+      "label": "성남시 수정구",
+      "sido": "경기도",
+      "complexes": 58
+    },
+    {
+      "region_id": "g41133",
+      "label": "성남시 중원구",
+      "sido": "경기도",
+      "complexes": 51
+    },
+    {
+      "region_id": "g41135",
+      "label": "성남시 분당구",
+      "sido": "경기도",
+      "complexes": 203
+    },
+    {
+      "region_id": "g41150",
+      "label": "의정부시",
+      "sido": "경기도",
+      "complexes": 238
+    },
+    {
+      "region_id": "g41171",
+      "label": "안양시 만안구",
+      "sido": "경기도",
+      "complexes": 80
+    },
+    {
+      "region_id": "g41173",
+      "label": "안양시 동안구",
+      "sido": "경기도",
+      "complexes": 127
+    },
+    {
+      "region_id": "g41192",
+      "label": "부천시 원미구",
+      "sido": "경기도",
+      "complexes": 124
+    },
+    {
+      "region_id": "g41194",
+      "label": "부천시 소사구",
+      "sido": "경기도",
+      "complexes": 88
+    },
+    {
+      "region_id": "g41196",
+      "label": "부천시 오정구",
+      "sido": "경기도",
+      "complexes": 45
+    },
+    {
+      "region_id": "g41210",
+      "label": "광명시",
+      "sido": "경기도",
+      "complexes": 96
+    },
+    {
+      "region_id": "g41220",
+      "label": "평택시",
+      "sido": "경기도",
+      "complexes": 300
+    },
+    {
+      "region_id": "g41250",
+      "label": "동두천시",
+      "sido": "경기도",
+      "complexes": 45
+    },
+    {
+      "region_id": "g41271",
+      "label": "안산시 상록구",
+      "sido": "경기도",
+      "complexes": 55
+    },
+    {
+      "region_id": "g41273",
+      "label": "안산시 단원구",
+      "sido": "경기도",
+      "complexes": 75
+    },
+    {
+      "region_id": "g41281",
+      "label": "고양시 덕양구",
+      "sido": "경기도",
+      "complexes": 206
+    },
+    {
+      "region_id": "g41285",
+      "label": "고양시 일산동구",
+      "sido": "경기도",
+      "complexes": 114
+    },
+    {
+      "region_id": "g41287",
+      "label": "고양시 일산서구",
+      "sido": "경기도",
+      "complexes": 148
+    },
+    {
+      "region_id": "g41290",
+      "label": "과천시",
+      "sido": "경기도",
+      "complexes": 22
+    },
+    {
+      "region_id": "g41310",
+      "label": "구리시",
+      "sido": "경기도",
+      "complexes": 89
+    },
+    {
+      "region_id": "g41360",
+      "label": "남양주시",
+      "sido": "경기도",
+      "complexes": 325
+    },
+    {
+      "region_id": "g41370",
+      "label": "오산시",
+      "sido": "경기도",
+      "complexes": 103
+    },
+    {
+      "region_id": "g41390",
+      "label": "시흥시",
+      "sido": "경기도",
+      "complexes": 238
+    },
+    {
+      "region_id": "g41410",
+      "label": "군포시",
+      "sido": "경기도",
+      "complexes": 95
+    },
+    {
+      "region_id": "g41430",
+      "label": "의왕시",
+      "sido": "경기도",
+      "complexes": 84
+    },
+    {
+      "region_id": "g41450",
+      "label": "하남시",
+      "sido": "경기도",
+      "complexes": 119
+    },
+    {
+      "region_id": "g41461",
+      "label": "용인시 처인구",
+      "sido": "경기도",
+      "complexes": 86
+    },
+    {
+      "region_id": "g41463",
+      "label": "용인시 기흥구",
+      "sido": "경기도",
+      "complexes": 229
+    },
+    {
+      "region_id": "g41465",
+      "label": "용인시 수지구",
+      "sido": "경기도",
+      "complexes": 202
+    },
+    {
+      "region_id": "g41480",
+      "label": "파주시",
+      "sido": "경기도",
+      "complexes": 185
+    },
+    {
+      "region_id": "g41500",
+      "label": "이천시",
+      "sido": "경기도",
+      "complexes": 112
+    },
+    {
+      "region_id": "g41550",
+      "label": "안성시",
+      "sido": "경기도",
+      "complexes": 83
+    },
+    {
+      "region_id": "g41570",
+      "label": "김포시",
+      "sido": "경기도",
+      "complexes": 199
+    },
+    {
+      "region_id": "g41591",
+      "label": "화성시 만세구",
+      "sido": "경기도",
+      "complexes": 25
+    },
+    {
+      "region_id": "g41593",
+      "label": "화성시 효행구",
+      "sido": "경기도",
+      "complexes": 18
+    },
+    {
+      "region_id": "g41595",
+      "label": "화성시 병점구",
+      "sido": "경기도",
+      "complexes": 65
+    },
+    {
+      "region_id": "g41597",
+      "label": "화성시 동탄구",
+      "sido": "경기도",
+      "complexes": 132
+    },
+    {
+      "region_id": "g41610",
+      "label": "광주시",
+      "sido": "경기도",
+      "complexes": 124
+    },
+    {
+      "region_id": "g41630",
+      "label": "양주시",
+      "sido": "경기도",
+      "complexes": 146
+    },
+    {
+      "region_id": "g41650",
+      "label": "포천시",
+      "sido": "경기도",
+      "complexes": 39
+    },
+    {
+      "region_id": "g41670",
+      "label": "여주시",
+      "sido": "경기도",
+      "complexes": 39
+    },
+    {
+      "region_id": "g41800",
+      "label": "연천군",
+      "sido": "경기도",
+      "complexes": 13
+    },
+    {
+      "region_id": "g41820",
+      "label": "가평군",
+      "sido": "경기도",
+      "complexes": 23
+    },
+    {
+      "region_id": "g41830",
+      "label": "양평군",
+      "sido": "경기도",
+      "complexes": 34
+    },
+    {
+      "region_id": "s11110",
+      "label": "종로구",
+      "sido": "서울특별시",
+      "complexes": 31
+    },
+    {
+      "region_id": "s11140",
+      "label": "중구",
+      "sido": "서울특별시",
+      "complexes": 40
+    },
+    {
+      "region_id": "s11170",
+      "label": "용산구",
+      "sido": "서울특별시",
+      "complexes": 76
+    },
+    {
+      "region_id": "s11200",
+      "label": "성동구",
+      "sido": "서울특별시",
+      "complexes": 117
+    },
+    {
+      "region_id": "s11215",
+      "label": "광진구",
+      "sido": "서울특별시",
+      "complexes": 92
+    },
+    {
+      "region_id": "s11230",
+      "label": "동대문구",
+      "sido": "서울특별시",
+      "complexes": 122
+    },
+    {
+      "region_id": "s11260",
+      "label": "중랑구",
+      "sido": "서울특별시",
+      "complexes": 128
+    },
+    {
+      "region_id": "s11290",
+      "label": "성북구",
+      "sido": "서울특별시",
+      "complexes": 136
+    },
+    {
+      "region_id": "s11305",
+      "label": "강북구",
+      "sido": "서울특별시",
+      "complexes": 57
+    },
+    {
+      "region_id": "s11320",
+      "label": "도봉구",
+      "sido": "서울특별시",
+      "complexes": 115
+    },
+    {
+      "region_id": "s11350",
+      "label": "노원구",
+      "sido": "서울특별시",
+      "complexes": 220
+    },
+    {
+      "region_id": "s11380",
+      "label": "은평구",
+      "sido": "서울특별시",
+      "complexes": 152
+    },
+    {
+      "region_id": "s11410",
+      "label": "서대문구",
+      "sido": "서울특별시",
+      "complexes": 82
+    },
+    {
+      "region_id": "s11440",
+      "label": "마포구",
+      "sido": "서울특별시",
+      "complexes": 136
+    },
+    {
+      "region_id": "s11470",
+      "label": "양천구",
+      "sido": "서울특별시",
+      "complexes": 145
+    },
+    {
+      "region_id": "s11500",
+      "label": "강서구",
+      "sido": "서울특별시",
+      "complexes": 188
+    },
+    {
+      "region_id": "s11530",
+      "label": "구로구",
+      "sido": "서울특별시",
+      "complexes": 153
+    },
+    {
+      "region_id": "s11545",
+      "label": "금천구",
+      "sido": "서울특별시",
+      "complexes": 50
+    },
+    {
+      "region_id": "s11560",
+      "label": "영등포구",
+      "sido": "서울특별시",
+      "complexes": 168
+    },
+    {
+      "region_id": "s11590",
+      "label": "동작구",
+      "sido": "서울특별시",
+      "complexes": 128
+    },
+    {
+      "region_id": "s11620",
+      "label": "관악구",
+      "sido": "서울특별시",
+      "complexes": 85
+    },
+    {
+      "region_id": "s11650",
+      "label": "서초구",
+      "sido": "서울특별시",
+      "complexes": 185
+    },
+    {
+      "region_id": "s11680",
+      "label": "강남구",
+      "sido": "서울특별시",
+      "complexes": 215
+    },
+    {
+      "region_id": "s11710",
+      "label": "송파구",
+      "sido": "서울특별시",
+      "complexes": 174
+    },
+    {
+      "region_id": "s11740",
+      "label": "강동구",
+      "sido": "서울특별시",
+      "complexes": 132
+    }
+  ],
+  "meta": {
+    "product": "kr-apt-school-mcp",
+    "version": "1.1.0",
+    "dataset_version": "1.8.0",
+    "data_as_of": "2026-12-20",
+    "price_window": "2026-10 ~ 2026-12 (3-month median resale price; lease: new contracts after 2026-09)",
+    "attribution": [
+      "국토교통부 실거래가 공개시스템 (MOLIT Real Transaction Public System)",
+      "K-apt 공동주택관리정보시스템 / 국토교통부 공용관리비 정보",
+      "한국부동산원 청약홈 APT 분양정보",
+      "학교알리미 공개용 데이터 (KERIS) · 교육부",
+      "한국교육시설안전원 초등학교 통학구역·학교 위치",
+      "인천광역시교육청 · 경기도교육청 · 서울특별시교육청",
+      "소상공인시장진흥공단 상가(상권)정보",
+      "건강보험심사평가원 전국 병의원 및 약국 현황",
+      "전국어린이집표준데이터",
+      "유치원알리미 정보공시지표",
+      "행정안전부 주민등록인구통계",
+      "© OpenStreetMap contributors (ODbL 1.0)"
+    ],
+    "disclaimer": "Reference index derived from public Korean data (MOLIT real transactions, K-apt, schoolinfo, education offices, HIRA, MOIS, and OpenStreetMap ODbL 1.0). Percentile scores are relative positions among the 9,737 monitored complexes and are NOT evaluations, rankings, or guarantees of any apartment, school, or neighborhood. No personal data is included. Values are not appraisals; verify with the original sources before any financial or housing decision.",
+    "licenses": {
+      "osm_derived_fields": "ODbL 1.0 — © OpenStreetMap contributors (https://www.openstreetmap.org/copyright)",
+      "public_data": "공공누리/공공데이터포털 조건 — 출처표시 (see data/sources.json)",
+      "code": "MIT"
+    },
+    "personal_data": "none"
+  }
+}

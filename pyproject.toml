@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kr-apt-school-mcp"
+version = "1.1.0"
+description = "Korean apartment · resale price · maintenance fee · school data MCP server & REST API (Seoul/Gyeonggi/Incheon, 9,737 complexes)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "kr-apt-school-mcp"}]
+dependencies = []
+
+[project.scripts]
+kr-apt-school-mcp = "kr_apt_mcp.cli:main"
+
+[tool.setuptools]
+packages = ["kr_apt_mcp"]
+
+[tool.setuptools.package-data]
+kr_apt_mcp = ["../data/*.json", "../data/*.json.gz"]

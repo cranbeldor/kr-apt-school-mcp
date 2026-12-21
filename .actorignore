@@ -1,0 +1,12 @@
+# Files excluded from the Apify Actor build / upload
+GEMINI_PROMPT_*
+GEMINI_REVIEW_*
+HANDOFF_NOTES.md
+scripts/gemini_call.py
+scripts/make_review_prompt.py
+tests/test_results.json
+**/__pycache__/
+**/*.pyc
+*.log
+.git/
+scripts/make_review_prompt_r*.py

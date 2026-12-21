@@ -1,0 +1,269 @@
+{
+  "title": "kr-apt-school-mcp input",
+  "description": "Choose a tool and its arguments. Dataset: 9,737 apartment complexes in Seoul, Gyeonggi, and Incheon (South Korea), snapshot 2026-12-20 (v1.8.0).",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "tool": {
+      "title": "Tool",
+      "type": "string",
+      "editor": "select",
+      "description": "Which tool to run. search_complex = search by name/region/budget/filters; get_complex_metrics = full metrics for one complex; recommend_by_budget = sort complexes by budget, age profile and school weight; list_regions = list the 82 covered city/district regions.",
+      "default": "search_complex",
+      "enum": [
+        "search_complex",
+        "get_complex_metrics",
+        "recommend_by_budget",
+        "list_regions"
+      ],
+      "enumTitles": [
+        "search_complex — search complexes",
+        "get_complex_metrics — one complex full metrics",
+        "recommend_by_budget — sort by budget",
+        "list_regions — covered regions"
+      ]
+    },
+    "q": {
+      "title": "Complex name keyword (Korean)",
+      "type": "string",
+      "editor": "textfield",
+      "description": "search_complex: apartment name keyword, e.g. 중흥, 래미안, 힐스테이트. Spaces, hyphens, dots and parentheses are ignored; 에스클래스 and S클래스 match each other. Max 100 characters.",
+      "example": "중흥",
+      "sectionCaption": "search_complex — search complexes",
+      "sectionDescription": "Search 9,737 complexes. Budget is the 84m2-converted reference price = exclusive-area median resale price per 3.3m2 (10,000 KRW) × 84 ÷ 3.3058 ÷ 10,000 (억원); not an actual 84m2 transaction."
+    },
+    "sido": {
+      "title": "Province",
+      "type": "string",
+      "editor": "select",
+      "description": "Province filter: 서울특별시, 경기도, or 인천광역시. Leave empty for all three (aliases 서울/경기/인천 also accepted by the API).",
+      "enum": [
+        "",
+        "서울특별시",
+        "경기도",
+        "인천광역시"
+      ],
+      "enumTitles": [
+        "All (Seoul + Gyeonggi + Incheon)",
+        "서울특별시 (Seoul)",
+        "경기도 (Gyeonggi)",
+        "인천광역시 (Incheon)"
+      ],
+      "default": ""
+    },
+    "region": {
+      "title": "City / district (region id or label)",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Region id or Korean label, e.g. bp or 부평구, g41111 or 수원시 장안구. Run list_regions for all 82 ids.",
+      "example": "bp"
+    },
+    "budget_max_eok": {
+      "title": "Max 84m2-converted price (억원)",
+      "type": "number",
+      "editor": "number",
+      "description": "search_complex: maximum 84m2-converted reference price in 100-million-KRW (억), e.g. 5 or 5.5.",
+      "example": 5,
+      "minimum": 0
+    },
+    "budget_min_eok": {
+      "title": "Min 84m2-converted price (억원)",
+      "type": "number",
+      "editor": "number",
+      "description": "search_complex: minimum 84m2-converted reference price in 억.",
+      "example": 3,
+      "minimum": 0
+    },
+    "min_school_score": {
+      "title": "Min school axis score (0-100)",
+      "type": "number",
+      "description": "search_complex: minimum school/academy axis percentile score (0-100).",
+      "minimum": 0,
+      "maximum": 100,
+      "example": 60,
+      "editor": "number"
+    },
+    "min_balance_score": {
+      "title": "Min balance score (0-100)",
+      "type": "number",
+      "description": "search_complex: minimum 5-axis balance percentile score (0-100).",
+      "minimum": 0,
+      "maximum": 100,
+      "example": 50,
+      "editor": "number"
+    },
+    "max_maint_fee_84": {
+      "title": "Max common maintenance fee for 84m2 (KRW/month)",
+      "type": "number",
+      "description": "search_complex: maximum K-apt common-area maintenance fee for 84m2 BILLED area in KRW per month (excludes individual utilities and reserve fund).",
+      "minimum": 0,
+      "example": 90000,
+      "editor": "number"
+    },
+    "min_households": {
+      "title": "Min households",
+      "type": "integer",
+      "description": "Minimum number of households (search_complex; also usable as an optional filter in recommend_by_budget).",
+      "minimum": 0,
+      "example": 500,
+      "editor": "number"
+    },
+    "built_after": {
+      "title": "Built after (year)",
+      "type": "integer",
+      "description": "Minimum completion year (search_complex; also usable as an optional filter in recommend_by_budget).",
+      "minimum": 1900,
+      "maximum": 2100,
+      "example": 2015,
+      "editor": "number"
+    },
+    "max_station_walk_min": {
+      "title": "Max walk minutes to subway station",
+      "type": "number",
+      "description": "search_complex: maximum estimated walking minutes to the nearest subway station.",
+      "minimum": 0,
+      "example": 10,
+      "editor": "number"
+    },
+    "sort": {
+      "title": "Sort order",
+      "type": "string",
+      "editor": "select",
+      "description": "search_complex sort order. Leave empty for the automatic default: relevance when q is given, otherwise balance.",
+      "enum": [
+        "relevance",
+        "balance",
+        "school",
+        "care",
+        "transit",
+        "life",
+        "housing",
+        "price_asc",
+        "price_desc",
+        "households",
+        "built_year",
+        "maint_fee_asc",
+        "academy_3km",
+        "station_walk"
+      ],
+      "enumTitles": [
+        "relevance (auto — default if q is given)",
+        "balance (default without q)",
+        "school",
+        "care",
+        "transit",
+        "life",
+        "housing",
+        "price_asc",
+        "price_desc",
+        "households",
+        "built_year",
+        "maint_fee_asc",
+        "academy_3km",
+        "station_walk"
+      ]
+    },
+    "limit": {
+      "title": "Limit",
+      "type": "integer",
+      "description": "Page size. search_complex: 1-25 (default 20 if omitted); recommend_by_budget: 1-20 (default 10 if omitted).",
+      "minimum": 1,
+      "maximum": 25,
+      "editor": "number"
+    },
+    "offset": {
+      "title": "Offset",
+      "type": "integer",
+      "description": "Number of results to skip. search_complex offset max 250; recommend_by_budget offset max 100.",
+      "minimum": 0,
+      "default": 0,
+      "editor": "number",
+      "maximum": 250
+    },
+    "id": {
+      "title": "Complex id",
+      "type": "string",
+      "editor": "textfield",
+      "description": "get_complex_metrics: complex id from search_complex (e.g. bp-101) or a K-apt code (e.g. A44080402).",
+      "example": "bp-101",
+      "sectionCaption": "get_complex_metrics — full metrics for one complex",
+      "sectionDescription": "Provide one of id, kapt_code, or exact name."
+    },
+    "kapt_code": {
+      "title": "K-apt code",
+      "type": "string",
+      "editor": "textfield",
+      "description": "get_complex_metrics: K-apt complex code (alternative to id).",
+      "example": "A44080402"
+    },
+    "name": {
+      "title": "Exact complex name",
+      "type": "string",
+      "editor": "textfield",
+      "description": "get_complex_metrics: exact apartment complex name (alternative to id; ambiguous names return candidate ids)."
+    },
+    "budget_eok": {
+      "title": "Budget (억원, 100 million KRW)",
+      "type": "number",
+      "editor": "number",
+      "description": "recommend_by_budget: maximum 84m2-converted reference price in 억 (e.g. 5 for 5억). Leave empty for no budget limit.",
+      "example": 5,
+      "sectionCaption": "recommend_by_budget — sort complexes by budget & school weight",
+      "sectionDescription": "Sorts complexes by transparent weighted percentile scores (a reference sorting tool, not a quality rating or recommendation). school_weight (0-1) blends the school/academy axis: final = round((1-w) × base + w × school_axis). Uses sido, region, min_households, built_after, limit and offset above.",
+      "minimum": 0
+    },
+    "age_profile": {
+      "title": "Age profile / weight preset",
+      "type": "string",
+      "editor": "select",
+      "description": "recommend_by_budget: weight preset. Ignored when weights is provided.",
+      "enum": [
+        "plan",
+        "infant",
+        "elem",
+        "mid",
+        "high"
+      ],
+      "enumTitles": [
+        "plan — 5-axis balance (default)",
+        "infant — toddler (0-5)",
+        "elem — elementary school",
+        "mid — middle school",
+        "high — high school"
+      ],
+      "default": "plan"
+    },
+    "school_weight": {
+      "title": "School weight (0-1)",
+      "type": "number",
+      "editor": "number",
+      "description": "recommend_by_budget: optional emphasis on the school/academy axis, 0.0-1.0. Example: 0.5.",
+      "example": 0.5,
+      "minimum": 0,
+      "maximum": 1
+    },
+    "weights": {
+      "title": "Custom axis weights (optional JSON object)",
+      "type": "object",
+      "editor": "json",
+      "description": "recommend_by_budget: override the age profile with explicit axis weights, e.g. {\"school\":0.5,\"transit\":0.3,\"housing\":0.2}. Keys: school, care, transit, life, housing. Values must be positive numbers; normalized automatically.",
+      "example": {
+        "school": 0.5,
+        "transit": 0.3,
+        "housing": 0.2
+      }
+    },
+    "min_sale_count_3m": {
+      "title": "Min 3-month resale transaction count (recommend_by_budget)",
+      "type": "integer",
+      "description": "recommend_by_budget: optional minimum number of 3-month resale transactions (liquidity filter).",
+      "minimum": 0,
+      "example": 3,
+      "editor": "number"
+    }
+  },
+  "required": [
+    "tool"
+  ],
+  "additionalProperties": false
+}

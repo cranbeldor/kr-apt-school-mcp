@@ -1,0 +1,9 @@
+{
+  "tool": "recommend_by_budget",
+  "sido": "인천광역시",
+  "region": "bp",
+  "budget_eok": 5,
+  "age_profile": "elem",
+  "school_weight": 0.5,
+  "limit": 5
+}

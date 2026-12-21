@@ -1,0 +1,248 @@
+{
+  "ok": true,
+  "tool": "recommend_by_budget",
+  "query": {
+    "budget_eok": 5.0,
+    "sido": "인천광역시",
+    "region": null,
+    "region_label": null,
+    "age_profile": "elem",
+    "school_weight": 0.5,
+    "weights": null,
+    "min_households": null,
+    "built_after": null,
+    "min_sale_count_3m": null,
+    "limit": 3,
+    "offset": 0,
+    "budget_basis": "84m2-converted reference price = price_per_pyeong_10k_krw × 84 ÷ 3.3058 ÷ 10000 (not an actual 84m2 transaction)"
+  },
+  "total_candidates": 589,
+  "count": 3,
+  "offset": 0,
+  "limit": 3,
+  "has_more": true,
+  "excluded": {
+    "coord_approx": 38,
+    "no_price": 403,
+    "over_budget": 256,
+    "filtered_out": 0,
+    "insufficient_data": 3
+  },
+  "scoring": {
+    "base_score": "Weighted percentile score for age profile 'elem' (missing indicators drop out; remaining weights renormalized; requires >=60% weight coverage).",
+    "weights_used": {
+      "weights": {
+        "assigned_elem_dist_m": 0.28,
+        "assigned_elem_per_class": 0.18,
+        "academy_3km": 0.18,
+        "academy_course_3km": 0.08,
+        "library_dist_m": 0.1,
+        "park_dist_m": 0.1,
+        "daycare_1km": 0.08
+      },
+      "inverted": [
+        "assigned_elem_dist_m",
+        "assigned_elem_per_class",
+        "library_dist_m",
+        "park_dist_m"
+      ]
+    },
+    "final_score": "final = round((1 - 0.5) × base + 0.5 × school_axis)",
+    "note": "Sorted by user-selected weighted percentile scores (0-100 relative positions among all 9,737 monitored complexes). This is a reference sorting index, NOT a quality rating, school ranking, recommendation, or appraisal. Coordinates-approximate complexes (coord_approx=true) and complexes missing data are excluded."
+  },
+  "results": [
+    {
+      "order": 1,
+      "id": "bp-162",
+      "kapt_code": "A40378909",
+      "name": "두산",
+      "sido": "인천광역시",
+      "region_id": "bp",
+      "region_label": "부평구",
+      "gu": "부평구",
+      "dong": "갈산동",
+      "road_address": "인천광역시 부평구 갈월동로 45",
+      "lat": 37.510967910038694,
+      "lng": 126.72773663822525,
+      "coord_approx": false,
+      "households": 574,
+      "built_year": 1992,
+      "price_84m2_eok": 3.8903,
+      "sale_median_3m_eok": 4.71,
+      "price_per_pyeong_10k_krw": 1531,
+      "sale_count_3m": 2,
+      "common_maint_fee_84m2_krw": 64985,
+      "parking_per_household": 0.95,
+      "assigned_elem": "인천갈산초등학교",
+      "assigned_elem_dist_m": 148,
+      "assigned_elem_per_class": 12.9,
+      "mid_special_private_rate": 3.5,
+      "general_high_univ4y_rate": 72.2,
+      "academy_3km": 1835,
+      "station_walk_min": 11,
+      "scores": {
+        "school": 93,
+        "care": 74,
+        "transit": 69,
+        "life": 72,
+        "housing": 42,
+        "balance": 67,
+        "profile": {
+          "infant": 76,
+          "elem": 84,
+          "mid": 64,
+          "high": 68,
+          "plan": 67
+        }
+      },
+      "data_quality": {
+        "incheon_hira_amenities": true
+      },
+      "score_breakdown": {
+        "final_score": 89,
+        "base_score": 84,
+        "school_axis_score": 93,
+        "school_weight": 0.5,
+        "base_profile": "elem"
+      }
+    },
+    {
+      "order": 2,
+      "id": "bp-275",
+      "kapt_code": null,
+      "name": "비둘기",
+      "sido": "인천광역시",
+      "region_id": "bp",
+      "region_label": "부평구",
+      "gu": "부평구",
+      "dong": "부개동",
+      "road_address": "인천광역시 부평구 부흥로385번길 30",
+      "lat": 37.499513,
+      "lng": 126.735595,
+      "coord_approx": false,
+      "households": 70,
+      "built_year": 1982,
+      "price_84m2_eok": 2.2386,
+      "sale_median_3m_eok": 1.37,
+      "price_per_pyeong_10k_krw": 881,
+      "sale_count_3m": 2,
+      "common_maint_fee_84m2_krw": null,
+      "parking_per_household": null,
+      "assigned_elem": "인천부광초등학교",
+      "assigned_elem_dist_m": 125,
+      "assigned_elem_per_class": 15.7,
+      "mid_special_private_rate": 6.2,
+      "general_high_univ4y_rate": 61.0,
+      "academy_3km": 1821,
+      "station_walk_min": 18,
+      "scores": {
+        "school": 90,
+        "care": 79,
+        "transit": 60,
+        "life": 74,
+        "housing": 1,
+        "balance": 27,
+        "profile": {
+          "infant": 83,
+          "elem": 84,
+          "mid": 60,
+          "high": 47,
+          "plan": 27
+        }
+      },
+      "data_quality": {
+        "incheon_hira_amenities": true
+      },
+      "score_breakdown": {
+        "final_score": 87,
+        "base_score": 84,
+        "school_axis_score": 90,
+        "school_weight": 0.5,
+        "base_profile": "elem"
+      }
+    },
+    {
+      "order": 3,
+      "id": "bp-159",
+      "kapt_code": "A40309005",
+      "name": "삼산주공미래타운1",
+      "sido": "인천광역시",
+      "region_id": "bp",
+      "region_label": "부평구",
+      "gu": "부평구",
+      "dong": "삼산동",
+      "road_address": "인천광역시 부평구 부평북로 431",
+      "lat": 37.522749536758006,
+      "lng": 126.74180506423517,
+      "coord_approx": false,
+      "households": 608,
+      "built_year": 2000,
+      "price_84m2_eok": 3.9462,
+      "sale_median_3m_eok": 2.79,
+      "price_per_pyeong_10k_krw": 1553,
+      "sale_count_3m": 6,
+      "common_maint_fee_84m2_krw": 83888,
+      "parking_per_household": 1.0,
+      "assigned_elem": "인천후정초등학교",
+      "assigned_elem_dist_m": 148,
+      "assigned_elem_per_class": 17.7,
+      "mid_special_private_rate": 4.5,
+      "general_high_univ4y_rate": 63.2,
+      "academy_3km": 1553,
+      "station_walk_min": 35,
+      "scores": {
+        "school": 84,
+        "care": 79,
+        "transit": 10,
+        "life": 74,
+        "housing": 52,
+        "balance": 43,
+        "profile": {
+          "infant": 83,
+          "elem": 85,
+          "mid": 62,
+          "high": 50,
+          "plan": 43
+        }
+      },
+      "data_quality": {
+        "incheon_hira_amenities": true
+      },
+      "score_breakdown": {
+        "final_score": 85,
+        "base_score": 85,
+        "school_axis_score": 84,
+        "school_weight": 0.5,
+        "base_profile": "elem"
+      }
+    }
+  ],
+  "meta": {
+    "product": "kr-apt-school-mcp",
+    "version": "1.1.0",
+    "dataset_version": "1.8.0",
+    "data_as_of": "2026-12-20",
+    "price_window": "2026-10 ~ 2026-12 (3-month median resale price; lease: new contracts after 2026-09)",
+    "attribution": [
+      "국토교통부 실거래가 공개시스템 (MOLIT Real Transaction Public System)",
+      "K-apt 공동주택관리정보시스템 / 국토교통부 공용관리비 정보",
+      "한국부동산원 청약홈 APT 분양정보",
+      "학교알리미 공개용 데이터 (KERIS) · 교육부",
+      "한국교육시설안전원 초등학교 통학구역·학교 위치",
+      "인천광역시교육청 · 경기도교육청 · 서울특별시교육청",
+      "소상공인시장진흥공단 상가(상권)정보",
+      "건강보험심사평가원 전국 병의원 및 약국 현황",
+      "전국어린이집표준데이터",
+      "유치원알리미 정보공시지표",
+      "행정안전부 주민등록인구통계",
+      "© OpenStreetMap contributors (ODbL 1.0)"
+    ],
+    "disclaimer": "Reference index derived from public Korean data (MOLIT real transactions, K-apt, schoolinfo, education offices, HIRA, MOIS, and OpenStreetMap ODbL 1.0). Percentile scores are relative positions among the 9,737 monitored complexes and are NOT evaluations, rankings, or guarantees of any apartment, school, or neighborhood. No personal data is included. Values are not appraisals; verify with the original sources before any financial or housing decision.",
+    "licenses": {
+      "osm_derived_fields": "ODbL 1.0 — © OpenStreetMap contributors (https://www.openstreetmap.org/copyright)",
+      "public_data": "공공누리/공공데이터포털 조건 — 출처표시 (see data/sources.json)",
+      "code": "MIT"
+    },
+    "personal_data": "none"
+  }
+}

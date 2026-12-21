@@ -1,0 +1,41 @@
+# Smithery (https://smithery.ai) — hosted container deployment manifest
+#
+# The container listens on $PORT (Smithery sets PORT=8081) and serves:
+#   POST /mcp   MCP Streamable HTTP (MCP 2026-07-28 stateless + legacy dual-era)
+#   GET  /healthz
+# All configSchema properties are optional so the server works with zero configuration.
+runtime: "container"
+
+build:
+  dockerfile: "Dockerfile"
+  dockerBuildPath: "."
+
+startCommand:
+  type: "http"
+  configSchema:
+    type: "object"
+    properties:
+      KR_APT_MCP_RATE_LIMIT_PER_MIN:
+        type: "integer"
+        title: "Rate limit (requests per minute per IP)"
+        description: "Per-IP sliding-window limit. 0 disables the limiter."
+        default: 120
+        minimum: 0
+        maximum: 6000
+      KR_APT_MCP_API_KEY:
+        type: "string"
+        title: "API key (optional)"
+        description: "When set, clients must send the matching x-api-key header. Leave empty for a public read-only endpoint."
+      KR_APT_MCP_ALLOWED_ORIGINS:
+        type: "string"
+        title: "Extra allowed origins (optional)"
+        description: "Comma-separated extra Origin values allowed on MCP endpoints (same-host and loopback are always allowed)."
+      KR_APT_MCP_MAX_CONCURRENT:
+        type: "integer"
+        title: "Max concurrent connections"
+        description: "Connection cap for the standard-library HTTP server."
+        default: 64
+        minimum: 1
+        maximum: 1024
+  exampleConfig:
+    KR_APT_MCP_RATE_LIMIT_PER_MIN: 120

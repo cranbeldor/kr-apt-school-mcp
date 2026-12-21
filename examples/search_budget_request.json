@@ -1,0 +1,7 @@
+{
+  "tool": "search_complex",
+  "region": "부평구",
+  "budget_max_eok": 5,
+  "sort": "balance",
+  "limit": 5
+}

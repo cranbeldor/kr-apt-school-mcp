@@ -1,0 +1,22 @@
+{
+  "actorSpecification": 1,
+  "name": "kr-apt-school-mcp",
+  "title": "Korea Apartment & School Data MCP / API — Seoul · Gyeonggi · Incheon",
+  "description": "MCP server and REST API over a normalized snapshot of 9,737 apartment complexes in Seoul, Gyeonggi, and Incheon: MOLIT resale/lease prices, K-apt common maintenance fees & parking, assigned elementary schools, schoolinfo advancement rates, academies, childcare, transit, and transparent percentile scores. Search by name/region/budget, fetch full metrics for one complex, or sort complexes by budget, age profile, and school weight. No API keys, no personal data, sub-50 ms in-process queries.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "usesStandbyMode": true,
+  "webServerMcpPath": "/mcp",
+  "minMemoryMbytes": 512,
+  "maxMemoryMbytes": 1024,
+  "defaultMemoryMbytes": 1024,
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./INPUT_SCHEMA.json",
+  "environmentVariables": {
+    "KR_APT_MCP_DATA_DIR": "/app/data"
+  }
+}

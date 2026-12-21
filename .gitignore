@@ -1,0 +1,15 @@
+# Internal working documents and review artefacts — never part of the public repository
+HANDOFF_NOTES.md
+GEMINI_PROMPT_*
+GEMINI_REVIEW_*
+scripts/gemini_call.py
+scripts/make_review_prompt.py
+scripts/make_review_prompt_r*.py
+
+# Caches / logs
+**/__pycache__/
+**/*.pyc
+*.log
+
+# Monetization template is intentionally not shipped in the free release
+registry/mcpize.yaml

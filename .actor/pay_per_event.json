@@ -1,0 +1,17 @@
+{
+  "search-complex": {
+    "eventTitle": "Search complexes",
+    "eventDescription": "Charged once for each successful search_complex tool call (compact cards, max 25 per page).",
+    "eventPriceUsd": 0.005
+  },
+  "get-complex-metrics": {
+    "eventTitle": "Complex full metrics",
+    "eventDescription": "Charged once for each successful get_complex_metrics call (full metrics for one complex). Primary event.",
+    "eventPriceUsd": 0.01
+  },
+  "recommend-by-budget": {
+    "eventTitle": "Budget sort",
+    "eventDescription": "Charged once for each successful recommend_by_budget call (weighted percentile sort, max 20 rows).",
+    "eventPriceUsd": 0.01
+  }
+}

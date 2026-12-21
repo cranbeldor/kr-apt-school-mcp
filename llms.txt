@@ -1,0 +1,72 @@
+# kr-apt-school-mcp — Korea Apartment & School Data MCP / API (Seoul · Gyeonggi · Incheon)
+
+> Read-only MCP server and REST API over a 2026-12-20 normalized snapshot of 9,737 apartment complexes in Seoul, Gyeonggi, and Incheon (South Korea): MOLIT resale/jeonse/monthly/presale prices, K-apt common-area maintenance fees & reserve fund & parking, assigned elementary schools, nearest middle/high schools and schoolinfo advancement rates, academies (500m/1km/3km), daycare/kindergarten, subway access, living amenities, population, and transparent 0–100 percentile scores. No API keys required on a default instance. No personal data. In-process warm queries complete in ~1 ms (excluding network RTT).
+
+## Tools (MCP) / Endpoints (REST)
+
+- `search_complex` — GET/POST `/v1/search_complex`
+  Search complexes by Korean name (`q`, max 100 chars; spaces/hyphens/dots/parentheses ignored; 에스클래스 = S클래스), province (`sido`: 서울특별시/경기도/인천광역시, aliases 서울/경기/인천), district (`region`: region id or label e.g. bp/부평구), budget (`budget_max_eok`, `budget_min_eok` in 억원, 84m2-converted reference price), maintenance fee (`max_maint_fee_84`), households (`min_households`), completion year (`built_after`), walk to subway (`max_station_walk_min`), and scores (`min_school_score`, `min_balance_score`). Sort: relevance | balance | school | care | transit | life | housing | price_asc | price_desc | households | built_year | maint_fee_asc | academy_3km | station_walk. `limit` 1–25 (default 20), `offset`. Returns compact cards only.
+
+- `get_complex_metrics` — GET `/v1/complex/{id}` or GET/POST `/v1/get_complex_metrics`
+  Full metrics for one complex by `id` (e.g. bp-101), `kapt_code` (e.g. A44080402), or exact `name`. Returns basic info, price (sale/jeonse/monthly/presale; 12 monthly pyeong series 2026-01..2026-12 with month labels; latest_sale_ym), maintenance fee (K-apt 84m2 BILLED-area basis, readable 10-item breakdown_krw, reserve fund), parking, school indicators (assigned elementary school, nearest middle/high, advancement rates, *_students_per_teacher), academies, childcare (kindergarten region fee), transit, life, study, population, scores. Korean enum values are mapped in `/v1/meta` → `enum_dictionary`.
+
+- `recommend_by_budget` — GET/POST `/v1/recommend_by_budget`
+  Sort complexes within `budget_eok` and `sido`/`region` by transparent weighted percentile scores (a reference sorting tool, NOT a quality rating or recommendation). `age_profile`: infant | elem | mid | high | plan (5-axis balance). `school_weight` (0–1): final = round((1-w) × base + w × school_axis). `weights`: custom axis weights {school, care, transit, life, housing}, values > 0. Optional filters: `min_households`, `built_after`, `min_sale_count_3m`. Returns `order` (1-based sort position), `score_breakdown`, and exclusion counts (coord_approx, no_price, over_budget, filtered_out, insufficient_data). `limit` 1–20 (default 10).
+
+- `list_regions` — GET `/v1/regions`
+  List the 82 covered city/district regions (region_id, label, sido, complexes).
+
+## Score definition (reference only, not a rating)
+
+All scores are percentiles 0–100 among the 9,737 complexes that have the indicator (higher = relatively more in the stated direction; inv = lower is better). Missing indicators drop out and weights are renormalized (an axis needs ≥50% weight coverage; an age profile needs ≥60%). Balance = round(0.6 × harmonic mean(5 axes) + 0.4 × arithmetic mean(5 axes)).
+- school: 0.35×elem_dist_m (inv) + 0.25×mid_dist_m (inv) + 0.15×high_dist_m (inv) + 0.25×academy_3km (school distances are public school-location data, NOT OSM)
+- care: 0.45×daycare_1km + 0.35×kinder_1km + 0.20×kinder_nearest_m (inv)
+- transit: 0.50×station_walk_min (inv) + 0.25×lines_1_5km_cnt + 0.25×stations_1_5km_cnt (OSM-derived, ODbL 1.0)
+- life: 0.30×park_dist_m (inv) + 0.20×mart_convenience_500m + 0.20×pediatric_clinic_1km + 0.15×library_dist_m (inv) + 0.15×pharmacy_1km (park/library/mart are OSM-derived; pediatric clinics and pharmacies are HIRA)
+- housing: 0.50×households + 0.30×built_year + 0.20×parking_per_household
+- age profiles: infant (daycare_1km, kinder_1km, kinder_nearest_m, park_dist_m, assigned_elem_dist_m, pediatric_clinic_1km), elem (assigned_elem_dist_m/per_class, academy_3km/course, library_dist_m, park_dist_m, daycare_1km), mid (mid_special_private_rate, academy_course_3km, academy_3km, mid_students_per_teacher, station_dist_m, library_dist_m), high (general_high_univ4y_rate, study_cafe_3km, academy_3km, station_dist_m, library_dist_m, high_per_class).
+
+## Budget and price basis
+
+- price_per_pyeong_10k_krw = MOLIT median resale price per 3.3m2 of EXCLUSIVE floor area (2026-10~12, 3-month) in 10,000 KRW.
+- price_84m2_eok = price_per_pyeong_10k_krw × 84 ÷ 3.3058 ÷ 10,000 (억원). It is a pyeong-based conversion, NOT an actual 84m2 transaction.
+- Common maintenance fee 84m2 = K-apt common-area cost converted to 84m2 of BILLED area (부과면적; ≈ exclusive 57–64m2). It excludes individual utilities (electricity/water/heating) and the reserve fund, and differs from the fee for an exclusive 84m2 unit.
+- Elementary school = assigned school (attendance zone, 2026-09-20). Middle/high school = nearest by coordinates, NOT an assignment. general_high_univ4y_rate = 4-year share among university entrants (re-takers, employed, non-enrolled excluded from the denominator). mid_special_private_rate denominator differs by province (Seoul/Incheon: graduates; Gyeonggi: enrolled applicants). *_students_per_teacher = students per teacher (lower is roomier).
+
+## Coverage (snapshot 2026-12-20, dataset v1.8.0)
+
+- 9,737 complexes, 82 regions (Incheon 10, Gyeonggi 47, Seoul 25)
+- 3-month resale price 5,852 · common maintenance fee 84m2 8,565 · reserve fund/m2 8,044 · parking per household 8,787 · assigned elementary school 9,445
+- 228 complexes have approximate (district-level) coordinates and are flagged `coord_approx=true`; recommend_by_budget excludes them.
+- Incheon complexes: pediatric-clinic and pharmacy indicators (`pediatric_clinic_dist_m`, `pediatric_clinic_1km`, `pharmacy_1km`) are null because source HIRA coverage for Incheon is incomplete in this snapshot; they are excluded from percentile distributions and from Incheon's `life`/`infant` scores (remaining weights renormalized). Records carry `data_quality.incheon_hira_amenities`.
+- Refresh: versioned static snapshot; refresh cadence is not an SLA. Check /health or /v1/meta for dataset_version / data_as_of.
+
+## Attribution & licenses
+
+- MOLIT Real Transaction Public System (국토교통부 실거래가 공개시스템)
+- K-apt 공동주택관리정보시스템 / 국토교통부 공용관리비 정보; 한국부동산원 청약홈
+- 학교알리미 공개용 데이터 (KERIS) · 교육부; 한국교육시설안전원 (attendance zones & school locations)
+- Incheon · Gyeonggi · Seoul Metropolitan Offices of Education; Small Enterprise and Market Service commercial district data (상가정보)
+- 건강보험심사평가원 (HIRA); 전국어린이집표준데이터; 유치원알리미; 행정안전부 주민등록인구통계
+- © OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright) — OSM-derived fields (station/lines/walk estimates, park/library/big-mart distances, library and mart/convenience counts, road-crossing estimate, some district-approximate coordinates, the OSM components of the transit/life scores, and the combined balance/profile scores) carry ODbL 1.0 including its Share-Alike obligation (§§4.4/4.6); the no-bulk-extraction note does not limit ODbL rights (§4.7).
+
+## Endpoints (server root)
+
+- REST: `/health`, `/healthz`, `/v1/meta`, `/v1/sources`, `/v1/regions`, `/v1/search_complex`, `/v1/complex/{id}`, `/v1/get_complex_metrics`, `/v1/recommend_by_budget`
+- MCP Streamable HTTP (read-only, stateless): `POST /mcp` (JSON-RPC 2.0). Supports **MCP 2026-07-28 modern stateless** protocol: send headers `MCP-Protocol-Version: 2026-07-28`, `Mcp-Method: <method>` (and `Mcp-Name: <tool name>` for `tools/call`), and `params._meta` = {"io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientCapabilities": {}}. Call `server/discover` for supportedVersions/capabilities; results carry `resultType: "complete"`. Legacy initialize-based clients (2025-11-25 / 2025-06-18 / 2025-03-26 / 2024-11-05) are also served on the same endpoint without those headers. `GET /mcp` → 405; `DELETE /mcp` → 204 (dual-era no-op; no session ids are issued).
+- MCP stdio: `python -m kr_apt_mcp mcp`
+- MCP legacy HTTP+SSE: `GET /sse` → `POST /messages?sessionId=...`
+- Docs: `/openapi.yaml`, `/llms.txt`; registry package: `server.json` (official MCP Registry), `glama.json`, `smithery.yaml`, `registry/mcpize.yaml`, `.actor/pay_per_event.json`
+
+## Limits & errors
+
+- Read-only: no write endpoints; all 4 tools declare `readOnlyHint: true`; `list_regions` is free.
+- Body ≤ 64 KB (application/json only; NaN/Infinity rejected); `q` ≤ 100 chars; search `limit` ≤ 25 and `offset` ≤ 250; recommend `limit` ≤ 20 and `offset` ≤ 100; 50 concurrent SSE sessions (300 s idle timeout).
+- Guards: per-IP rate limit default 120 req/min (`KR_APT_MCP_RATE_LIMIT_PER_MIN`, 0 = off; HTTP 429 + Retry-After), read timeout default 15 s (`KR_APT_MCP_REQUEST_TIMEOUT_S`; HTTP 408), concurrent connection cap default 64 (`KR_APT_MCP_MAX_CONCURRENT`; HTTP 503), strict schema validation (unknown arguments rejected, no type coercion).
+- Error envelope: `{"ok": false, "error": {"code": "INVALID_ARGUMENT|NOT_FOUND|AMBIGUOUS_MATCH|INVALID_JSON|UNAUTHORIZED|FORBIDDEN_ORIGIN|RATE_LIMITED|INVALID_REQUEST|REQUEST_TIMEOUT|UNSUPPORTED_MEDIA_TYPE|METHOD_NOT_ALLOWED|INTERNAL_ERROR", "message": "..."}}` — messages are bounded/sanitized; internal errors return only a reference id.
+- MCP 2026-07-28 header errors: HTTP 400 with JSON-RPC `-32020` (HeaderMismatch) or `-32022` (UnsupportedProtocolVersion); unknown modern method → HTTP 404 with `-32601`.
+- No bulk extraction or redistribution of the dataset without a separate written license.
+
+## Disclaimer
+
+Reference index only. Percentile scores are relative positions among the 9,737 monitored complexes and are NOT evaluations, rankings, recommendations, or appraisals of any apartment, school, or neighborhood. Prices are reported transactions only (no asking prices). Verify with original sources before housing or financial decisions.
