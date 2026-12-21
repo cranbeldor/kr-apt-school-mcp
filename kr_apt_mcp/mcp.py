@@ -48,7 +48,11 @@ INSTRUCTIONS = (
     "and Incheon, South Korea: MOLIT resale/lease prices, K-apt maintenance fees & parking, assigned elementary "
     "schools, schoolinfo advancement rates, academy counts, transit and living amenities, and transparent 0-100 "
     "percentile scores. Start with list_regions if you need region ids. All tools are read-only and require no API "
-    "key inside this server. Scores are relative reference indices, not quality rankings or appraisals."
+    "key inside this server. Scores are relative reference indices, not quality rankings or appraisals. "
+    "Every complex card carries exact deep links into the companion 학군 pSEO pages (url = "
+    "https://hakgun.pages.dev/apt/{complex_id}/, region_url, dong_url) and fee_meter_url (관리비미터) when available; "
+    "every response includes top-level 'links' CTA (wizard https://hakgun.pages.dev/#recommendHero, 관리비미터, "
+    "리틀리 https://litt.ly/cranbeldor). All companion sites are free (0 KRW)."
 )
 
 RESOURCES = [
@@ -324,13 +328,14 @@ class McpHandler:
                 result.update({"resultType": "complete", "_meta": _server_meta()})
             return {"jsonrpc": "2.0", "id": req_id, "result": result}
         except ApiError as e:
-            payload = {"ok": False, "tool": name, "error": e.to_dict(), "meta": self.ds.meta_block()}
+            payload = {"ok": False, "tool": name, "error": e.to_dict(), "links": self.ds.cta_links(), "meta": self.ds.meta_block()}
         except Exception:
             err_id = uuid.uuid4().hex[:8]
             print(f"[mcp] internal error {err_id} in tools/call {name}", file=sys.stderr, flush=True)
             payload = {
                 "ok": False, "tool": name,
                 "error": {"code": "INTERNAL_ERROR", "message": f"Internal server error (ref {err_id})."},
+                "links": self.ds.cta_links(),
                 "meta": self.ds.meta_block(),
             }
         # On errors omit structuredContent so it is never validated against the success outputSchema.

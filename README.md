@@ -30,6 +30,7 @@ A self-contained, zero-dependency Python package (standard library only) that se
 - **Three transports, one core** — MCP stdio, MCP Streamable HTTP (`POST /mcp`), MCP HTTP+SSE (`/sse` + `/messages`), REST `/v1/*`, CLI — all share the same query engine.
 - **2026 MCP standard** — `POST /mcp` serves the **MCP 2026-07-28 stateless** protocol (`server/discover`, per-request `_meta`, `MCP-Protocol-Version` / `Mcp-Method` / `Mcp-Name` headers, `resultType: "complete"`) and remains dual-era compatible with initialize-based clients (`2025-11-25`, `2025-06-18`, `2025-03-26`, `2024-11-05`).
 - **Registry-ready** — `server.json` (official MCP Registry), `glama.json`, `smithery.yaml` and `.actor/pay_per_event.json` are included; validate with `python scripts/preflight_registry.py`. (This is the free, non-monetized release: no paid plan or x402 template is shipped.)
+- **Companion pSEO deep links (학군 ↔ MCP)** — every complex card / metrics object carries exact deep links into the companion **학군** pSEO pages (`url` = `https://hakgun.pages.dev/apt/{complex_id}/`, `region_url`, `dong_url`) and **관리비미터** (`fee_meter_url` = `https://apt-fee-meter.pages.dev/complex/{kapt_code}/`, 800 covered complexes); every response carries a top-level `links` CTA object (recommendation wizard `https://hakgun.pages.dev/#recommendHero`, 관리비미터, 리틀리 `https://litt.ly/cranbeldor`). See [Companion pSEO deep links](#companion-pseo-deep-links-학군--mcp).
 
 ---
 
@@ -40,7 +41,7 @@ A self-contained, zero-dependency Python package (standard library only) that se
 | `search_complex` | `GET/POST /v1/search_complex` | Search by Korean name, province/district, budget (84㎡-converted 억원), maintenance fee, households, completion year, subway walk, scores. Returns compact cards (limit 1–25, pagination). |
 | `get_complex_metrics` | `GET /v1/complex/{id}` · `GET/POST /v1/get_complex_metrics` | Full metrics for one complex by id, K-apt code, or exact name: resale/jeonse/monthly/presale transactions, maintenance fee & reserve fund, parking, school indicators, academies, childcare, transit, living amenities, population, scores. |
 | `recommend_by_budget` | `GET/POST /v1/recommend_by_budget` | Sort complexes within a budget and region by an age profile (`infant` / `elem` / `mid` / `high` / `plan`) and optional `school_weight` (0–1) or custom axis `weights`. Returns `order`, `score_breakdown`, and exclusion counts. A reference sorting tool, not a quality ranking. |
-| `list_regions` | `GET /v1/regions` | List the 82 covered regions (region id, Korean label, province, complex count). |
+| `list_regions` | `GET /v1/regions` | List the 82 covered regions (region id, Korean label, province, complex count, exact 학군 region `url`, `dong_count`). |
 
 Auxiliary endpoints: `GET /health` and `GET /healthz` (status + charging stats), `GET /v1/meta` (coverage, score definitions, field dictionary, enum dictionary, sources), `GET /v1/sources`, `GET /openapi.yaml`, `GET /llms.txt`, and `POST /mcp` (MCP Streamable HTTP, read-only).
 
@@ -57,6 +58,42 @@ Auxiliary endpoints: `GET /health` and `GET /healthz` (status + charging stats),
 | 5-axis balance score available | 9,484 complexes (9,299 after coordinate-approx exclusion) |
 
 **Refresh cadence**: this release is a versioned static snapshot (`dataset_version` 1.8.0, `data_as_of` 2026-12-20). Refresh cadence is not an SLA; clients should check `GET /health` or `GET /v1/meta` for the current `dataset_version` / `data_as_of`.
+
+### Companion pSEO deep links (학군 ↔ MCP)
+
+The MCP responses are wired bidirectionally with the companion **학군** pSEO site (`https://hakgun.pages.dev`, 10,752 pages built 2026-12-21: 9,737 complex + 82 region + 932 dong + 1 directory) and **관리비미터** (`https://apt-fee-meter.pages.dev`, 800 complex pages). All companion sites are free (0 KRW). The link map is built from the confirmed URL map by `scripts/build_pseo_links.py` into `data/pseo_links.json.gz` and cross-checked 1:1 against the dataset.
+
+| Field | Where | Value |
+|---|---|---|
+| `url` | every complex card (`search_complex`, `recommend_by_budget`) and `get_complex_metrics.complex` | `https://hakgun.pages.dev/apt/{complex_id}/` (e.g. `https://hakgun.pages.dev/apt/bp-101/`) |
+| `region_url` | same objects, plus `query.region_url` when a region filter is given | `https://hakgun.pages.dev/region/{region_slug}/` (e.g. `https://hakgun.pages.dev/region/incheon-bupyeong-gu/`) |
+| `dong_url` | same objects (omitted for the 205 presale/public-sale complexes without a dong) | `https://hakgun.pages.dev/region/{region_slug}/{dong_slug}/` |
+| `fee_meter_url` | same objects (800 covered complexes only) | `https://apt-fee-meter.pages.dev/complex/{kapt_code}/` (e.g. `https://apt-fee-meter.pages.dev/complex/A10023810/`) |
+| `links` | top level of every response (and MCP error payloads) | `{"hakgun": "https://hakgun.pages.dev/", "wizard": "https://hakgun.pages.dev/#recommendHero", "directory": "https://hakgun.pages.dev/region/", "fee_meter": "https://apt-fee-meter.pages.dev/", "littly": "https://litt.ly/cranbeldor"}` |
+| `url`, `dong_count` | each `list_regions` row | exact 학군 region page + number of dong pages under it |
+| `pseo_links` | `/v1/meta` and the `kr-apt://meta` MCP resource | counts, URL patterns and CTA links |
+
+Example (`GET /v1/search_complex?q=중흥&limit=1`, excerpt):
+
+```json
+{
+  "results": [{
+    "id": "gA42084906", "name": "중흥마을(주공)",
+    "url": "https://hakgun.pages.dev/apt/gA42084906/",
+    "region_url": "https://hakgun.pages.dev/region/gyeonggi-bucheon-si-wonmi-gu/",
+    "dong_url": "https://hakgun.pages.dev/region/gyeonggi-bucheon-si-wonmi-gu/jung-dong/"
+  }],
+  "links": {
+    "hakgun": "https://hakgun.pages.dev/",
+    "wizard": "https://hakgun.pages.dev/#recommendHero",
+    "directory": "https://hakgun.pages.dev/region/",
+    "fee_meter": "https://apt-fee-meter.pages.dev/",
+    "littly": "https://litt.ly/cranbeldor"
+  }
+}
+```
+
+The 학군 pSEO pages in turn link back to 관리비미터 complex pages and 리틀리, closing the loop web (pSEO) ↔ MCP.
 
 ---
 
@@ -82,7 +119,7 @@ python -m kr_apt_mcp regions --sido 경기도
 # 4) Apify Actor local mode (input JSON → output JSON)
 python main.py --args '{"tool":"recommend_by_budget","budget_eok":5,"sido":"인천광역시","age_profile":"elem","school_weight":0.5,"limit":3}'
 
-# 5) Integration tests (166 checks: library, CLI, MCP stdio, HTTP, SSE, auth, quota, 2026-07-28 modern MCP, security guards, Actor, OpenAPI, registry preflight)
+# 5) Integration tests (185 checks: library, CLI, MCP stdio, HTTP, SSE, auth, quota, 2026-07-28 modern MCP, security guards, Actor, OpenAPI, pSEO deep links, registry preflight)
 python scripts/test_api.py
 
 # 6) Registry / marketplace package validation (publishing gate: add --strict after setting the real URL)
@@ -152,6 +189,8 @@ Each tool also declares an `outputSchema` matching its `structuredContent`. Reso
 ---
 
 ## REST API examples (real snapshot output)
+
+> The abridged examples below were captured before the pSEO deep-link fields were added. Every complex card / metrics object now also carries `url`, `region_url`, `dong_url` and `fee_meter_url`, and every response carries top-level `links` — see [Companion pSEO deep links](#companion-pseo-deep-links-학군--mcp).
 
 ### 1) Search by name — `GET /v1/search_complex?q=중흥&limit=2`
 
@@ -518,11 +557,11 @@ RapidAPI takes a **25% marketplace fee** (since 2025-11-15), pays out via PayPal
 - **Public GitHub repository**: <https://github.com/cranbeldor/kr-apt-school-mcp>
 - **GitLab mirror (public)**: <https://gitlab.com/cranbeldor1/kr-apt-school-mcp> — mirrors the same `main` branch (GitHub OAuth account `cranbeldor`).
 - **Live remote MCP / REST endpoint**: <https://kr-apt-school-mcp.onrender.com/mcp> (Render free Docker web service, Singapore; health check `/healthz`). Verified: `GET /healthz` → 200, `POST /mcp` `server/discover` → 200 (MCP 2026-07-28), legacy `initialize` → 200, `tools/list` → 4 tools, `tools/call search_complex` → 200.
-- **`server.json`** carries the live URL; `python scripts/preflight_registry.py --strict` → 0 FAIL, 0 WARN; `python scripts/test_api.py` → 166/166.
+- **`server.json`** carries the live URL; `python scripts/preflight_registry.py --strict` → 0 FAIL, 0 WARN; `python scripts/test_api.py` → 185/185.
 - **Official MCP Registry** (`io.github.cranbeldor/kr-apt-school-mcp`, version 1.1.0, status **active**, published 2026-12-21T09:44:20Z): published from this repository through the GitHub Actions OIDC workflow `.github/workflows/publish-mcp-registry.yml` (`mcp-publisher login github-oidc` → `mcp-publisher publish`). No stored secrets or account tokens are used. Check the entry: <https://registry.modelcontextprotocol.io/v0/servers?search=kr-apt-school-mcp>.
 - **Glama**: approved and listed on 2026-12-21 — <https://glama.ai/mcp/servers/cranbeldor/kr-apt-school-mcp> (author verified, Docker build test passed, release 1.1.0 published, TDQS 4.0/5, Discovery score 100%). Listed in Glama search: <https://glama.ai/mcp/servers?query=kr-apt-school-mcp>. `glama.json` (`maintainers: ["cranbeldor"]`) is in the repository for the ownership claim. The Official MCP Registry entry is also synced as a Glama connector (<https://glama.ai/mcp/connectors/io.github.cranbeldor/kr-apt-school-mcp>).
 - **Other free MCP directories (zero-cost listings)**: Does It MCP — live report at <https://doesitmcp.com/yesitdoes/cranbeldor-kr-apt-school-mcp>; MCPCollection — <https://mcpcollection.com/server/kr-apt-school-mcp> (pending review); mcpservers.org (free plan, review within 2 weeks); mcp.directory (review within 24 h); Few Servers (claim sent); MCP Pub (editorial queue). Paid-only or closed: mcp.so ($69+), MCP Market ($29), mcpserverspot.com (paid), PulseMCP (submissions paused, imports the Official Registry), Smithery (shut down 2026-10-31).
-- **CI / maintenance**: GitHub Actions `CI` workflow (`.github/workflows/ci.yml`) runs `scripts/preflight_registry.py --strict` and the 166-check `scripts/test_api.py` suite on Python 3.10 and 3.12 for every push; Dependabot watches GitHub Actions and pip manifests.
+- **CI / maintenance**: GitHub Actions `CI` workflow (`.github/workflows/ci.yml`) runs `scripts/preflight_registry.py --strict` and the 185-check `scripts/test_api.py` suite on Python 3.10 and 3.12 for every push; Dependabot watches GitHub Actions and pip manifests.
 - **Smithery**: not available — the site states "Smithery's MCP Proxy and managed identity shut down on October 31" and is now part of Arcade; there is no Smithery listing or hosting to create. `smithery.yaml` remains in the repository for reference.
 - **Paid channels (Apify Monetization, RapidAPI paid plans, MCPize x402)**: intentionally **not enabled** in this release.
 
@@ -659,7 +698,7 @@ kr-apt-school-mcp/
 
 ## Testing
 
-`python scripts/test_api.py` runs 166 checks in ~10 s and writes `tests/test_results.json` (the `benchmark_ms` block holds query timings; `details_load_ms` is the lazy detail-load time):
+`python scripts/test_api.py` runs 185 checks in ~16 s and writes `tests/test_results.json` (the `benchmark_ms` block holds query timings; `details_load_ms` is the lazy detail-load time):
 
 - Dataset integrity: 9,737 complexes, 82 regions, v1.8.0/2026-12-20, attribution list, PII scan, scoring parity with documented dataset counts.
 - Real tool queries (name search with pagination, region+budget sort, metrics by id and K-apt code, budget sort with school weight, filters, custom weights, regions) + 6 snapshot parity checks.
@@ -697,10 +736,12 @@ Use the contact / Issues link on the marketplace listing (Apify Store or RapidAP
 
 ### 제공 툴
 
-1. **`search_complex`** — 단지명(`q`, 띄어쓰기·하이픈·괄호 무시, 에스클래스=S클래스), 시·도(`sido`), 시·군·구(`region`), 예산(`budget_max_eok`/`budget_min_eok`, 84㎡ 환산 억원), 공용관리비(`max_maint_fee_84`), 세대수(`min_households`), 준공연도(`built_after`), 역 도보(`max_station_walk_min`), 학군·균형 점수(`min_school_score`, `min_balance_score`)로 검색. 카드만 반환하며 `limit` 1~25(기본 20)·`offset` 0~250 페이지네이션.
+1. **`search_complex`** — 단지명(`q`, 띄어쓰기·하이픈·괄호 무시, 에스클래스=S클래스), 시·도(`sido`), 시·군·구(`region`), 예산(`budget_max_eok`/`budget_min_eok`, 84㎡ 환산 억원), 공용관리비(`max_maint_fee_84`), 세대수(`min_households`), 준공연도(`built_after`), 역 도보(`max_station_walk_min`), 학군·균형 점수(`min_school_score`, `min_balance_score`)로 검색. 카드만 반환하며 `limit` 1~25(기본 20)·`offset` 0~250 페이지네이션. 각 카드에 `학군` pSEO 딥링크(`url`·`region_url`·`dong_url`·`fee_meter_url`)가 포함됩니다.
 2. **`get_complex_metrics`** — 단지 1곳의 전체 지표 조회(`id`/`kapt_code`/정확한 `name`): 국토부 매매·전세·월세·분양권 실거래, K-apt 공용관리비(84㎡ 부과면적 기준)·장기수선충당금·주차, 배정 초등학교·최근접 중/고교·진학 지표, 학원(500m/1km/3km), 어린이집·유치원, 지하철, 생활편의, 인구, 백분위 점수. 월별 평당 실거래 시계열은 2026-01~2026-12(12개월, 월 라벨 포함)입니다.
 3. **`recommend_by_budget`** — 예산·지역 안에서 아이 나이 프로필(`infant`/`elem`/`mid`/`high`/`plan`)과 `school_weight`(0~1) 또는 사용자 정의 축 `weights`로 단지를 정렬하는 참고 도구. `limit` 1~20(기본 10)·`offset` 0~100, `min_households`·`built_after`·`min_sale_count_3m` 필터 지원. 응답의 각 항목은 `order`(정렬 순번)와 `score_breakdown`(점수 산출 내역), 제외 수(`coord_approx`, `no_price`, `over_budget`, `filtered_out`, `insufficient_data`)를 포함합니다. **우열 평가나 추천 보증이 아닌 사용자 가중치 기반 상대 백분위 정렬입니다.**
-4. **`list_regions`** — 82개 지역 ID·라벨·시도·단지 수 목록(무료).
+4. **`list_regions`** — 82개 지역 ID·라벨·시도·단지 수 목록(무료). 각 행에 `학군` 지역 페이지 `url`과 `dong_count`를 포함합니다.
+
+**반환 링크(학군 ↔ MCP 양방향 연동)**: 모든 단지 항목에는 `url`(`https://hakgun.pages.dev/apt/{complex_id}/`), `region_url`(`https://hakgun.pages.dev/region/{region_slug}/`), `dong_url`(`https://hakgun.pages.dev/region/{region_slug}/{dong_slug}/`, 동 없는 분양·공공분양 205곳은 생략), 관리비미터 페이지가 있는 800곳에는 `fee_meter_url`(`https://apt-fee-meter.pages.dev/complex/{kapt_code}/`)이 붙습니다. 모든 응답 최상위 `links`에는 메인 마법사(`https://hakgun.pages.dev/#recommendHero`), 관리비미터(`https://apt-fee-meter.pages.dev/`), 리틀리(`https://litt.ly/cranbeldor`) CTA가 들어 있습니다(모두 무료). 링크 맵은 `scripts/build_pseo_links.py`가 확정 URL 매핑으로부터 `data/pseo_links.json.gz`로 생성하며 데이터셋과 1:1 대조합니다.
 
 ### 사용 예시
 
@@ -747,6 +788,7 @@ curl -s "http://localhost:8787/v1/recommend_by_budget?sido=인천광역시&regio
 6. **보안·가드**: 전부 읽기 전용, 엄격한 입력 스키마 검증, 정제된 오류 메시지(스택 트레이스 비노출), 기본 레이트리밋 120회/분·읽기 타임아웃 15초·동시연결 64·본문 64KB 상한이 켜져 있습니다.
 7. 상업 게시 전 각 공공데이터 원천의 이용허락범위(출처표시·재배포 조건)와 OSM ODbL 표시를 최종 확인하고 증빙을 보관합니다.
 8. **GitLab 공개 미러**: <https://gitlab.com/cranbeldor1/kr-apt-school-mcp> — GitHub `main`과 같은 소스(README의 `학군`·`관리비미터`·`계산해봄`·`리틀리` 링크 포함).
+9. **학군 pSEO ↔ MCP 딥링크**: `학군` pSEO 10,752쪽(2026-12-21 빌드)과 MCP 응답을 양방향 연결했습니다. 응답의 각 단지 카드·상세 객체에 `url`·`region_url`·`dong_url`·`fee_meter_url`, 최상위에 `links`(추천 마법사·관리비미터·리틀리)가 포함되며, `학군` pSEO 페이지는 관리비미터·리틀리로 이어집니다.
 
 ---
 

@@ -7,16 +7,23 @@
 ## Tools (MCP) / Endpoints (REST)
 
 - `search_complex` — GET/POST `/v1/search_complex`
-  Search complexes by Korean name (`q`, max 100 chars; spaces/hyphens/dots/parentheses ignored; 에스클래스 = S클래스), province (`sido`: 서울특별시/경기도/인천광역시, aliases 서울/경기/인천), district (`region`: region id or label e.g. bp/부평구), budget (`budget_max_eok`, `budget_min_eok` in 억원, 84m2-converted reference price), maintenance fee (`max_maint_fee_84`), households (`min_households`), completion year (`built_after`), walk to subway (`max_station_walk_min`), and scores (`min_school_score`, `min_balance_score`). Sort: relevance | balance | school | care | transit | life | housing | price_asc | price_desc | households | built_year | maint_fee_asc | academy_3km | station_walk. `limit` 1–25 (default 20), `offset`. Returns compact cards only.
+  Search complexes by Korean name (`q`, max 100 chars; spaces/hyphens/dots/parentheses ignored; 에스클래스 = S클래스), province (`sido`: 서울특별시/경기도/인천광역시, aliases 서울/경기/인천), district (`region`: region id or label e.g. bp/부평구), budget (`budget_max_eok`, `budget_min_eok` in 억원, 84m2-converted reference price), maintenance fee (`max_maint_fee_84`), households (`min_households`), completion year (`built_after`), walk to subway (`max_station_walk_min`), and scores (`min_school_score`, `min_balance_score`). Sort: relevance | balance | school | care | transit | life | housing | price_asc | price_desc | households | built_year | maint_fee_asc | academy_3km | station_walk. `limit` 1–25 (default 20), `offset`. Returns compact cards only — each card includes exact 학군 pSEO deep links (`url`, `region_url`, `dong_url`, `fee_meter_url`).
 
 - `get_complex_metrics` — GET `/v1/complex/{id}` or GET/POST `/v1/get_complex_metrics`
   Full metrics for one complex by `id` (e.g. bp-101), `kapt_code` (e.g. A44080402), or exact `name`. Returns basic info, price (sale/jeonse/monthly/presale; 12 monthly pyeong series 2026-01..2026-12 with month labels; latest_sale_ym), maintenance fee (K-apt 84m2 BILLED-area basis, readable 10-item breakdown_krw, reserve fund), parking, school indicators (assigned elementary school, nearest middle/high, advancement rates, *_students_per_teacher), academies, childcare (kindergarten region fee), transit, life, study, population, scores. Korean enum values are mapped in `/v1/meta` → `enum_dictionary`.
 
 - `recommend_by_budget` — GET/POST `/v1/recommend_by_budget`
-  Sort complexes within `budget_eok` and `sido`/`region` by transparent weighted percentile scores (a reference sorting tool, NOT a quality rating or recommendation). `age_profile`: infant | elem | mid | high | plan (5-axis balance). `school_weight` (0–1): final = round((1-w) × base + w × school_axis). `weights`: custom axis weights {school, care, transit, life, housing}, values > 0. Optional filters: `min_households`, `built_after`, `min_sale_count_3m`. Returns `order` (1-based sort position), `score_breakdown`, and exclusion counts (coord_approx, no_price, over_budget, filtered_out, insufficient_data). `limit` 1–20 (default 10).
+  Sort complexes within `budget_eok` and `sido`/`region` by transparent weighted percentile scores (a reference sorting tool, NOT a quality rating or recommendation). `age_profile`: infant | elem | mid | high | plan (5-axis balance). `school_weight` (0–1): final = round((1-w) × base + w × school_axis). `weights`: custom axis weights {school, care, transit, life, housing}, values > 0. Optional filters: `min_households`, `built_after`, `min_sale_count_3m`. Returns `order` (1-based sort position), `score_breakdown`, exclusion counts (coord_approx, no_price, over_budget, filtered_out, insufficient_data) and each same pSEO deep-link fields (`url`, `region_url`, `dong_url`, `fee_meter_url`) + top-level `links`.
 
 - `list_regions` — GET `/v1/regions`
-  List the 82 covered city/district regions (region_id, label, sido, complexes).
+  List the 82 covered city/district regions (region_id, label, sido, complexes, `url` = exact 학군 region page, `dong_count`).
+
+## Companion pSEO deep links — 학군 (hakgun.pages.dev) ↔ MCP
+
+Every tool response is pre-linked to the companion **학군** pSEO site (10,752 pages: 9,737 complex + 82 region + 932 dong + 1 directory, snapshot 2026-12-18) and **관리비미터** (800 complex pages), all free (0 KRW):
+- Complex card / `complex` object fields: `url` = `https://hakgun.pages.dev/apt/{complex_id}/`, `region_url` = `https://hakgun.pages.dev/region/{region_slug}/`, `dong_url` = `https://hakgun.pages.dev/region/{region_slug}/{dong_slug}/` (omitted for 205 presale/public-sale complexes without a dong), `fee_meter_url` = `https://apt-fee-meter.pages.dev/complex/{kapt_code}/` (present for the 800 covered complexes).
+- Every response carries top-level `links`: `hakgun` (https://hakgun.pages.dev/), `wizard` (https://hakgun.pages.dev/#recommendHero, 3-step recommendation wizard), `directory` (https://hakgun.pages.dev/region/), `fee_meter` (https://apt-fee-meter.pages.dev/), `littly` (https://litt.ly/cranbeldor).
+- `query.region_url` is set when a region filter is used; `/v1/meta` → `pseo_links` documents counts, URL patterns and CTA links. The 학군 pSEO pages link back to this MCP/REST API and to 관리비미터/리틀리.
 
 ## Score definition (reference only, not a rating)
 

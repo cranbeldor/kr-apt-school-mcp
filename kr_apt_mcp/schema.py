@@ -28,6 +28,16 @@ def sanitize_text(value: Any, max_len: int = 60) -> str:
     return s[:max_len] + ("\u2026" if len(s) > max_len else "")
 
 _META_PROP = {"type": "object", "description": "Dataset metadata: version, data_as_of, attribution, licenses, disclaimer."}
+_LINKS_PROP = {
+    "type": "object",
+    "description": (
+        "Companion-site CTA links (all free, 0 KRW): hakgun (https://hakgun.pages.dev/), wizard "
+        "(https://hakgun.pages.dev/#recommendHero, 3-step recommendation wizard), directory "
+        "(https://hakgun.pages.dev/region/), fee_meter (https://apt-fee-meter.pages.dev/, 관리비미터), "
+        "littly (https://litt.ly/cranbeldor). Every complex card also carries url (= 학군 pSEO page "
+        "https://hakgun.pages.dev/apt/{complex_id}/), region_url, dong_url and, when available, fee_meter_url."
+    ),
+}
 
 SEARCH_COMPLEX_SCHEMA: Dict[str, Any] = {
     "type": "object",
@@ -98,13 +108,14 @@ _SEARCH_OUTPUT = {
         "total": {"type": "integer"}, "count": {"type": "integer"}, "offset": {"type": "integer"},
         "limit": {"type": "integer"}, "has_more": {"type": "boolean"},
         "results": {"type": "array", "items": {"type": "object"}},
+        "links": _LINKS_PROP,
         "meta": _META_PROP,
     },
     "required": ["ok", "tool", "total", "count", "results"],
 }
 _METRICS_OUTPUT = {
     "type": "object",
-    "properties": {"ok": {"type": "boolean"}, "tool": {"type": "string"}, "complex": {"type": "object"}, "meta": _META_PROP},
+    "properties": {"ok": {"type": "boolean"}, "tool": {"type": "string"}, "complex": {"type": "object"}, "links": _LINKS_PROP, "meta": _META_PROP},
     "required": ["ok", "tool", "complex"],
 }
 _RECOMMEND_OUTPUT = {
@@ -113,13 +124,13 @@ _RECOMMEND_OUTPUT = {
         "ok": {"type": "boolean"}, "tool": {"type": "string"}, "query": {"type": "object"},
         "total_candidates": {"type": "integer"}, "count": {"type": "integer"},
         "excluded": {"type": "object"}, "scoring": {"type": "object"},
-        "results": {"type": "array", "items": {"type": "object"}}, "meta": _META_PROP,
+        "results": {"type": "array", "items": {"type": "object"}}, "links": _LINKS_PROP, "meta": _META_PROP,
     },
     "required": ["ok", "tool", "total_candidates", "results"],
 }
 _REGIONS_OUTPUT = {
     "type": "object",
-    "properties": {"ok": {"type": "boolean"}, "tool": {"type": "string"}, "count": {"type": "integer"}, "results": {"type": "array", "items": {"type": "object"}}, "meta": _META_PROP},
+    "properties": {"ok": {"type": "boolean"}, "tool": {"type": "string"}, "count": {"type": "integer"}, "results": {"type": "array", "items": {"type": "object"}}, "links": _LINKS_PROP, "meta": _META_PROP},
     "required": ["ok", "tool", "count", "results"],
 }
 
@@ -130,7 +141,10 @@ TOOLS = [
             "Search 9,737 apartment complexes in Seoul, Gyeonggi, and Incheon (South Korea) by Korean name, province/district, "
             "budget (84m2-converted reference price in 억원), maintenance fee, households, completion year, or percentile scores. "
             "Returns compact cards with MOLIT resale price, K-apt maintenance fee/parking, assigned elementary school, "
-            "school/academy indicators, and 0-100 reference scores. Snapshot 2026-12-20."
+            "school/academy indicators, and 0-100 reference scores. Every card includes exact 학군 pSEO deep links: "
+            "url (https://hakgun.pages.dev/apt/{id}/), region_url, dong_url, and fee_meter_url (관리비미터) when available; "
+            "the response carries CTA links (recommendation wizard https://hakgun.pages.dev/#recommendHero, 관리비미터, "
+            "리틀리 https://litt.ly/cranbeldor). Snapshot 2026-12-20."
         ),
         "inputSchema": SEARCH_COMPLEX_SCHEMA,
         "outputSchema": _SEARCH_OUTPUT,
@@ -142,7 +156,9 @@ TOOLS = [
             "Get full metrics for one Korean apartment complex: MOLIT resale/jeonse/monthly transactions, K-apt common "
             "maintenance fee and reserve fund (84m2 billed-area basis), parking, school indicators (assigned elementary "
             "school, nearest middle/high school, advancement rates), academies, childcare, transit, living amenities, "
-            "population, presale info, and percentile scores. Accepts complex id, K-apt code, or exact name. Snapshot 2026-12-20."
+            "population, presale info, and percentile scores. Accepts complex id, K-apt code, or exact name. "
+            "Includes exact 학군 pSEO deep links (url https://hakgun.pages.dev/apt/{id}/, region_url, dong_url, "
+            "fee_meter_url when available) and CTA links in the response. Snapshot 2026-12-20."
         ),
         "inputSchema": GET_COMPLEX_METRICS_SCHEMA,
         "outputSchema": _METRICS_OUTPUT,
@@ -154,7 +170,9 @@ TOOLS = [
             "Sort apartment complexes within a budget and region by user-weighted percentile scores (a reference sorting tool, "
             "not a quality rating or recommendation). Choose an age profile (infant / elem / mid / high / plan) and optionally "
             "emphasize the school/academy axis with school_weight (0-1) or supply custom axis weights. Returns each item's "
-            "order, score_breakdown, 84m2-converted price, maintenance fee, assigned school, and exclusion counts. Snapshot 2026-12-20."
+            "order, score_breakdown, 84m2-converted price, maintenance fee, assigned school, exclusion counts, and exact "
+            "학군 pSEO deep links (url https://hakgun.pages.dev/apt/{id}/, region_url, dong_url, fee_meter_url); "
+            "the response carries CTA links (recommendation wizard, 관리비미터, 리틀리). Snapshot 2026-12-20."
         ),
         "inputSchema": RECOMMEND_BY_BUDGET_SCHEMA,
         "outputSchema": _RECOMMEND_OUTPUT,
@@ -164,7 +182,9 @@ TOOLS = [
         "name": "list_regions",
         "description": (
             "List the 82 city/district regions (region_id, Korean label, province) covered by the dataset, with the "
-            "number of complexes in each. Use the returned region_id or label with search_complex and recommend_by_budget."
+            "number of complexes in each, plus the exact 학군 pSEO region page url (https://hakgun.pages.dev/region/{region_slug}/) "
+            "and dong_count. Use the returned region_id or label with search_complex and recommend_by_budget. "
+            "The response carries CTA links (recommendation wizard, 관리비미터, 리틀리)."
         ),
         "inputSchema": LIST_REGIONS_SCHEMA,
         "outputSchema": _REGIONS_OUTPUT,

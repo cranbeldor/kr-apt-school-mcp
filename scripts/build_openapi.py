@@ -113,6 +113,18 @@ def main():
         "example": e1["scores"],
     }
 
+    links_schema = {
+        "type": "object",
+        "description": "Companion-site CTA links embedded in every response (all free, 0 KRW): hakgun (https://hakgun.pages.dev/), wizard (https://hakgun.pages.dev/#recommendHero, 3-step recommendation wizard), directory (https://hakgun.pages.dev/region/), fee_meter (https://apt-fee-meter.pages.dev/, 관리비미터), littly (https://litt.ly/cranbeldor, 리틀리).",
+        "properties": {
+            "hakgun": {"type": "string", "example": "https://hakgun.pages.dev/"},
+            "wizard": {"type": "string", "example": "https://hakgun.pages.dev/#recommendHero"},
+            "directory": {"type": "string", "example": "https://hakgun.pages.dev/region/"},
+            "fee_meter": {"type": "string", "example": "https://apt-fee-meter.pages.dev/"},
+            "littly": {"type": "string", "example": "https://litt.ly/cranbeldor"},
+        },
+    }
+
     complex_card = {
         "type": "object",
         "properties": {
@@ -143,6 +155,10 @@ def main():
             "general_high_univ4y_rate": {"type": "number", "nullable": True, "description": "Nearest general high school 4-year university share among university entrants (%) — re-takers, employed, non-enrolled excluded from the denominator"},
             "academy_3km": {"type": "integer", "nullable": True},
             "station_walk_min": {"type": "number", "nullable": True, "description": "Estimated walking minutes to nearest subway station (OSM-derived, ODbL 1.0)"},
+            "url": {"type": "string", "description": "Exact 학군 pSEO deep link for this complex: https://hakgun.pages.dev/apt/{complex_id}/", "example": e1.get("url")},
+            "region_url": {"type": "string", "description": "Exact 학군 pSEO region page: https://hakgun.pages.dev/region/{region_slug}/", "example": e1.get("region_url")},
+            "dong_url": {"type": "string", "nullable": True, "description": "Exact 학군 pSEO dong page: https://hakgun.pages.dev/region/{region_slug}/{dong_slug}/ (omitted for the 205 presale/public-sale complexes that have no dong)", "example": e1.get("dong_url")},
+            "fee_meter_url": {"type": "string", "nullable": True, "description": "관리비미터 complex page https://apt-fee-meter.pages.dev/complex/{kapt_code}/; present for the 800 covered complexes", "example": "https://apt-fee-meter.pages.dev/complex/A10023810/"},
             "scores": ref("Scores"),
             "data_quality": {"type": "object", "nullable": True, "description": "Present for Incheon complexes: {\"incheon_hira_amenities\": true} means pediatric_clinic and pharmacy indicators are null and excluded from the life/infant scores for this record.", "properties": {"incheon_hira_amenities": {"type": "boolean"}}},
         },
@@ -324,6 +340,10 @@ def main():
             },
             "study": {"type": "object", "properties": {"study_cafe_1km": {"type": "integer", "nullable": True}, "study_only_cafe_1km": {"type": "integer", "nullable": True}, "study_cafe_500m": {"type": "integer", "nullable": True}, "study_cafe_3km": {"type": "integer", "nullable": True}, "study_only_cafe_3km": {"type": "integer", "nullable": True}}},
             "population": {"type": "object", "properties": {"admin_dong": {"type": "string", "nullable": True}, "total": {"type": "integer", "nullable": True}, "school_age_6_17": {"type": "integer", "nullable": True}, "school_age_pct": {"type": "number", "nullable": True}, "elem_age_6_11": {"type": "integer", "nullable": True}, "elem_age_pct": {"type": "number", "nullable": True}, "age_0_5_pct": {"type": "number", "nullable": True}, "age_65_plus_pct": {"type": "number", "nullable": True}}},
+            "url": {"type": "string", "description": "Exact 학군 pSEO deep link: https://hakgun.pages.dev/apt/{complex_id}/", "example": c.get("url")},
+            "region_url": {"type": "string", "description": "Exact 학군 pSEO region page: https://hakgun.pages.dev/region/{region_slug}/", "example": c.get("region_url")},
+            "dong_url": {"type": "string", "nullable": True, "description": "Exact 학군 pSEO dong page (omitted when the complex has no dong)", "example": c.get("dong_url")},
+            "fee_meter_url": {"type": "string", "nullable": True, "description": "관리비미터 complex page https://apt-fee-meter.pages.dev/complex/{kapt_code}/ (800 covered complexes)", "example": c.get("fee_meter_url")},
             "scores": ref("Scores"),
             "data_quality": {"type": "object", "nullable": True, "description": "Present when an indicator has a known source-coverage limitation (e.g. Incheon HIRA pediatric/pharmacy counts)."},
         },
@@ -346,12 +366,13 @@ def main():
 
     schemas = {
         "Scores": scores,
+        "Links": links_schema,
         "ComplexCard": complex_card,
         "ComplexMetrics": complex_metrics,
         "Meta": meta_schema,
         "ErrorDetail": {"type": "object", "properties": {"code": {"type": "string"}, "message": {"type": "string"}, "details": {"type": "object"}}},
         "ErrorResponse": {"type": "object", "properties": {"ok": {"type": "boolean", "example": False}, "error": ref("ErrorDetail"), "meta": ref("Meta")}},
-        "MetaEnvelope": {"allOf": [{"type": "object", "properties": {"ok": {"type": "boolean"}}}, ref("Meta"), {"type": "object", "properties": {"coverage": {"type": "object"}, "score_definition": {"type": "object"}, "field_dictionary": {"type": "object"}, "enum_dictionary": {"type": "object"}, "data_quality_notes": {"type": "object"}, "refresh_policy": {"type": "string"}, "no_bulk_extraction_note": {"type": "string"}, "attribution_required": {"type": "array", "items": {"type": "string"}}, "sources": {"type": "array", "items": {"type": "object"}}}}]},
+        "MetaEnvelope": {"allOf": [{"type": "object", "properties": {"ok": {"type": "boolean"}}}, ref("Meta"), {"type": "object", "properties": {"coverage": {"type": "object"}, "score_definition": {"type": "object"}, "field_dictionary": {"type": "object"}, "enum_dictionary": {"type": "object"}, "data_quality_notes": {"type": "object"}, "pseo_links": {"type": "object", "description": "Companion 학군 pSEO deep-link coverage (9,737 complex + 82 region + 932 dong pages), URL patterns and CTA links"}, "refresh_policy": {"type": "string"}, "no_bulk_extraction_note": {"type": "string"}, "attribution_required": {"type": "array", "items": {"type": "string"}}, "sources": {"type": "array", "items": {"type": "object"}}}}]},
         "SearchRequest": {
             "type": "object", "additionalProperties": False,
             "properties": {
@@ -370,7 +391,7 @@ def main():
             "properties": {
                 "ok": {"type": "boolean"}, "tool": {"type": "string", "example": "search_complex"}, "query": {"type": "object"},
                 "total": {"type": "integer"}, "count": {"type": "integer"}, "offset": {"type": "integer"}, "limit": {"type": "integer"},
-                "has_more": {"type": "boolean"}, "results": {"type": "array", "items": ref("ComplexCard")}, "meta": ref("Meta"),
+                "has_more": {"type": "boolean"}, "results": {"type": "array", "items": ref("ComplexCard")}, "links": ref("Links"), "meta": ref("Meta"),
             },
         },
         "MetricsRequest": {
@@ -378,7 +399,7 @@ def main():
             "anyOf": [{"required": ["id"]}, {"required": ["kapt_code"]}, {"required": ["name"]}],
             "properties": {"id": {"type": "string", "description": "Complex id (bp-101) or K-apt code"}, "kapt_code": {"type": "string"}, "name": {"type": "string", "description": "Exact apartment name"}},
         },
-        "MetricsResponse": {"type": "object", "properties": {"ok": {"type": "boolean"}, "tool": {"type": "string", "example": "get_complex_metrics"}, "complex": ref("ComplexMetrics"), "meta": ref("Meta")}},
+        "MetricsResponse": {"type": "object", "properties": {"ok": {"type": "boolean"}, "tool": {"type": "string", "example": "get_complex_metrics"}, "complex": ref("ComplexMetrics"), "links": ref("Links"), "meta": ref("Meta")}},
         "RecommendRequest": {
             "type": "object", "additionalProperties": False,
             "properties": {
@@ -408,11 +429,11 @@ def main():
                 "total_candidates": {"type": "integer"}, "count": {"type": "integer"}, "offset": {"type": "integer"}, "limit": {"type": "integer"},
                 "has_more": {"type": "boolean"},
                 "excluded": {"type": "object", "properties": {"coord_approx": {"type": "integer"}, "no_price": {"type": "integer"}, "over_budget": {"type": "integer"}, "filtered_out": {"type": "integer"}, "insufficient_data": {"type": "integer"}}},
-                "scoring": {"type": "object"}, "results": {"type": "array", "items": ref("RecommendResult")}, "meta": ref("Meta"),
+                "scoring": {"type": "object"}, "results": {"type": "array", "items": ref("RecommendResult")}, "links": ref("Links"), "meta": ref("Meta"),
             },
         },
-        "RegionItem": {"type": "object", "properties": {"region_id": {"type": "string"}, "label": {"type": "string"}, "sido": {"type": "string"}, "complexes": {"type": "integer"}}},
-        "RegionsResponse": {"type": "object", "properties": {"ok": {"type": "boolean"}, "tool": {"type": "string", "example": "list_regions"}, "query": {"type": "object"}, "count": {"type": "integer"}, "results": {"type": "array", "items": ref("RegionItem")}, "meta": ref("Meta")}},
+        "RegionItem": {"type": "object", "properties": {"region_id": {"type": "string"}, "label": {"type": "string"}, "sido": {"type": "string"}, "complexes": {"type": "integer"}, "url": {"type": "string", "description": "Exact 학군 pSEO region page: https://hakgun.pages.dev/region/{region_slug}/"}, "dong_count": {"type": "integer", "description": "Number of dong pSEO pages under this region"}}},
+        "RegionsResponse": {"type": "object", "properties": {"ok": {"type": "boolean"}, "tool": {"type": "string", "example": "list_regions"}, "query": {"type": "object"}, "count": {"type": "integer"}, "results": {"type": "array", "items": ref("RegionItem")}, "links": ref("Links"), "meta": ref("Meta")}},
         "HealthResponse": {"type": "object", "properties": {"ok": {"type": "boolean"}, "status": {"type": "string"}, "product": {"type": "string"}, "version": {"type": "string"}, "dataset_version": {"type": "string"}, "data_as_of": {"type": "string"}, "complexes": {"type": "integer"}, "regions": {"type": "integer"}, "load_ms": {"type": "number"}, "charging": {"type": "object"}}},
     }
 
@@ -421,7 +442,7 @@ def main():
         "/healthz": {"get": {"tags": ["meta"], "operationId": "healthz", "summary": "Health check alias (load balancers / containers)", "security": [], "responses": {"200": resp("Server status and dataset info", ref("HealthResponse")), "429": {"$ref": "#/components/responses/TooManyRequests"}, "500": {"$ref": "#/components/responses/InternalError"}}}},
         "/v1/meta": {"get": {"tags": ["meta"], "operationId": "getMeta", "summary": "Dataset metadata, coverage, score formulas, field dictionary, enum dictionary, data quality notes, sources", "responses": {"200": resp("Public metadata", ref("MetaEnvelope")), "401": {"$ref": "#/components/responses/Unauthorized"}, "429": {"$ref": "#/components/responses/TooManyRequests"}, "500": {"$ref": "#/components/responses/InternalError"}}}},
         "/v1/sources": {"get": {"tags": ["meta"], "operationId": "getSources", "summary": "Source and license registry", "responses": {"200": resp("Source registry", {"type": "object", "properties": {"ok": {"type": "boolean"}, "sources": {"type": "array", "items": {"type": "object"}}, "meta": ref("Meta")}}), "401": {"$ref": "#/components/responses/Unauthorized"}, "429": {"$ref": "#/components/responses/TooManyRequests"}, "500": {"$ref": "#/components/responses/InternalError"}}}},
-        "/v1/regions": {"get": {"tags": ["meta"], "operationId": "listRegions", "summary": "List the 82 covered city/district regions", "parameters": P("sido"), "responses": {"200": resp("Regions with complex counts", ref("RegionsResponse"), {"ok": True, "tool": "list_regions", "count": 10, "results": ex_regions["results"], "meta": ex_regions["meta"]}), **std_errors}}},
+        "/v1/regions": {"get": {"tags": ["meta"], "operationId": "listRegions", "summary": "List the 82 covered city/district regions", "parameters": P("sido"), "responses": {"200": resp("Regions with complex counts", ref("RegionsResponse"), {"ok": True, "tool": "list_regions", "count": 10, "results": ex_regions["results"], "links": ex_regions["links"], "meta": ex_regions["meta"]}), **std_errors}}},
         "/v1/search_complex": {
             "get": {
                 "tags": ["search"], "operationId": "searchComplexGet", "summary": "Search apartment complexes (query string)",
@@ -492,6 +513,12 @@ def main():
                 "- `get_complex_metrics` — GET `/v1/complex/{id}` or GET/POST `/v1/get_complex_metrics`\n"
                 "- `recommend_by_budget` — GET/POST `/v1/recommend_by_budget`\n"
                 "- `list_regions` — GET `/v1/regions`\n\n"
+                "**Companion pSEO deep links (학군 ↔ MCP)**: every complex card/metrics object carries `url` (exact 학군 pSEO page "
+                "`https://hakgun.pages.dev/apt/{complex_id}/`), `region_url` (`https://hakgun.pages.dev/region/{region_slug}/`), "
+                "`dong_url` (`https://hakgun.pages.dev/region/{region_slug}/{dong_slug}/`) and `fee_meter_url` "
+                "(`https://apt-fee-meter.pages.dev/complex/{kapt_code}/`, 800 covered complexes). Every response carries a top-level "
+                "`links` object with CTA links: recommendation wizard `https://hakgun.pages.dev/#recommendHero`, 관리비미터 "
+                "`https://apt-fee-meter.pages.dev/`, 리틀리 `https://litt.ly/cranbeldor`. All companion sites are free (0 KRW).\n\n"
                 "**Properties**: 100% local normalized JSON snapshot (no upstream calls, sub-50 ms warm queries, no personal data). "
                 "Attribution: MOLIT Real Transaction Public System, K-apt / MOLIT common maintenance fee data, schoolinfo (KERIS) · Ministry of Education, "
                 "Korea Educational Environments Protection Agency (attendance zones & school locations), Incheon/Gyeonggi/Seoul education offices, "

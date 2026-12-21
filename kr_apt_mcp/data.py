@@ -38,6 +38,21 @@ PROFILE_FIELD_NAMES = {
 AXIS_KEYS = ("school", "care", "transit", "life", "housing")
 PROFILE_KEYS = ("infant", "elem", "mid", "high", "plan")
 
+# Companion-site CTA links embedded in every tool response (all free, 0 KRW).
+COMPANION_CTA = {
+    "hakgun": "https://hakgun.pages.dev/",
+    "wizard": "https://hakgun.pages.dev/#recommendHero",
+    "directory": "https://hakgun.pages.dev/region/",
+    "fee_meter": "https://apt-fee-meter.pages.dev/",
+    "littly": "https://litt.ly/cranbeldor",
+}
+PSEO_LINKS_NOTE = (
+    "Every complex card carries precomputed deep links into the companion 학군 pSEO pages "
+    "(url = https://hakgun.pages.dev/apt/{complex_id}/, region_url, dong_url) and, when the complex has a "
+    "관리비미터 page, fee_meter_url. Top-level 'links' are CTA links for the 학군 recommendation wizard, "
+    "관리비미터 and the 리틀리 store. All companion sites are free (0 KRW)."
+)
+
 SORT_KEYS = {
     "relevance": None,
     "balance": ("scores.balance", -1),
@@ -148,6 +163,22 @@ class Dataset:
                 self.sources = json.load(f).get("sources", [])
         except FileNotFoundError:
             self.sources = []
+        # Precomputed 학군 pSEO deep-link map (data/pseo_links.json.gz, optional):
+        # complexes {id: url}, regions {id: {url, slug, dongs {dong: url}}}, fee_meter {base_url, kapt_codes}, cta.
+        self.pseo: Optional[dict] = None
+        pseo_path = os.path.join(self.data_dir, "pseo_links.json.gz")
+        if os.path.isfile(pseo_path):
+            try:
+                with gzip.open(pseo_path, "rt", encoding="utf-8") as f:
+                    self.pseo = json.load(f)
+            except Exception:
+                self.pseo = None
+        self.pseo_complexes: Dict[str, str] = (self.pseo or {}).get("complexes") or {}
+        self.pseo_regions: Dict[str, dict] = (self.pseo or {}).get("regions") or {}
+        _fee = (self.pseo or {}).get("fee_meter") or {}
+        self.pseo_fee_base: str = _fee.get("base_url") or "https://apt-fee-meter.pages.dev/complex/"
+        self.pseo_fee_codes = set(_fee.get("kapt_codes") or [])
+        self.pseo_cta: Dict[str, str] = {**COMPANION_CTA, **((self.pseo or {}).get("cta") or {})}
         self.regions: List[dict] = idx_doc.get("regions", [])
         self.region_by_id: Dict[str, dict] = {r["id"]: r for r in self.regions}
         self.items: List[dict] = idx_doc.get("items", [])
@@ -202,7 +233,40 @@ class Dataset:
             "refresh_policy": self.meta.get("refresh_policy"),
             "no_bulk_extraction_note": self.meta.get("no_bulk_extraction_note"),
             "sources": self.sources,
+            "pseo_links": {
+                "note": PSEO_LINKS_NOTE,
+                "counts": (self.pseo or {}).get("counts", {}),
+                "patterns": (self.pseo or {}).get("patterns", {}),
+                "cta": self.cta_links(),
+            },
         }
+
+    # ------------------------------------------------------------------ pSEO deep links
+    def cta_links(self) -> dict:
+        """Companion-site CTA links included in every tool response (학군 wizard, 관리비미터, 리틀리)."""
+        return dict(self.pseo_cta)
+
+    def region_url(self, region_id: Optional[str]) -> Optional[str]:
+        if not region_id:
+            return None
+        return (self.pseo_regions.get(region_id) or {}).get("url")
+
+    def _pseo_fields(self, it: dict) -> dict:
+        """Exact deep links for one complex: 학군 pSEO page, region page, dong page, 관리비미터 page."""
+        out: Dict[str, Any] = {}
+        url = self.pseo_complexes.get(it["id"])
+        if url:
+            out["url"] = url
+        reg = self.pseo_regions.get(it["region_id"]) or {}
+        if reg.get("url"):
+            out["region_url"] = reg["url"]
+        dong_url = (reg.get("dongs") or {}).get(it.get("dong") or "")
+        if dong_url:
+            out["dong_url"] = dong_url
+        kapt = it.get("kapt_code")
+        if kapt and kapt in self.pseo_fee_codes:
+            out["fee_meter_url"] = self.pseo_fee_base + kapt + "/"
+        return out
 
     # ------------------------------------------------------------------ helpers
     def _resolve_sido(self, value: Any) -> Optional[str]:
@@ -302,9 +366,11 @@ class Dataset:
             raise ApiError("INVALID_ARGUMENT", f"'{name}' must be <= {hi} (got {i}).")
         return i
 
-    @staticmethod
-    def _card(it: dict) -> dict:
-        """Compact result row for list queries (keeps responses token-efficient)."""
+    def _card(self, it: dict) -> dict:
+        """Compact result row for list queries (keeps responses token-efficient).
+
+        Includes the exact 학군 pSEO deep links: url (complex page), region_url, dong_url, fee_meter_url.
+        """
         card = {
             "id": it["id"],
             "kapt_code": it.get("kapt_code"),
@@ -335,6 +401,7 @@ class Dataset:
             "station_walk_min": it["transit"]["station_walk_min"],
             "scores": it.get("scores"),
         }
+        card.update(self._pseo_fields(it))
         if it.get("sido") == "인천광역시":
             card["data_quality"] = {"incheon_hira_amenities": True}
         return card
@@ -471,6 +538,7 @@ class Dataset:
             "query": {
                 "q": q_raw or None, "sido": sido_n, "region": reg["id"] if reg else None,
                 "region_label": reg["label"] if reg else None,
+                "region_url": self.region_url(reg["id"]) if reg else None,
                 "budget_max_eok": budget_max, "budget_min_eok": budget_min,
                 "min_school_score": min_school, "min_balance_score": min_balance,
                 "max_maint_fee_84": max_fee, "min_households": min_hh, "built_after": built_after_i,
@@ -483,6 +551,7 @@ class Dataset:
             "limit": limit_i,
             "has_more": offset_i + len(rows) < total,
             "results": rows,
+            "links": self.cta_links(),
             "meta": self.meta_block(),
         }
 
@@ -757,6 +826,7 @@ class Dataset:
             },
             "scores": it["scores"],
         }
+        complex_obj.update(self._pseo_fields(it))
         if is_incheon:
             complex_obj["data_quality"] = {
                 "incheon_hira_amenities": "pediatric_clinic_dist_m, pediatric_clinic_1km and pharmacy_1km are null for Incheon complexes because source HIRA coverage for Incheon is incomplete in this snapshot; they are excluded from the life/infant scores for Incheon."
@@ -765,6 +835,7 @@ class Dataset:
             "ok": True,
             "tool": "get_complex_metrics",
             "complex": complex_obj,
+            "links": self.cta_links(),
             "meta": self.meta_block(),
         }
 
@@ -910,7 +981,8 @@ class Dataset:
             "tool": "recommend_by_budget",
             "query": {
                 "budget_eok": budget, "sido": sido_n, "region": reg["id"] if reg else None,
-                "region_label": reg["label"] if reg else None, "age_profile": profile,
+                "region_label": reg["label"] if reg else None,
+                "region_url": self.region_url(reg["id"]) if reg else None, "age_profile": profile,
                 "school_weight": sw, "weights": axis_w,
                 "min_households": min_hh, "built_after": built_after_i, "min_sale_count_3m": min_rt3,
                 "limit": limit_i, "offset": offset_i,
@@ -929,6 +1001,7 @@ class Dataset:
                 "note": "Sorted by user-selected weighted percentile scores (0-100 relative positions among all 9,737 monitored complexes). This is a reference sorting index, NOT a quality rating, school ranking, recommendation, or appraisal. Coordinates-approximate complexes (coord_approx=true) and complexes missing data are excluded.",
             },
             "results": results,
+            "links": self.cta_links(),
             "meta": self.meta_block(),
         }
 
@@ -943,14 +1016,20 @@ class Dataset:
         for r in self.regions:
             if sido_n is not None and r.get("sido") != sido_n:
                 continue
-            rows.append({
+            row = {
                 "region_id": r["id"], "label": r["label"], "sido": r["sido"],
                 "complexes": counts.get(r["id"], 0),
-            })
+            }
+            pseo = self.pseo_regions.get(r["id"]) or {}
+            if pseo.get("url"):
+                row["url"] = pseo["url"]
+                row["dong_count"] = len(pseo.get("dongs") or {})
+            rows.append(row)
         return {
             "ok": True, "tool": "list_regions",
             "query": {"sido": sido_n},
             "count": len(rows),
             "results": rows,
+            "links": self.cta_links(),
             "meta": self.meta_block(),
         }
