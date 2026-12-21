@@ -34,6 +34,13 @@ these fields. School distances (`elem_dist_m`, `mid_dist_m`, `high_dist_m`), aca
 and pharmacies are NOT OpenStreetMap-derived (school-location public data, commercial district/education
 office data, and HIRA data respectively).
 
+**ODbL 1.0 public offer.** The OpenStreetMap-derived portion of this dataset is published for download,
+under ODbL 1.0, at
+<https://cranbeldor.github.io/kr-apt-school-mcp/odbl/osm_derived_fields.json.gz>
+(notice and field list: <https://cranbeldor.github.io/kr-apt-school-mcp/odbl/README.md>; mirror:
+<https://raw.githubusercontent.com/cranbeldor/Cranbeldor.github.io/main/kr-apt-school-mcp/odbl/osm_derived_fields.json.gz>).
+The same URL is returned in `/v1/sources` (`odbl_offer_url`) and `data/sources.json`.
+
 **Share-Alike (ODbL §§4.4 / 4.6).** ODbL 1.0 is not attribution-only. If you publicly use (including via a
 paid API) a derivative database built from the OSM-derived fields above, you must also offer that
 derivative database — or the OSM-derived portion and the method to obtain it — under ODbL 1.0 and keep it

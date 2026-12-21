@@ -14,9 +14,10 @@
   is **not** included in this file.
 - **Share-Alike**: if you publicly use a derivative database built from this file, you must
   offer that derivative database under ODbL 1.0 and keep it accessible (ODbL §§4.4 / 4.6).
-- **How to publish**: when deploying the API (Apify Store, RapidAPI, or self-hosted), host
-  this folder at a public URL (e.g. the project's GitHub repository `odbl/` path) and record
-  the URL in `ATTRIBUTION.md` and the `/v1/sources` response. The API's no-bulk-extraction
-  note does not restrict rights granted by the ODbL (ODbL §4.7).
+- **Public offer URL (ODbL 1.0)**: this file is published at
+  <https://cranbeldor.github.io/kr-apt-school-mcp/odbl/osm_derived_fields.json.gz>
+  (notice: <https://cranbeldor.github.io/kr-apt-school-mcp/odbl/README.md>).
+  The URL is recorded in `ATTRIBUTION.md`, `data/sources.json` and the `/v1/sources` response.
+  The API's no-bulk-extraction note does not restrict rights granted by the ODbL (ODbL §4.7).
 
 Regenerate with: `python scripts/export_osm_derived.py`

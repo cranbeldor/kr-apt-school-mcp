@@ -282,7 +282,7 @@
     ],
     "disclaimer": "Reference index derived from public Korean data (MOLIT real transactions, K-apt, schoolinfo, education offices, HIRA, MOIS, and OpenStreetMap ODbL 1.0). Percentile scores are relative positions among the 9,737 monitored complexes and are NOT evaluations, rankings, or guarantees of any apartment, school, or neighborhood. No personal data is included. Values are not appraisals; verify with the original sources before any financial or housing decision.",
     "licenses": {
-      "osm_derived_fields": "ODbL 1.0 — © OpenStreetMap contributors (https://www.openstreetmap.org/copyright)",
+      "osm_derived_fields": "ODbL 1.0 — © OpenStreetMap contributors (https://www.openstreetmap.org/copyright) · ODbL 1.0 offer: https://cranbeldor.github.io/kr-apt-school-mcp/odbl/osm_derived_fields.json.gz",
       "public_data": "공공누리/공공데이터포털 조건 — 출처표시 (see data/sources.json)",
       "code": "MIT"
     },

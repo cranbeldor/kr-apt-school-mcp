@@ -12,7 +12,7 @@ Checks:
   * glama.json       (Glama maintainer claim)
   * smithery.yaml    (Smithery container runtime, http startCommand, optional-only configSchema)
   * .actor/pay_per_event.json  (Apify PPE events aligned with charging.EVENT_BY_TOOL)
-  * registry/mcpize.yaml       (MCPize container manifest + x402 pricing, testnet-first)
+  * registry/mcpize.yaml       (OPTIONAL — paid x402 template, not shipped in the free release)
   * README.md / llms.txt / openapi.yaml mentions of the 2026-07-28 endpoint, /healthz, marketplaces
 """
 from __future__ import annotations
@@ -179,7 +179,9 @@ def validate(root: str, strict: bool = False) -> Report:
     else:
         r.fail(".actor/pay_per_event.json present")
 
-    # ---------------------------------------------------------------- MCPize manifest
+    # ---------------------------------------------------------------- MCPize manifest (optional)
+    # The free release ships no monetization template. If an operator later adds
+    # registry/mcpize.yaml (paid x402), validate it; its absence is fine.
     mzp = os.path.join(root, "registry", "mcpize.yaml")
     if os.path.isfile(mzp):
         try:
@@ -209,7 +211,7 @@ def validate(root: str, strict: bool = False) -> Report:
         except Exception as e:
             r.fail("registry/mcpize.yaml parses", repr(e))
     else:
-        r.fail("registry/mcpize.yaml present")
+        r.ok("registry/mcpize.yaml (paid x402 template) is not shipped in the free release", True, "optional / non-monetized")
 
     # ---------------------------------------------------------------- docs / repo consistency
     readme = os.path.join(root, "README.md")

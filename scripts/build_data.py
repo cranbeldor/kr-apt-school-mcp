@@ -299,6 +299,9 @@ SOURCE_REGISTRY = [
         "used_for": "지하철역·노선·도보 추정, 공원·도서관·대형마트 거리, 도서관·마트/편의점 반경 개수, 통학길 큰길 교차 추정, 일부 단지의 동 단위 근사 좌표(ODbL 1.0). ※ 학교 거리(elem/mid/high)는 학교위치 공시(한국교육시설안전원), 소아청소년과·약국 수는 심평원, 학원·독서실은 상가·교육청 자료입니다.",
         "license": "ODbL 1.0 (Open Database License) — © OpenStreetMap contributors · https://www.openstreetmap.org/copyright",
         "url": "https://www.openstreetmap.org/copyright",
+        "odbl_offer_url": "https://cranbeldor.github.io/kr-apt-school-mcp/odbl/osm_derived_fields.json.gz",
+        "odbl_notice_url": "https://cranbeldor.github.io/kr-apt-school-mcp/odbl/README.md",
+        "odbl_license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
         "as_of": "2026-12",
     },
     {
@@ -307,7 +310,7 @@ SOURCE_REGISTRY = [
         "provider": "kr-apt-school-mcp",
         "used_for": "5축 백분위 점수, 나이별 가중 점수, 84㎡ 환산 참고가, 전세가율",
         "license": "파생 지표는 원천별 라이선스(공공데이터 출처표시 / OSM ODbL 1.0)를 승계합니다.",
-        "url": "",
+        "url": "https://cranbeldor.github.io/kr-apt-school-mcp/ATTRIBUTION.md",
         "as_of": "2026-12-20",
     },
 ]
@@ -653,7 +656,7 @@ def main():
             "coord_approx": "228 complexes have district-level approximate coordinates (coord_approx=true) and are excluded from recommend_by_budget.",
         },
         "licenses": {
-            "osm_derived_fields": "ODbL 1.0 — © OpenStreetMap contributors (https://www.openstreetmap.org/copyright)",
+            "osm_derived_fields": "ODbL 1.0 — © OpenStreetMap contributors (https://www.openstreetmap.org/copyright) · ODbL 1.0 offer: https://cranbeldor.github.io/kr-apt-school-mcp/odbl/osm_derived_fields.json.gz",
             "public_data": "공공누리/공공데이터포털 조건 — 출처표시 (see data/sources.json)",
             "code": "MIT",
         },

@@ -2,6 +2,8 @@
 
 작성 2026-12-21 (v1.1.0). 이 문서는 **사용자 확인·계정 로그인 전까지 아무것도 실제 게시하지 않은 상태**의 준비 패키지 설명서입니다.
 
+> **무료(비유료) 배포 기준**: 이 배포는 결제·유료 과금을 전혀 설정하지 않습니다. 아래 유료화(Apify Monetization·MCPize x402·RapidAPI 유료 플랜) 항목은 참고용 설계 문서이며, x402 유료 매니페스트(`mcpize.yaml`)는 패키지에 포함하지 않습니다.
+
 ## 0. 현재 상태
 
 | 구분 | 상태 |
@@ -11,7 +13,7 @@
 | 공식 MCP Registry `server.json` | 준비 완료 (배포 URL 자리표시자 `REPLACE-WITH-DEPLOYED-HOST`) |
 | Glama `glama.json` / Smithery `smithery.yaml` | 준비 완료 (GitHub 저장소 공개 여부는 미결) |
 | Apify PPE `.actor/pay_per_event.json` | 준비 완료 (Console Monetization 미설정 → 과금 안 됨) |
-| MCPize `registry/mcpize.yaml` | 템플릿 (루트로 복사·지갑 입력 전, `base-sepolia` 테스트넷 기준) |
+| MCPize 유료 템플릿 | 무료 배포에는 **미포함** (유료화 승인 시 `mcpize.yaml` 별도 작성) |
 | 실제 배포·등록·계정 연결·유료화 | **미실행 — 사용자 확인 후 진행** |
 
 검증 명령:
@@ -31,7 +33,7 @@ python scripts/preflight_registry.py --set-url https://<배포호스트>/mcp   #
 | `glama.json` | Glama | `maintainers: ["cranbeldor"]` — 조직 소유 저장소가 아니어도 GitHub 계정으로 소유권 주장 가능 |
 | `smithery.yaml` | Smithery | `runtime: container`, `startCommand.type: http`, **모든 항목 선택(optional)** `configSchema` 4개(레이트리밋·API키·허용 Origin·동시연결) → Smithery 채점의 config schema/optional 항목 충족 |
 | `.actor/pay_per_event.json` | Apify Store | PPE 이벤트 3종 선언(`search-complex` $0.005, `get-complex-metrics` $0.01, `recommend-by-budget` $0.01). `list_regions` 무료 |
-| `registry/mcpize.yaml` | MCPize | 컨테이너 매니페스트 템플릿 + x402 가격표(테스트넷 `base-sepolia`, 지갑 자리표시자) |
+| `registry/mcpize.yaml` | MCPize | (무료 배포 미포함) 무료 배포에서는 유료 x402 템플릿을 넣지 않습니다 — 유료화 승인 시 별도 작성 |
 | `scripts/preflight_registry.py` | 로컬 검증 | 위 파일 + README/llms.txt 정합성 검사, `--set-url`, `--strict` |
 
 `server.json` 설명문은 Registry 스키마 제한(≤100자)을 지키며, `name`은 GitHub OAuth 인증 시 `io.github.<GitHub user>/...` 네임스페이스 규칙을 따릅니다. 원격(remotes) 전용 항목은 패키지 소유권 검증이 필요 없지만 **URL이 공개적으로 접근 가능해야** 합니다.
@@ -42,7 +44,7 @@ python scripts/preflight_registry.py --set-url https://<배포호스트>/mcp   #
 |---|---|---|---|
 | A. Apify Server Actor | 기존 `.actor` + `apify push`, Server 활성화(멀티테넌트, 1024MB, idle 300s) | 이미 준비된 패키지·과금(PPE) 연동 | 플랫폼 컴퓨트 비용이 개발자 계정에 계상됨 → Server Actor 단가·idle 설정 확인 필요 |
 | B. Smithery 호스팅 컨테이너 | GitHub 저장소 연결 → `smithery.yaml`+`Dockerfile` 빌드, `PORT=8081` 주입 | HTTPS·호스팅 자동, 컨테이너가 `$PORT`/`/mcp` 지원하도록 수정 완료 | **GitHub 저장소 공개(또는 Smithery 연결) 필요** |
-| C. MCPize Cloud | `registry/mcpize.yaml`을 루트로 복사 → `mcpize deploy` | HTTPS·호스팅·Stripe/x402 결제 대행, 개발자 80% | x402는 Base 지갑 필요, 국내 USDC 정산은 규제 그레이존 → 우선 구독 권장 |
+| C. MCPize Cloud | (유료화 단계) `mcpize.yaml` 작성 → `mcpize deploy` | HTTPS·호스팅·Stripe/x402 결제 대행, 개발자 80% | 유료 배포 · x402는 Base 지갑 필요, 국내 USDC 정산은 규제 그레이존 → 우선 구독 권장 |
 | D. 자체 소형 인스턴스 + TLS 프록시 | 1GB RAM VPS + Caddy/Nginx, `python -m kr_apt_mcp serve` (RapidAPI와 공용 가능) | 고정비로 예측 가능, Apify 컴퓨트 비용 없음 | 서버 운영·인증서·재시작 관리 필요 |
 | E. Cloudflare Tunnel(임시) | 로컬 서버를 Tunnel로 노출 | 시연용으로 가장 빠름 | 상시 운영용 아님. 정식 게시 전 A~D 권장 |
 
@@ -102,9 +104,11 @@ python scripts/preflight_registry.py --set-url https://<배포호스트>/mcp   #
 | 5,000 | $175.00 | $140.00 | 플랫폼 컴퓨트 비용 차감 후 실수령 |
 | 20,000 | $700.00 | $560.00 | 컴퓨트 비용·idle 튜닝 필요 |
 
-## 7. MCPize — 80/20 (구독 또는 x402 호출당)
+## 7. MCPize — 80/20 (구독 또는 x402 호출당) — 유료화 단계 문서
 
-**`registry/mcpize.yaml` 구조(템플릿)**
+> 이 무료 배포에는 MCPize 유료 매니페스트 파일이 포함되지 않습니다. 아래는 유료화를 승인한 뒤 작성할 `mcpize.yaml`의 구조 참고입니다.
+
+**`mcpize.yaml` 구조(유료화 승인 시 작성)**
 
 | 키 | 값 | 의미 |
 |---|---|---|
@@ -122,7 +126,7 @@ python scripts/preflight_registry.py --set-url https://<배포호스트>/mcp   #
 - [ ] 서버 코드는 `X-MCPize-Plan-ID` 헤더로 구독 플랜을 구분할 수 있음(현재 전 툴 동일 제공).
 
 **x402 호출당 절차**
-- [ ] 배포 승인 후 `cp registry/mcpize.yaml ./mcpize.yaml` → 지갑 주소·네트워크 입력 → `npx mcpize doctor --manifest` → `npx mcpize deploy` → 대시보드에서 visibility public.
+- [ ] 배포 승인 후 저장소 루트에 `mcpize.yaml` 작성 → 지갑 주소·네트워크 입력 → `npx mcpize doctor --manifest` → `npx mcpize deploy` → 대시보드에서 visibility public.
 - [ ] `base-sepolia`에서 무료 테스트 USDC(`faucet.circle.com` 등)로 HTTP 402 → 결제 헤더 → 정상 응답 흐름 확인 후 `network: base`로 전환.
 - [ ] **국내 시행 메모**: USDC 수취·정산은 디지털자산 법령 확정 전 규제 그레이존 → 우선 Stripe 구독으로 운영하고 x402는 해외 실험 수준으로만 검토.
 
@@ -141,9 +145,9 @@ python scripts/preflight_registry.py --set-url https://<배포호스트>/mcp   #
 - [ ] **GitHub 저장소 공개 여부**: 공개 시 `data/*.json.gz` 전체 스냅샷 포함 여부(포함하면 유료 데이터 접근 근거 상실 → 코드만 공개 + 샘플 데이터 권장)
 - [ ] **ODbL 1.0 이행**: ① OSM 파생 필드를 공공데이터로 교체 후 재빌드(원천 파이프라인 수정) 또는 ② OSM 유지 시 `odbl/osm_derived_fields.json.gz`를 공개 URL(저장소 등)에 게시하고 URL을 `ATTRIBUTION.md`·`/v1/sources`에 기재. **유료화 전 필수 결정**
 - [ ] **공공데이터 이용허락범위 증빙**: K-apt·국토부 실거래·청약홈·교육청 학원 명부·유치원알리미의 상업적 재배포 조건을 포털 화면/PDF로 보관
-- [ ] **운영자 근무 규정 확인**: 유료화·수익 활동 전 소속 기관의 겸직·이해충돌·영리활동 규정을 확인. 확인 전에는 `$0` 무료 게시만
+- [ ] **운영자 정책 확인**: 유료화·수익 활동 전 운영자의 소속·계약상 의무(영리활동·이해충돌)를 확인. 확인 전에는 `$0` 무료 게시만
 - [ ] **계정·정산**: Apify 결제/KYC/PayPal, MCPize Stripe Connect(또는 Base 지갑), RapidAPI PayPal은 사용자가 직접 로그인·연결
-- [ ] **개인정보 비노출**: 공개 저장소·README·Actor 설명에 실명·소속·연락처·로컬 경로 없음(현재 패키지에서 제거됨). GitHub 공개 저장소를 만들 때 `HANDOFF_NOTES.md`·`GEMINI_*`(내부 메모)는 반드시 제외(`.actorignore`에는 이미 포함)
+- [ ] **개인정보 비노출**: 공개 저장소·README·Actor 설명에 실명·소속·연락처·로컬 경로 없음(현재 패키지에서 제거됨). 내부 작업 메모·리뷰 문서는 공개 저장소에 넣지 않습니다(`.gitignore`·`.actorignore` 제외 규칙 참고)
 - [ ] **세무**: 해외 플랫폼 수익(달러) 신고·환율·부가세 처리 사전 검토
 
 ## 9. 실행 순서 (사용자 확인 후)
@@ -153,6 +157,6 @@ python scripts/preflight_registry.py --set-url https://<배포호스트>/mcp   #
 3. 공식 MCP Registry 게시(`mcp-publisher`) → Glama 자동 동기화/소유권 주장
 4. Smithery 저장소 연결 또는 CLI 게시
 5. Apify `apify push` → Server 활성화 → `$0` 무료 게시 → 호출 로그 확인
-6. MCPize 배포(무료/구독 먼저) → 필요 시 x402 `base-sepolia` 테스트
+6. (유료화 단계) MCPize 배포 → 필요 시 x402 `base-sepolia` 테스트
 7. RapidAPI Provider Hub Import(원하면) → 플랜 등록
-8. 운영자 근무 규정·ODbL·이용허락 확인 후에만 유료 전환
+8. 운영자 정책·ODbL·이용허락 확인 후에만 유료 전환

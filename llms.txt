@@ -48,7 +48,7 @@ All scores are percentiles 0–100 among the 9,737 complexes that have the indic
 - 학교알리미 공개용 데이터 (KERIS) · 교육부; 한국교육시설안전원 (attendance zones & school locations)
 - Incheon · Gyeonggi · Seoul Metropolitan Offices of Education; Small Enterprise and Market Service commercial district data (상가정보)
 - 건강보험심사평가원 (HIRA); 전국어린이집표준데이터; 유치원알리미; 행정안전부 주민등록인구통계
-- © OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright) — OSM-derived fields (station/lines/walk estimates, park/library/big-mart distances, library and mart/convenience counts, road-crossing estimate, some district-approximate coordinates, the OSM components of the transit/life scores, and the combined balance/profile scores) carry ODbL 1.0 including its Share-Alike obligation (§§4.4/4.6); the no-bulk-extraction note does not limit ODbL rights (§4.7).
+- © OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright) — OSM-derived fields (station/lines/walk estimates, park/library/big-mart distances, library and mart/convenience counts, road-crossing estimate, some district-approximate coordinates, the OSM components of the transit/life scores, and the combined balance/profile scores) carry ODbL 1.0 including its Share-Alike obligation (§§4.4/4.6); the no-bulk-extraction note does not limit ODbL rights (§4.7). ODbL 1.0 offer (OSM-derived portion): https://cranbeldor.github.io/kr-apt-school-mcp/odbl/osm_derived_fields.json.gz (notice: https://cranbeldor.github.io/kr-apt-school-mcp/odbl/README.md).
 
 ## Endpoints (server root)
 
@@ -56,7 +56,7 @@ All scores are percentiles 0–100 among the 9,737 complexes that have the indic
 - MCP Streamable HTTP (read-only, stateless): `POST /mcp` (JSON-RPC 2.0). Supports **MCP 2026-07-28 modern stateless** protocol: send headers `MCP-Protocol-Version: 2026-07-28`, `Mcp-Method: <method>` (and `Mcp-Name: <tool name>` for `tools/call`), and `params._meta` = {"io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientCapabilities": {}}. Call `server/discover` for supportedVersions/capabilities; results carry `resultType: "complete"`. Legacy initialize-based clients (2025-11-25 / 2025-06-18 / 2025-03-26 / 2024-11-05) are also served on the same endpoint without those headers. `GET /mcp` → 405; `DELETE /mcp` → 204 (dual-era no-op; no session ids are issued).
 - MCP stdio: `python -m kr_apt_mcp mcp`
 - MCP legacy HTTP+SSE: `GET /sse` → `POST /messages?sessionId=...`
-- Docs: `/openapi.yaml`, `/llms.txt`; registry package: `server.json` (official MCP Registry), `glama.json`, `smithery.yaml`, `registry/mcpize.yaml`, `.actor/pay_per_event.json`
+- Docs: `/openapi.yaml`, `/llms.txt`; registry package: `server.json` (official MCP Registry), `glama.json`, `smithery.yaml`, `.actor/pay_per_event.json`
 
 ## Limits & errors
 

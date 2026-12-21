@@ -855,7 +855,7 @@ def main():
             srv6.kill()
 
     # =====================================================================================
-    section("L. Registry / marketplace package (server.json, Glama, Smithery, Apify PPE, MCPize)")
+    section("L. Registry / marketplace package (server.json, Glama, Smithery, Apify PPE, free-only)")
     # =====================================================================================
     import importlib.util
     import shutil
@@ -866,17 +866,18 @@ def main():
     rep = pf.validate(ROOT, strict=False)
     fails_pf = [x[1] for x in rep.items if x[0] == "FAIL"]
     warns_pf = [x for x in rep.items if x[0] == "WARN"]
-    check("registry preflight: 0 FAIL on the repo package", len(fails_pf) == 0, fails_pf)
-    check("registry preflight: only the 2 intentional placeholders warn (deploy URL, MCPize wallet)", len(warns_pf) == 2 and any("URL" in x[1] for x in warns_pf) and any("wallet" in x[1] for x in warns_pf), [x[1] for x in warns_pf])
+    check("registry preflight: 0 FAIL, 0 WARN on the repo package", len(fails_pf) == 0 and len(warns_pf) == 0, [fails_pf, [x[1] for x in warns_pf]])
     rep_strict = pf.validate(ROOT, strict=True)
     fails_strict = [x[1] for x in rep_strict.items if x[0] == "FAIL"]
-    check("registry preflight --strict blocks publishing while placeholders remain", len(fails_strict) == 2, fails_strict)
+    check("registry preflight --strict passes (no placeholders remain)", len(fails_strict) == 0, fails_strict)
     with open(os.path.join(ROOT, "server.json"), encoding="utf-8") as f_sj:
         sj = json.load(f_sj)
-    check("server.json remote is streamable-http and namespace is io.github.cranbeldor", sj["remotes"][0]["type"] == "streamable-http" and sj["name"] == "io.github.cranbeldor/kr-apt-school-mcp" and len(sj["description"]) <= 100)
+    remote = sj["remotes"][0]
+    check("server.json remote is streamable-http, deployed https /mcp URL, namespace io.github.cranbeldor", remote["type"] == "streamable-http" and remote["url"].startswith("https://") and remote["url"].rstrip("/").endswith("/mcp") and not pf._is_placeholder(remote["url"]) and sj["name"] == "io.github.cranbeldor/kr-apt-school-mcp" and len(sj["description"]) <= 100, remote["url"])
     with open(os.path.join(ROOT, "openapi.yaml"), encoding="utf-8") as f_oa:
         oas2 = yaml.safe_load(f_oa)
     check("OpenAPI 1.1.0 documents /healthz and 408/413/415/503 responses", oas2["info"]["version"] == "1.1.0" and "/healthz" in oas2["paths"] and all(k in oas2["components"]["responses"] for k in ("RequestTimeout", "PayloadTooLarge", "UnsupportedMediaType", "ServiceUnavailable")), oas2["info"]["version"])
+    check("free release ships no paid x402 MCPize template (preflight notes it as optional)", not os.path.isfile(os.path.join(ROOT, "registry", "mcpize.yaml")) and any("mcpize.yaml" in x[1] and x[0] == "OK" for x in rep.items))
     tmpd = tempfile.mkdtemp(prefix="kr-reg-")
     try:
         for fn in ("server.json", "glama.json", "smithery.yaml", "README.md", "llms.txt", "Dockerfile", ".actorignore"):
@@ -884,14 +885,14 @@ def main():
         os.makedirs(os.path.join(tmpd, ".actor"), exist_ok=True)
         shutil.copy(os.path.join(ROOT, ".actor", "pay_per_event.json"), os.path.join(tmpd, ".actor", "pay_per_event.json"))
         os.makedirs(os.path.join(tmpd, "registry"), exist_ok=True)
-        shutil.copy(os.path.join(ROOT, "registry", "mcpize.yaml"), os.path.join(tmpd, "registry", "mcpize.yaml"))
         shutil.copy(os.path.join(ROOT, "registry", "README.md"), os.path.join(tmpd, "registry", "README.md"))
         rc_set = pf.main(["--root", tmpd, "--set-url", "https://mcp.kr-apt-test.org/mcp", "--quiet"])
         with open(os.path.join(tmpd, "server.json"), encoding="utf-8") as f_sj2:
             sj2 = json.load(f_sj2)
         rep2 = pf.validate(tmpd, strict=False)
         warns2 = [x for x in rep2.items if x[0] == "WARN"]
-        check("preflight --set-url writes the deployed URL and clears the URL warning", rc_set == 0 and sj2["remotes"][0]["url"] == "https://mcp.kr-apt-test.org/mcp" and len(warns2) == 1 and not [x for x in rep2.items if x[0] == "FAIL"], [x[1] for x in warns2])
+        fails2 = [x for x in rep2.items if x[0] == "FAIL"]
+        check("preflight --set-url writes the URL on a temp copy (0 FAIL, 0 WARN)", rc_set == 0 and sj2["remotes"][0]["url"] == "https://mcp.kr-apt-test.org/mcp" and len(warns2) == 0 and len(fails2) == 0, ([x[1] for x in warns2], [x[1] for x in fails2]))
         rc_bad = pf.main(["--root", tmpd, "--set-url", "http://insecure/mcp", "--quiet"])
         check("preflight --set-url rejects non-https URLs", rc_bad == 2, rc_bad)
     finally:

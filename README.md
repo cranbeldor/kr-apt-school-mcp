@@ -18,7 +18,7 @@ A self-contained, zero-dependency Python package (standard library only) that se
 - **100% read-only** — no write endpoints, no user-controlled file paths, no upstream network calls; all four MCP tools declare `readOnlyHint: true`. Hardened HTTP layer: strict JSON/schema validation (unknown arguments rejected, no type coercion, no NaN/Infinity, 64 KB body cap), sanitized error messages (no stack traces), per-IP rate limit (default 120 req/min), 15 s read timeout, 64-connection cap, Origin/DNS-rebinding check on MCP endpoints.
 - **Three transports, one core** — MCP stdio, MCP Streamable HTTP (`POST /mcp`), MCP HTTP+SSE (`/sse` + `/messages`), REST `/v1/*`, CLI — all share the same query engine.
 - **2026 MCP standard** — `POST /mcp` serves the **MCP 2026-07-28 stateless** protocol (`server/discover`, per-request `_meta`, `MCP-Protocol-Version` / `Mcp-Method` / `Mcp-Name` headers, `resultType: "complete"`) and remains dual-era compatible with initialize-based clients (`2025-11-25`, `2025-06-18`, `2025-03-26`, `2024-11-05`).
-- **Registry-ready** — `server.json` (official MCP Registry), `glama.json`, `smithery.yaml`, `registry/mcpize.yaml` (template) and `.actor/pay_per_event.json` are included; validate with `python scripts/preflight_registry.py`.
+- **Registry-ready** — `server.json` (official MCP Registry), `glama.json`, `smithery.yaml` and `.actor/pay_per_event.json` are included; validate with `python scripts/preflight_registry.py`. (This is the free, non-monetized release: no paid plan or x402 template is shipped.)
 
 ---
 
@@ -455,7 +455,7 @@ MCPize (https://mcpize.com) hosts MCP servers and handles billing: the developer
 | `recommend_by_budget` | 0.02 |
 | `list_regions` | free (not priced) |
 
-The deploy manifest template is `registry/mcpize.yaml` (container runtime, `startCommand.type: http`, `pricing.protocol: x402`, `network: base-sepolia`, placeholder recipient wallet). Because MCPize only reads `mcpize.yaml` from the repository root, copy it there only when deployment is approved. Worked example: $5/month × 10 subscribers = $50 revenue → **$40 to the developer**; 1,000 pay-per-call searches at $0.01 = $10 → **$8 to the developer** (minus on-chain/network considerations).
+The MCPize x402 deploy manifest template is not shipped in this free release (monetization is out of scope). When monetization is approved later, create `mcpize.yaml` at the repository root from the MCPize docs (container runtime, `startCommand.type: http`, `pricing.protocol: x402`, `network: base-sepolia` first) and deploy with `mcpize deploy`. Worked example: $5/month × 10 subscribers = $50 revenue → **$40 to the developer**; 1,000 pay-per-call searches at $0.01 = $10 → **$8 to the developer** (minus on-chain/network considerations).
 
 ### D. Official MCP Registry, Glama, Smithery (discovery channels)
 
@@ -505,7 +505,7 @@ RapidAPI takes a **25% marketplace fee** (since 2025-11-15), pays out via PayPal
 All registration files are prepared and validated locally. **Nothing is published yet** — publishing requires the operator's account login (GitHub / MCP Registry / Glama / Smithery / Apify / MCPize).
 
 ```bash
-# validate server.json, glama.json, smithery.yaml, registry/mcpize.yaml, .actor/pay_per_event.json, README/llms
+# validate server.json, glama.json, smithery.yaml, .actor/pay_per_event.json, README/llms
 python scripts/preflight_registry.py
 
 # after deploying an HTTPS endpoint that serves POST /mcp:
@@ -517,7 +517,7 @@ python scripts/preflight_registry.py --strict      # publishing gate: fails on p
 2. **Glama**: push the repo to GitHub (public, `glama.json` + `Dockerfile` included) and submit via Add Server, or let Glama import the published Registry entry; claim with GitHub. For a hosted connector, submit the HTTPS `/mcp` URL.
 3. **Smithery**: connect the GitHub repo (container runtime from `smithery.yaml` + `Dockerfile`; the container listens on `$PORT` and serves `/mcp`), or `npx @smithery/cli mcp publish <https-url/mcp> -n cranbeldor/kr-apt-school-mcp`.
 4. **Apify**: `apify push` → Server on → `$0` first → after approval enable Monetization with the three events in `.actor/pay_per_event.json`.
-5. **MCPize**: copy `registry/mcpize.yaml` to the repo root, replace the wallet/network, `mcpize deploy`, then publish from the dashboard. Start with free/subscription; test x402 on `base-sepolia` first.
+5. **MCPize**: not part of this free release — the paid x402 template is intentionally excluded. Add `mcpize.yaml` at the repository root only after monetization is approved.
 
 See `registry/README.md` for the full checklist including open decisions (hosting, ODbL/OSM data publication, GitHub public vs private, operator compliance/tax notes).
 
@@ -574,7 +574,7 @@ Data sources (full registry in `/v1/sources` and `data/sources.json`; see also `
 - 행정안전부 주민등록인구통계 — population
 - **© OpenStreetMap contributors — ODbL 1.0** (https://www.openstreetmap.org/copyright) — subway stations/lines/walk estimates, park/library/big-mart distances, library and mart/convenience-store counts, road-crossing estimate, and some district-approximate coordinates. OSM-derived fields (`station_dist_m`, `station_walk_min`, `lines_1_5km_cnt`, `stations_1_5km_cnt`, `park_dist_m`, `mart_convenience_500m`, `library_dist_m`, `library_1km`, `bigmart_dist_m`, `elem_cross_bigroad`, the OSM components of the `transit` and `life` scores, and therefore the combined `balance` and `profile.*` scores) carry the ODbL 1.0 attribution and **share-alike** condition: if you publicly use a derivative database built from these fields, you must offer that derivative database under ODbL 1.0 and keep it accessible (ODbL §§4.4/4.6). The API's no-bulk-extraction note does not restrict rights granted by the ODbL for OSM-derived data. School distances (`elem_dist_m`, `mid_dist_m`, `high_dist_m`), academies, pharmacy and pediatric-clinic counts are **not** OSM-derived. See `ATTRIBUTION.md` for the field-level list.
 
-**ODbL 1.0 offer**: the OSM-derived portion of the dataset (raw fields + OSM-dependent score columns) is provided in the `odbl/` folder (`odbl/osm_derived_fields.json.gz`, see `odbl/README.md`) under ODbL 1.0. When deploying the API, host `odbl/` at a public URL (for example the project repository) and list that URL in `/v1/sources` so the offer is accessible.
+**ODbL 1.0 offer (public URL)**: the OSM-derived portion of the dataset (raw fields + OSM-dependent score columns) is provided under ODbL 1.0 at <https://cranbeldor.github.io/kr-apt-school-mcp/odbl/osm_derived_fields.json.gz> (notice: <https://cranbeldor.github.io/kr-apt-school-mcp/odbl/README.md>; source copy in the `odbl/` folder, see `odbl/README.md`). The same URL is recorded in `ATTRIBUTION.md`, `data/sources.json` and returned by `/v1/sources` (`odbl_offer_url`, `odbl_notice_url`, `odbl_license_url`).
 
 Code license: MIT (see `LICENSE`). Data remains subject to each source's terms; attribution must be preserved in any public UI or redistribution. No personal data is included.
 
@@ -599,8 +599,7 @@ kr-apt-school-mcp/
 ├── glama.json                   # Glama ownership claim (maintainers)
 ├── smithery.yaml                # Smithery container manifest (optional configSchema)
 ├── registry/
-│   ├── README.md                # Registration & monetization checklist (Registry/Glama/Smithery/Apify/MCPize)
-│   └── mcpize.yaml              # MCPize manifest TEMPLATE (copy to root to deploy; x402 testnet-first)
+│   └── README.md                # Registration & monetization checklist (Registry/Glama/Smithery/Apify/MCPize)
 ├── main.py                      # Apify Actor / Server Actor entrypoint + local batch mode
 ├── pyproject.toml               # package metadata (no dependencies)
 ├── requirements.txt             # empty (stdlib only)
@@ -646,7 +645,7 @@ kr-apt-school-mcp/
 - CLI (5 commands), MCP stdio (10 checks incl. outputSchema, error shape, and -32602), HTTP REST + Streamable HTTP + legacy SSE + auth + Origin + offset caps + per-user daily quota (24 checks), Apify local mode (3 checks), OpenAPI sanity (3 checks).
 - **MCP 2026-07-28 stateless protocol**: `server/discover`, `tools/list`, `tools/call`, `resources/list`/`read`, `resultType`/`_meta`/`ttlMs`/`cacheScope`, `server/discover` / `Mcp-Method` / `Mcp-Name` header validation (missing/mismatch → 400 `-32020`), unsupported version → 400 `-32022`, removed methods → 404 `-32601`, base64 `Mcp-Name`, SSE single-event response, notifications → 202, dual-era legacy `initialize` compatibility, no session id header.
 - **Security & input validation**: `/healthz`, NaN/Infinity rejection, JSON depth/size limits (413), Content-Type enforcement (415), `Transfer-Encoding` rejection, unknown parameters/arguments rejection, strict MCP types (string/number/integer/bool/control chars/length caps/weights), oversized numbers, method whitelist (405), URI length (414), sanitized error messages, server banner, security headers, rate limit 429 + `Retry-After`, request body timeout 408, concurrent-connection 503, read-only tool annotations.
-- **Registry preflight**: `server.json` schema fields, `glama.json`, `smithery.yaml`, `.actor/pay_per_event.json`, `registry/mcpize.yaml`, README/llms mentions, `--set-url` / `--strict` gate on a temp copy.
+- **Registry preflight**: `server.json` schema fields, `glama.json`, `smithery.yaml`, `.actor/pay_per_event.json`, README/llms mentions, `--set-url` / `--strict` gate on a temp copy. (The MCPize x402 template is optional and not shipped in the free release.)
 
 ---
 
@@ -699,7 +698,7 @@ curl -s "http://localhost:8787/v1/recommend_by_budget?sido=인천광역시&regio
 
 - **Apify Store (Pay-Per-Event, 개발자 80% 배분)**: `search-complex` $0.005/호출(최대 25건), `get-complex-metrics` $0.010/호출, `recommend-by-budget` $0.010/호출(최대 20건), `list_regions` 무료, `apify-actor-start` 선택($0~0.002). 전형적 에이전트 세션(검색 1+상세 2+정렬 1) 약 $0.035 → 월 1,000세션 매출 $35 → 개발자분 $28(플랫폼 비용 전).
 - **RapidAPI (월 구독, 수수료 25%, PayPal 정산 5~9주)**: Basic $0 100콜/월(1 req/s) · Pro $9 1,000콜/월($0.0090/콜, 3 req/s) · Ultra $29 4,000콜/월($0.0073/콜, 5 req/s) · Mega $79 12,000콜/월($0.0066/콜, 10 req/s). `KR_APT_MCP_RAPIDAPI_DAILY_PER_USER`로 사용자별 일일 상한(예: Pro 60·Ultra 200·Mega 400)을 걸 수 있고, 대량 추출·재배포 금지 조항을 함께 명시하되 ODbL 1.0 파생 데이터에는 이 조항이 적용되지 않음을 밝힙니다.
-- **MCPize (개발자 80% 배분, $50부터 Stripe Connect 정산)**: 월/연 구독(Stripe) 또는 호출당 x402 결제(USDC on Base, `search_complex` 0.01·`get_complex_metrics` 0.02·`recommend_by_budget` 0.02 USDC 제안). `registry/mcpize.yaml`은 템플릿이며(컨테이너 런타임·`base-sepolia` 테스트넷·지갑 자리표시자), 배포 승인 시 저장소 루트로 복사합니다. **국내 USDC 정산은 규제 그레이존**이라 우선은 Stripe 구독을 권장합니다.
+- **MCPize (개발자 80% 배분, $50부터 Stripe Connect 정산)**: 월/연 구독(Stripe) 또는 호출당 x402 결제(USDC on Base, `search_complex` 0.01·`get_complex_metrics` 0.02·`recommend_by_budget` 0.02 USDC 제안). 유료 결제 매니페스트(`mcpize.yaml`)는 이 무료 배포에 포함하지 않습니다(유료화는 별도 단계). **국내 USDC 정산은 규제 그레이존**이라 우선은 Stripe 구독을 권장합니다.
 - **디렉터리 등록(무료 유입)**: 공식 MCP Registry(`server.json`, `io.github.cranbeldor/kr-apt-school-mcp`) · Glama(`glama.json`, Dockerfile 자동 검사) · Smithery(`smithery.yaml` 컨테이너/HTTP). 실제 게시는 운영자 로그인·확인 후 진행합니다.
 - 이 패키지는 결제를 활성화하지 않습니다. 마켓 콘솔에서 이벤트·플랜을 등록하면 유료화를 켤 수 있으며, 그 전에는 `$0` 무료 버전으로 수요를 먼저 검증할 수 있습니다.
 
@@ -719,7 +718,7 @@ curl -s "http://localhost:8787/v1/recommend_by_budget?sido=인천광역시&regio
 
 1. Apify 계정 로그인 → 이 폴더에서 `apify push` → Console에서 Server(멀티테넌트)·Memory 1024MB(최소 512MB)·필요 시 Monetization 이벤트 설정(`.actor/pay_per_event.json`의 `search-complex`/`get-complex-metrics`/`recommend-by-budget`) → 먼저 `$0`로 게시해 수요 확인. `odbl/` 폴더를 공개 URL에 올리고 주소를 ATTRIBUTION·`/v1/sources`에 기재합니다.
 2. RapidAPI Provider Hub → `openapi.yaml` Import → Base URL을 운영 서버 주소로 설정 → 플랜(Free/Pro/Ultra/Mega) 등록 → PayPal 정산 연결. 백엔드에는 `KR_APT_MCP_RAPIDAPI_PROXY_SECRET`을 설정해 RapidAPI 프록시 시크릿 헤더를 검증합니다.
-3. 공식 MCP Registry·Glama·Smithery·MCPize 등록 패키지가 준비되어 있습니다(`server.json`, `glama.json`, `smithery.yaml`, `registry/mcpize.yaml`). 실제 배포 URL이 정해지면 `python scripts/preflight_registry.py --set-url https://<host>/mcp` → `--strict` 통과 후 각 플랫폼에 로그인해 게시합니다. 상세 체크리스트는 `registry/README.md`. **게시·유료화는 운영자 확인 후에만 진행합니다.**
+3. 공식 MCP Registry·Glama·Smithery 등록 패키지가 준비되어 있습니다(`server.json`, `glama.json`, `smithery.yaml`; 무료 배포이므로 유료화 템플릿 제외). 실제 배포 URL이 정해지면 `python scripts/preflight_registry.py --set-url https://<host>/mcp` → `--strict` 통과 후 각 플랫폼에 로그인해 게시합니다. 상세 체크리스트는 `registry/README.md`. **게시·유료화는 운영자 확인 후에만 진행합니다.**
 4. 상업 게시 전 각 공공데이터 원천의 이용허락범위(출처표시·재배포 조건)와 OSM ODbL 표시를 최종 확인하고 증빙을 보관합니다.
 5. **MCP 2026-07-28 무상태(Stateless) Streamable HTTP**: `POST /mcp`에서 `server/discover`, 요청별 `_meta`, `MCP-Protocol-Version`/`Mcp-Method`/`Mcp-Name` 헤더를 지원하고, 기존 `initialize` 기반 클라이언트(2025-11-25·2025-06-18·2025-03-26·2024-11-05)도 같은 엔드포인트에서 함께 지원합니다. 헬스체크는 `/healthz`(별칭 `/health`).
 6. **보안·가드**: 전부 읽기 전용, 엄격한 입력 스키마 검증, 정제된 오류 메시지(스택 트레이스 비노출), 기본 레이트리밋 120회/분·읽기 타임아웃 15초·동시연결 64·본문 64KB 상한이 켜져 있습니다.

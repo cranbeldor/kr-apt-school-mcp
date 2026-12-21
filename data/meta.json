@@ -43,7 +43,7 @@
   "coord_approx": "228 complexes have district-level approximate coordinates (coord_approx=true) and are excluded from recommend_by_budget."
  },
  "licenses": {
-  "osm_derived_fields": "ODbL 1.0 — © OpenStreetMap contributors (https://www.openstreetmap.org/copyright)",
+  "osm_derived_fields": "ODbL 1.0 — © OpenStreetMap contributors (https://www.openstreetmap.org/copyright) · ODbL 1.0 offer: https://cranbeldor.github.io/kr-apt-school-mcp/odbl/osm_derived_fields.json.gz",
   "public_data": "공공누리/공공데이터포털 조건 — 출처표시 (see data/sources.json)",
   "code": "MIT"
  },
