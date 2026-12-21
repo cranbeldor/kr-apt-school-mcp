@@ -1,5 +1,10 @@
 # kr-apt-school-mcp
 
+[![kr-apt-school-mcp MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/cranbeldor/kr-apt-school-mcp/badges/card.svg)](https://glama.ai/mcp/servers/cranbeldor/kr-apt-school-mcp)
+[![Official MCP Registry – active](https://img.shields.io/badge/MCP%20Registry-active%20%C2%B7%20io.github.cranbeldor%2Fkr--apt--school--mcp-2f855a)](https://registry.modelcontextprotocol.io/v0/servers?search=kr-apt-school-mcp)
+[![Live MCP endpoint](https://img.shields.io/badge/MCP-kr--apt--school--mcp.onrender.com%2Fmcp-0b7285)](https://kr-apt-school-mcp.onrender.com/healthz)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **Korean apartment · resale price · maintenance fee · school data — MCP server and REST API for Seoul, Gyeonggi, and Incheon.**
 
 A self-contained, zero-dependency Python package (standard library only) that serves a normalized 2026-12-20 snapshot of **9,737 apartment complexes across 82 city/district regions** in the Seoul Capital Area. It exposes three data tools plus a region helper over **MCP (stdio, Streamable HTTP — MCP 2026-07-28 stateless modern protocol + legacy dual-era, legacy HTTP+SSE)**, **REST (RapidAPI-ready OpenAPI 3.0.3)**, **CLI**, and as an **Apify Actor / Server Actor**.
@@ -8,6 +13,8 @@ A self-contained, zero-dependency Python package (standard library only) that se
 
 > **Live, free and read-only:** `POST https://kr-apt-school-mcp.onrender.com/mcp` · `GET https://kr-apt-school-mcp.onrender.com/healthz` · source: <https://github.com/cranbeldor/kr-apt-school-mcp> · ODbL 1.0 offer: <https://cranbeldor.github.io/kr-apt-school-mcp/odbl/osm_derived_fields.json.gz>
 > The live instance runs on Render's free tier (0.1 CPU · 512 MB RAM · spins down after inactivity, so the first request after a sleep may take a while to wake). No API key, no payment, no write operations.
+
+> **Free Korean housing & finance tools from the same maintainer:** [학군 — 아파트·학군 비교 (hakgun.pages.dev)](https://hakgun.pages.dev) · [관리비미터 — 아파트 관리비 비교 (apt-fee-meter.pages.dev)](https://apt-fee-meter.pages.dev) · [계산해봄 — 2026 세금·생활 계산기 (cranbeldor.github.io)](https://cranbeldor.github.io/) · [리틀리 — 디지털 템플릿·가이드 (litt.ly/cranbeldor)](https://litt.ly/cranbeldor)
 
 ---
 
@@ -511,7 +518,7 @@ RapidAPI takes a **25% marketplace fee** (since 2025-11-15), pays out via PayPal
 - **Live remote MCP / REST endpoint**: <https://kr-apt-school-mcp.onrender.com/mcp> (Render free Docker web service, Singapore; health check `/healthz`). Verified: `GET /healthz` → 200, `POST /mcp` `server/discover` → 200 (MCP 2026-07-28), legacy `initialize` → 200, `tools/list` → 4 tools, `tools/call search_complex` → 200.
 - **`server.json`** carries the live URL; `python scripts/preflight_registry.py --strict` → 0 FAIL, 0 WARN; `python scripts/test_api.py` → 166/166.
 - **Official MCP Registry** (`io.github.cranbeldor/kr-apt-school-mcp`, version 1.1.0, status **active**, published 2026-12-21T09:44:20Z): published from this repository through the GitHub Actions OIDC workflow `.github/workflows/publish-mcp-registry.yml` (`mcp-publisher login github-oidc` → `mcp-publisher publish`). No stored secrets or account tokens are used. Check the entry: <https://registry.modelcontextprotocol.io/v0/servers?search=kr-apt-school-mcp>.
-- **Glama**: submitted 2026-12-21 via Add Server (Runs from source, <https://github.com/cranbeldor/kr-apt-school-mcp>) — confirmation email received, status **pending review** (Glama emails the outcome and then requests the Dockerfile for automated safety/quality checks). Search view: <https://glama.ai/mcp/servers?query=kr-apt-school-mcp>; `glama.json` (`maintainers: ["cranbeldor"]`) is in the repository for the ownership claim.
+- **Glama**: approved and listed on 2026-12-21 — <https://glama.ai/mcp/servers/cranbeldor/kr-apt-school-mcp> (author verified, Docker build test passed, release 1.1.0 published, TDQS 4.0/5, Discovery score 83%). Listed in Glama search: <https://glama.ai/mcp/servers?query=kr-apt-school-mcp>. `glama.json` (`maintainers: ["cranbeldor"]`) is in the repository for the ownership claim.
 - **Smithery**: not available — the site states "Smithery's MCP Proxy and managed identity shut down on October 31" and is now part of Arcade; there is no Smithery listing or hosting to create. `smithery.yaml` remains in the repository for reference.
 - **Paid channels (Apify Monetization, RapidAPI paid plans, MCPize x402)**: intentionally **not enabled** in this release.
 
@@ -711,7 +718,7 @@ curl -s "http://localhost:8787/v1/recommend_by_budget?sido=인천광역시&regio
 - **Apify Store (Pay-Per-Event, 개발자 80% 배분)**: `search-complex` $0.005/호출(최대 25건), `get-complex-metrics` $0.010/호출, `recommend-by-budget` $0.010/호출(최대 20건), `list_regions` 무료, `apify-actor-start` 선택($0~0.002). 전형적 에이전트 세션(검색 1+상세 2+정렬 1) 약 $0.035 → 월 1,000세션 매출 $35 → 개발자분 $28(플랫폼 비용 전).
 - **RapidAPI (월 구독, 수수료 25%, PayPal 정산 5~9주)**: Basic $0 100콜/월(1 req/s) · Pro $9 1,000콜/월($0.0090/콜, 3 req/s) · Ultra $29 4,000콜/월($0.0073/콜, 5 req/s) · Mega $79 12,000콜/월($0.0066/콜, 10 req/s). `KR_APT_MCP_RAPIDAPI_DAILY_PER_USER`로 사용자별 일일 상한(예: Pro 60·Ultra 200·Mega 400)을 걸 수 있고, 대량 추출·재배포 금지 조항을 함께 명시하되 ODbL 1.0 파생 데이터에는 이 조항이 적용되지 않음을 밝힙니다.
 - **MCPize (개발자 80% 배분, $50부터 Stripe Connect 정산)**: 월/연 구독(Stripe) 또는 호출당 x402 결제(USDC on Base, `search_complex` 0.01·`get_complex_metrics` 0.02·`recommend_by_budget` 0.02 USDC 제안). 유료 결제 매니페스트(`mcpize.yaml`)는 이 무료 배포에 포함하지 않습니다(유료화는 별도 단계). **국내 USDC 정산은 규제 그레이존**이라 우선은 Stripe 구독을 권장합니다.
-- **디렉터리 등록(무료 유입)**: 공식 MCP Registry(`io.github.cranbeldor/kr-apt-school-mcp` 1.1.0, active, 2026-12-21 게시) · Glama(2026-12-21 제출, **검토 대기**, <https://glama.ai/mcp/servers?query=kr-apt-school-mcp>) · Smithery는 2026-10-31 프록시/호스팅 종료로 등록 불가.
+- **디렉터리 등록(무료 유입)**: 공식 MCP Registry(`io.github.cranbeldor/kr-apt-school-mcp` 1.1.0, active, 2026-12-21 게시) · Glama(2026-12-21 **승인·검색 노출**, 1.1.0 릴리스, TDQS 4.0/5, <https://glama.ai/mcp/servers/cranbeldor/kr-apt-school-mcp>) · Smithery는 2026-10-31 프록시/호스팅 종료로 등록 불가.
 - 이 패키지는 결제를 활성화하지 않습니다. 마켓 콘솔에서 이벤트·플랜을 등록하면 유료화를 켤 수 있으며, 그 전에는 `$0` 무료 버전으로 수요를 먼저 검증할 수 있습니다.
 
 ### 출처·라이선스·주의
@@ -730,7 +737,7 @@ curl -s "http://localhost:8787/v1/recommend_by_budget?sido=인천광역시&regio
 
 1. **원격 배포 완료**: Render 무료 Docker Web Service(싱가포르, `/healthz`) — `https://kr-apt-school-mcp.onrender.com/mcp` · `GET /healthz`. 무료 인스턴스라 유휴 시 sleep되며, 첫 요청은 재기동에 시간이 걸릴 수 있습니다.
 2. **ODbL 1.0 공개 offer**: `https://cranbeldor.github.io/kr-apt-school-mcp/odbl/osm_derived_fields.json.gz` — `ATTRIBUTION.md`, `data/sources.json`, `/v1/sources`(`odbl_offer_url`)에 기재.
-3. **공식 MCP Registry 게시 완료** (`io.github.cranbeldor/kr-apt-school-mcp` 1.1.0, active, 2026-12-21 09:44Z). **Glama**: 2026-12-21 제출, 검토 대기(결과 메일 후 Dockerfile 제출 단계). Smithery는 2026-10-31 프록시/호스팅 종료로 등록 불가합니다.
+3. **공식 MCP Registry 게시 완료** (`io.github.cranbeldor/kr-apt-school-mcp` 1.1.0, active, 2026-12-21 09:44Z). **Glama**: 2026-12-21 승인·검색 노출 완료(작성자 인증, Docker 빌드 테스트 통과, 1.1.0 릴리스, TDQS 4.0/5 — <https://glama.ai/mcp/servers/cranbeldor/kr-apt-school-mcp>). Smithery는 2026-10-31 프록시/호스팅 종료로 등록 불가합니다.
 4. **Apify·RapidAPI·MCPize(유료 단계)**: 이 무료 배포에서는 Monetization·유료 플랜을 켜지 않았고, MCPize x402 유료 매니페스트는 포함하지 않았습니다. `apify push`/RapidAPI Import는 계정 로그인 후 선택 사항입니다.
 5. **MCP 2026-07-28 무상태(Stateless) Streamable HTTP**: `POST /mcp`에서 `server/discover`, 요청별 `_meta`, `MCP-Protocol-Version`/`Mcp-Method`/`Mcp-Name` 헤더를 지원하고, 기존 `initialize` 기반 클라이언트(2025-11-25·2025-06-18·2025-03-26·2024-11-05)도 같은 엔드포인트에서 함께 지원합니다. 헬스체크는 `/healthz`(별칭 `/health`).
 6. **보안·가드**: 전부 읽기 전용, 엄격한 입력 스키마 검증, 정제된 오류 메시지(스택 트레이스 비노출), 기본 레이트리밋 120회/분·읽기 타임아웃 15초·동시연결 64·본문 64KB 상한이 켜져 있습니다.
