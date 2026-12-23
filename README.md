@@ -8,7 +8,7 @@
 
 **Korean apartment · resale price · maintenance fee · school data — MCP server and REST API for Seoul, Gyeonggi, and Incheon.**
 
-A self-contained, zero-dependency Python package (standard library only) that serves a normalized 2026-12-20 snapshot of **9,737 apartment complexes across 82 city/district regions** in the Seoul Capital Area. It exposes three data tools plus a region helper over **MCP (stdio, Streamable HTTP — MCP 2026-07-28 stateless modern protocol + legacy dual-era, legacy HTTP+SSE)**, **REST (RapidAPI-ready OpenAPI 3.0.3)**, **CLI**, and as an **Apify Actor / Server Actor**.
+A self-contained, zero-dependency Python package (standard library only) that serves a normalized 2026-12-20 snapshot of **9,737 apartment complexes across 82 city/district regions** in the Seoul Capital Area. The companion **학군** site (<https://hakgun.pages.dev>) now covers **10,396 complexes across 85 regions** — the capital area plus Busan Haeundae-gu (204) · Daegu Suseong-gu (273) · Daejeon Seo-gu (182) — while this package's bundled dataset remains the 9,737-complex capital-area snapshot described below. It exposes three data tools plus a region helper over **MCP (stdio, Streamable HTTP — MCP 2026-07-28 stateless modern protocol + legacy dual-era, legacy HTTP+SSE)**, **REST (RapidAPI-ready OpenAPI 3.0.3)**, **CLI**, and as an **Apify Actor / Server Actor**.
 
 > Built for AI agents (Claude, ChatGPT, Gemini, Cursor, n8n) and developers who need structured, English-keyed Korean housing data without parsing MOLIT, K-apt, schoolinfo, and education-office files or managing public-data API keys.
 
@@ -50,6 +50,7 @@ Auxiliary endpoints: `GET /health` and `GET /healthz` (status + charging stats),
 | Item | Value |
 |---|---|
 | Complexes / regions | **9,737** / **82** (Incheon 10 · Gyeonggi 47 · Seoul 25) |
+| Companion 학군 site (2026-12-23) | **10,396 complexes** / **85 regions** · 974 dong (수도권 + 부산 해운대구 204 · 대구 수성구 273 · 대전 서구 182) |
 | 3-month resale price (2026-10~12) | 5,852 complexes |
 | K-apt common maintenance fee 84㎡ | 8,565 complexes |
 | Reserve fund per ㎡ / parking per household | 8,044 / 8,787 complexes |
@@ -61,7 +62,7 @@ Auxiliary endpoints: `GET /health` and `GET /healthz` (status + charging stats),
 
 ### Companion pSEO deep links (학군 ↔ MCP)
 
-The MCP responses are wired bidirectionally with the companion **학군** pSEO site (`https://hakgun.pages.dev`, 10,752 pages built 2026-12-21: 9,737 complex + 82 region + 932 dong + 1 directory) and **관리비미터** (`https://apt-fee-meter.pages.dev`, 800 complex pages). All companion sites are free (0 KRW). The link map is built from the confirmed URL map by `scripts/build_pseo_links.py` into `data/pseo_links.json.gz` and cross-checked 1:1 against the dataset.
+The MCP responses are wired bidirectionally with the companion **학군** pSEO site (`https://hakgun.pages.dev`). As of 2026-12-23 the live site covers **10,396 complexes · 85 regions · 974 dong** (수도권 + 부산 해운대·대구 수성·대전 서구; 11,456+ static pages). The link map bundled here was built 2026-12-21 for the 9,737-complex capital-area snapshot (10,752 pages: 9,737 complex + 82 region + 932 dong + 1 directory), and **관리비미터** (`https://apt-fee-meter.pages.dev`, 800 complex pages). All companion sites are free (0 KRW). The link map is built from the confirmed URL map by `scripts/build_pseo_links.py` into `data/pseo_links.json.gz` and cross-checked 1:1 against the dataset.
 
 | Field | Where | Value |
 |---|---|---|
@@ -732,7 +733,7 @@ Use the contact / Issues link on the marketplace listing (Apify Store or RapidAP
 
 ### 개요
 
-**kr-apt-school-mcp**는 수도권(서울·경기·인천) 아파트 단지 **9,737곳(82개 지역)**의 공공데이터 정제 스냅샷(2026-12-20, v1.8.0)을 AI 에이전트와 개발자에게 AI 친화적 JSON으로 제공하는 **MCP 서버 겸 REST API**입니다. 외부 API 키나 실시간 공공 API 호출 없이 로컬 정제 JSON으로 즉시 응답합니다(브라우저·프록시 왕복 제외, 프로세스 내 웜 응답 약 1ms, 목표 서버 응답 < 50ms). 데이터 갱신은 버전이 붙은 스냅샷 단위이며 SLA는 없습니다. 현재 버전은 `GET /health` 또는 `GET /v1/meta`의 `dataset_version`·`data_as_of`에서 확인할 수 있습니다.
+**kr-apt-school-mcp**는 수도권(서울·경기·인천) 아파트 단지 **9,737곳(82개 지역)**의 공공데이터 정제 스냅샷(2026-12-20, v1.8.0)을 AI 에이전트와 개발자에게 AI 친화적 JSON으로 제공하는 **MCP 서버 겸 REST API**입니다. 자매 사이트 **`학군`**(<https://hakgun.pages.dev>)은 2026-12-23 기준 **10,396단지 · 85개 지역**(수도권 + 부산 해운대구 204 · 대구 수성구 273 · 대전 서구 182, 974개 동)을 제공하며, 이 MCP 패키지의 내장 스냅샷은 수도권 9,737단지·82개 지역 기준입니다. 외부 API 키나 실시간 공공 API 호출 없이 로컬 정제 JSON으로 즉시 응답합니다(브라우저·프록시 왕복 제외, 프로세스 내 웜 응답 약 1ms, 목표 서버 응답 < 50ms). 데이터 갱신은 버전이 붙은 스냅샷 단위이며 SLA는 없습니다. 현재 버전은 `GET /health` 또는 `GET /v1/meta`의 `dataset_version`·`data_as_of`에서 확인할 수 있습니다.
 
 ### 제공 툴
 
