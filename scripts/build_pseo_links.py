@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Build data/pseo_links.json.gz — the exact 학군 (hakgun.pages.dev) pSEO deep-link map.
 
-Source (confirmed pSEO URL map, 13,724 pages = 1 directory + 93 regions + 1,129 dongs + 12,501 complexes):
+Source (confirmed pSEO URL map, 13,721 pages = 1 directory + 93 regions + 1,129 dongs + 12,498 complexes):
     ../hakgun_pseo/urls.json
-Companion 관리비미터 (apt-fee-meter.pages.dev) complex pages (800 complexes, keyed by K-apt code):
+Companion 관리비미터 (apt-fee-meter.pages.dev) complex pages (keyed by K-apt code; count = intersection with the dataset):
     ../apt_fee_meter/dist/search.json
 
 Usage:
@@ -110,7 +110,7 @@ def build(urls_path: str, fee_search_path: str, data_dir: str) -> Dict[str, Any]
     if counts.get("pages_total") not in (None, expected_pages):
         _die(f"pages_total mismatch: urls.json {counts.get('pages_total')} vs computed {expected_pages}")
 
-    # 관리비미터 complex pages (800 complexes, K-apt code)
+    # 관리비미터 complex pages (K-apt code, intersected with the dataset)
     fee_codes: List[str] = []
     fee_meta: Dict[str, Any] = {"base_url": FEE_METER_COMPLEX_BASE, "count": 0, "kapt_codes": fee_codes}
     if fee_search_path and os.path.isfile(fee_search_path):

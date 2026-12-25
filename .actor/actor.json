@@ -2,7 +2,7 @@
   "actorSpecification": 1,
   "name": "kr-apt-school-mcp",
   "title": "Korea Apartment & School Data MCP / API — Seoul · Gyeonggi · Incheon · Busan · Daegu · Daejeon · Gwangju · Ulsan · Sejong",
-  "description": "MCP server and REST API over a normalized snapshot of 12,501 apartment complexes in 93 city/district regions of Seoul, Gyeonggi, Incheon, Busan, Daegu, Daejeon, Gwangju, Ulsan and Sejong: MOLIT resale/lease prices, K-apt common maintenance fees & parking, assigned elementary schools, schoolinfo advancement rates, academies, childcare, transit, and transparent percentile scores. Search by name/region/budget, fetch full metrics for one complex, or sort complexes by budget, age profile, and school weight. No API keys, no personal data, sub-50 ms in-process queries.",
+  "description": "MCP server and REST API over a normalized snapshot of 12,498 apartment complexes in 93 city/district regions of Seoul, Gyeonggi, Incheon, Busan, Daegu, Daejeon, Gwangju, Ulsan and Sejong: MOLIT resale/lease prices, K-apt common maintenance fees & parking, assigned elementary schools, schoolinfo advancement rates, academies, childcare, transit, and transparent percentile scores. Search by name/region/budget, fetch full metrics for one complex, or sort complexes by budget, age profile, and school weight. No API keys, no personal data, sub-50 ms in-process queries.",
   "version": "1.0",
   "buildTag": "latest",
   "meta": {

@@ -17,7 +17,7 @@
     "offset": 0,
     "budget_basis": "84m2-converted reference price = price_per_pyeong_10k_krw × 84 ÷ 3.3058 ÷ 10000 (not an actual 84m2 transaction)"
   },
-  "total_candidates": 589,
+  "total_candidates": 587,
   "count": 3,
   "offset": 0,
   "limit": 3,
@@ -25,7 +25,7 @@
   "excluded": {
     "coord_approx": 38,
     "no_price": 403,
-    "over_budget": 256,
+    "over_budget": 255,
     "filtered_out": 0,
     "insufficient_data": 3
   },
@@ -49,7 +49,7 @@
       ]
     },
     "final_score": "final = round((1 - 0.5) × base + 0.5 × school_axis)",
-    "note": "Sorted by user-selected weighted percentile scores (0-100 relative positions among all 12,501 monitored complexes). This is a reference sorting index, NOT a quality rating, school ranking, recommendation, or appraisal. Coordinates-approximate complexes (coord_approx=true) and complexes missing data are excluded."
+    "note": "Sorted by user-selected weighted percentile scores (0-100 relative positions among all 12,498 monitored complexes). This is a reference sorting index, NOT a quality rating, school ranking, recommendation, or appraisal. Coordinates-approximate complexes (coord_approx=true) and complexes missing data are excluded."
   },
   "results": [
     {
@@ -99,6 +99,7 @@
       "url": "https://hakgun.pages.dev/apt/bp-162/",
       "region_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/",
       "dong_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/galsan-dong/",
+      "fee_meter_url": "https://apt-fee-meter.pages.dev/complex/A40378909/",
       "data_quality": {
         "incheon_hira_amenities": true
       },
@@ -147,7 +148,7 @@
         "housing": 1,
         "balance": 28,
         "profile": {
-          "infant": 84,
+          "infant": 85,
           "elem": 85,
           "mid": 60,
           "high": 47,
@@ -215,6 +216,7 @@
       "url": "https://hakgun.pages.dev/apt/bp-159/",
       "region_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/",
       "dong_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/samsan-dong/",
+      "fee_meter_url": "https://apt-fee-meter.pages.dev/complex/A40309005/",
       "data_quality": {
         "incheon_hira_amenities": true
       },
@@ -236,7 +238,7 @@
   },
   "meta": {
     "product": "kr-apt-school-mcp",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "dataset_version": "1.9.4",
     "data_as_of": "2026-12-23",
     "price_window": "2026-10 ~ 2026-12 (3-month median resale price; lease: new contracts after 2026-09)",
@@ -254,7 +256,7 @@
       "행정안전부 주민등록인구통계",
       "© OpenStreetMap contributors (ODbL 1.0)"
     ],
-    "disclaimer": "Reference index derived from public Korean data (MOLIT real transactions, K-apt, schoolinfo, education offices, HIRA, MOIS, and OpenStreetMap ODbL 1.0). Percentile scores are relative positions among the 12,501 monitored complexes and are NOT evaluations, rankings, or guarantees of any apartment, school, or neighborhood. No personal data is included. Values are not appraisals; verify with the original sources before any financial or housing decision.",
+    "disclaimer": "Reference index derived from public Korean data (MOLIT real transactions, K-apt, schoolinfo, education offices, HIRA, MOIS, and OpenStreetMap ODbL 1.0). Percentile scores are relative positions among the 12,498 monitored complexes and are NOT evaluations, rankings, or guarantees of any apartment, school, or neighborhood. No personal data is included. Values are not appraisals; verify with the original sources before any financial or housing decision.",
     "licenses": {
       "osm_derived_fields": "ODbL 1.0 — © OpenStreetMap contributors (https://www.openstreetmap.org/copyright) · ODbL 1.0 offer: https://cranbeldor.github.io/kr-apt-school-mcp/odbl/osm_derived_fields.json.gz",
       "public_data": "공공누리/공공데이터포털 조건 — 출처표시 (see data/sources.json)",

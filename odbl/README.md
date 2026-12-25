@@ -1,7 +1,7 @@
 # ODbL 1.0 offer — OpenStreetMap-derived data
 
 `osm_derived_fields.json.gz` in this folder is the OpenStreetMap-derived portion of the
-**kr-apt-school-mcp** dataset (dataset v1.8.0, data_as_of 2026-12-20). It is offered under the
+**kr-apt-school-mcp** dataset (dataset v1.9.4, data_as_of 2026-12-23; 12,498 records). It is offered under the
 **Open Database License (ODbL) 1.0** — full license text:
 <https://opendatacommons.org/licenses/odbl/1-0/>.
 

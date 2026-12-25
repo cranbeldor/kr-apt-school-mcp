@@ -2,28 +2,28 @@
  "product": "kr-apt-school-mcp",
  "dataset_version": "1.9.4",
  "schema_version": "1.0.0",
- "built_at": "2026-12-25T00:53:53Z",
+ "built_at": "2026-12-25T07:38:44Z",
  "data_as_of": "2026-12-23",
  "price_window": "2026-10 ~ 2026-12 (3-month median resale price; lease: new contracts after 2026-09)",
  "coverage": {
-  "complexes_total": 12501,
-  "sale_median_3m": 7392,
-  "price_84m2_eok": 7392,
-  "common_maint_fee_84m2_krw": 11063,
-  "reserve_fund_m2_krw": 10357,
-  "parking_per_household": 11400,
-  "assigned_elem": 12194,
-  "score_balance": 11856,
-  "profile_infant": 12483,
-  "profile_elem": 12174,
-  "profile_mid": 12468,
-  "profile_high": 12456,
+  "complexes_total": 12498,
+  "sale_median_3m": 7389,
+  "price_84m2_eok": 7389,
+  "common_maint_fee_84m2_krw": 11060,
+  "reserve_fund_m2_krw": 10354,
+  "parking_per_household": 11397,
+  "assigned_elem": 12191,
+  "score_balance": 11853,
+  "profile_infant": 12480,
+  "profile_elem": 12171,
+  "profile_mid": 12465,
+  "profile_high": 12453,
   "coord_approx": 228
  },
  "regions_count": 93,
  "metrics_schema_version": "1.9.4",
  "metrics_schema_updated_at": "2026-12-23",
- "disclaimer": "Reference index derived from public Korean data (MOLIT real transactions, K-apt, schoolinfo, education offices, HIRA, MOIS, and OpenStreetMap ODbL 1.0). Percentile scores are relative positions among the 12,501 monitored complexes and are NOT evaluations, rankings, or guarantees of any apartment, school, or neighborhood. No personal data is included. Values are not appraisals; verify with the original sources before any financial or housing decision.",
+ "disclaimer": "Reference index derived from public Korean data (MOLIT real transactions, K-apt, schoolinfo, education offices, HIRA, MOIS, and OpenStreetMap ODbL 1.0). Percentile scores are relative positions among the 12,498 monitored complexes and are NOT evaluations, rankings, or guarantees of any apartment, school, or neighborhood. No personal data is included. Values are not appraisals; verify with the original sources before any financial or housing decision.",
  "attribution_required": [
   "국토교통부 실거래가 공개시스템 (MOLIT Real Transaction Public System)",
   "K-apt 공동주택관리정보시스템 / 국토교통부 공용관리비 정보",
@@ -41,7 +41,7 @@
  "data_quality_notes": {
   "incheon_hira_amenities": "Pediatric-clinic and pharmacy indicators (pediatric_clinic_dist_m, pediatric_clinic_1km, pharmacy_1km) are null for Incheon complexes in this snapshot because source HIRA coverage for Incheon is incomplete; they are excluded from percentile distributions and from the life/infant scores for Incheon (remaining weights renormalized).",
   "coord_approx": "228 complexes have district-level approximate coordinates (coord_approx=true) and are excluded from recommend_by_budget.",
-  "coverage_tiers": "Snapshot covers 12,501 complexes in 93 city/district regions: Seoul 25, Gyeonggi 47, Incheon 10 (metro, data as of 2026-12-18), Busan 4 (Haeundae/Dongnae/Suyeong/Yeonje), Daegu 2 (Suseong/Dalseo), Daejeon 2 (Seo/Yuseong) (data as of 2026-12-22 for Haeundae/Suseong/Seo, 2026-12-23 for the other 8 districts), Gwangju Nam-gu, Ulsan Nam-gu and Sejong (2026-12-23). Ulsan Nam-gu and Sejong have no urban railway, so transit-axis indicators are null there.",
+  "coverage_tiers": "Snapshot covers 12,498 complexes in 93 city/district regions: Seoul 25, Gyeonggi 47, Incheon 10 (metro, data as of 2026-12-18), Busan 4 (Haeundae/Dongnae/Suyeong/Yeonje), Daegu 2 (Suseong/Dalseo), Daejeon 2 (Seo/Yuseong) (data as of 2026-12-22 for Haeundae/Suseong/Seo, 2026-12-23 for the other 8 districts), Gwangju Nam-gu, Ulsan Nam-gu and Sejong (2026-12-23). Ulsan Nam-gu and Sejong have no urban railway, so transit-axis indicators are null there.",
   "general_high_gender": "school.general_high_gender (boys/girls/co-ed) is derived from the schoolinfo school list for the nearest general high school; omitted where the school name is ambiguous across regions."
  },
  "licenses": {
@@ -50,7 +50,7 @@
   "code": "MIT"
  },
  "score_definition": {
-  "percentile": "Percentile 0..100 among all 12,501 complexes that have the indicator (higher = relatively larger/closer in the direction noted; (inv) = lower value is better).",
+  "percentile": "Percentile 0..100 among all 12,498 complexes that have the indicator (higher = relatively larger/closer in the direction noted; (inv) = lower value is better).",
   "axes": {
    "school": "0.35×elem_dist_m(inv) + 0.25×mid_dist_m(inv) + 0.15×high_dist_m(inv) + 0.25×academy_3km",
    "care": "0.45×daycare_1km + 0.35×kinder_1km + 0.20×kinder_nearest_m(inv)",

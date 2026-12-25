@@ -113,7 +113,7 @@ def main():
     t_all = time.perf_counter()
     section("A. Dataset integrity")
     ds = Dataset()
-    check("dataset loads 12,501 complexes", len(ds.items) == 12501, len(ds.items))
+    check("dataset loads 12,498 complexes", len(ds.items) == 12498, len(ds.items))
     check("93 regions", len(ds.regions) == 93, len(ds.regions))
     check("dataset version 1.9.4 / as of 2026-12-23", ds.meta.get("dataset_version") == "1.9.4" and ds.meta.get("data_as_of") == "2026-12-23", (ds.meta.get("dataset_version"), ds.meta.get("data_as_of")))
     check("no personal data marker", ds.meta_block().get("personal_data") == "none")
@@ -126,10 +126,10 @@ def main():
         if re.search(r"01[016789]-\d{3,4}-\d{4}", s) or re.search(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", s):
             pii_hits += 1
     check("no phone/email patterns in 2,000 sampled summary records", pii_hits == 0, pii_hits)
-    check("summary scoring counts match source site v2.1 (5-axis 11,669)", sum(1 for x in ds.items if not x["coord_approx"] and x["scores"]["balance"] is not None) == 11669)
+    check("summary scoring counts match source site v2.2 (5-axis 11,666)", sum(1 for x in ds.items if not x["coord_approx"] and x["scores"]["balance"] is not None) == 11666)
     # detail lazy load
     d = ds.details()
-    check("details load 12,501 records", len(d) == 12501, len(d))
+    check("details load 12,498 records", len(d) == 12498, len(d))
     check("every summary has a detail key", all(x["id"] in d for x in ds.items))
 
     section("B. Real tool queries (library)")
@@ -166,11 +166,11 @@ def main():
     # Q5 recommend by budget + school weight
     r5 = ds.recommend_by_budget(sido="인천광역시", budget_eok=5, age_profile="elem", school_weight=0.5, limit=10)
     finals = [x["score_breakdown"]["final_score"] for x in r5["results"]]
-    ok5 = r5["total_candidates"] == 589 and len(r5["results"]) == 10 and finals == sorted(finals, reverse=True) and [x["order"] for x in r5["results"]] == list(range(1, 11))
-    check("Q5 recommend_by_budget(인천, 5억, elem, school_weight=0.5) -> 589 candidates, sorted top 10 (order + score_breakdown)", ok5, f"total={r5['total_candidates']} finals={finals[:5]}")
+    ok5 = r5["total_candidates"] == 587 and len(r5["results"]) == 10 and finals == sorted(finals, reverse=True) and [x["order"] for x in r5["results"]] == list(range(1, 11))
+    check("Q5 recommend_by_budget(인천, 5억, elem, school_weight=0.5) -> 587 candidates, sorted top 10 (order + score_breakdown)", ok5, f"total={r5['total_candidates']} finals={finals[:5]}")
     check("Q5 weights_used exposes readable field names (not internal codes)", all(k not in ("ae", "epc", "acad3", "ac3") for k in r5["scoring"]["weights_used"]["weights"]), list(r5["scoring"]["weights_used"]["weights"].keys()))
     r5b = ds.recommend_by_budget(sido="인천광역시", budget_eok=5, age_profile="elem", school_weight=0.5, min_households=500, built_after=2000, limit=5)
-    check("Q5b recommend filters min_households/built_after reduce candidates & report filtered_out", r5b["total_candidates"] < 589 and r5b["excluded"].get("filtered_out", 0) > 0 and all(x["households"] >= 500 and x["built_year"] >= 2000 for x in r5b["results"]), (r5b["total_candidates"], r5b["excluded"]))
+    check("Q5b recommend filters min_households/built_after reduce candidates & report filtered_out", r5b["total_candidates"] < 587 and r5b["excluded"].get("filtered_out", 0) > 0 and all(x["households"] >= 500 and x["built_year"] >= 2000 for x in r5b["results"]), (r5b["total_candidates"], r5b["excluded"]))
     # Q6 recommend custom weights + age profile high
     r6 = ds.recommend_by_budget(sido="서울특별시", budget_eok=10, age_profile="high", limit=5)
     check("Q6 recommend_by_budget(서울, 10억, high) -> 584 candidates, 5 sorted results", r6["total_candidates"] == 584 and len(r6["results"]) == 5 and [x["score_breakdown"]["final_score"] for x in r6["results"]] == sorted([x["score_breakdown"]["final_score"] for x in r6["results"]], reverse=True), r6["total_candidates"])
@@ -196,17 +196,17 @@ def main():
     check("limit caps (search 25, recommend 20) and offset caps (250, 100) enforced", errs_cap == ["INVALID_ARGUMENT"] * 4, errs_cap)
     # Q7 regions
     r7 = ds.list_regions(sido="인천광역시")
-    check("Q7 list_regions(인천광역시) -> 10 regions incl. 부평구 216", r7["count"] == 10 and any(x["region_id"] == "bp" and x["complexes"] == 216 for x in r7["results"]))
+    check("Q7 list_regions(인천광역시) -> 10 regions incl. 부평구 215", r7["count"] == 10 and any(x["region_id"] == "bp" and x["complexes"] == 215 for x in r7["results"]))
     ic_card = ds.search_complex(region="bp", q="더샵부평", limit=1)["results"][0]
     gg_card = ds.search_complex(q="중흥", limit=1)["results"][0]
     check("Q7b cards carry data_quality flag for Incheon only", ic_card.get("data_quality", {}).get("incheon_hira_amenities") is True and "data_quality" not in gg_card, (ic_card.get("id"), gg_card.get("id")))
-    # Snapshot counts matching source site v2.1 (dataset v1.9.4)
-    combos = [({}, 11669), ({"sido": "서울특별시", "budget_eok": 10}, 583), ({"sido": "경기도", "budget_eok": 7}, 2542), ({"sido": "인천광역시", "budget_eok": 5}, 586), ({"sido": "인천광역시", "budget_eok": 5, "region": "bp"}, 107), ({"sido": "서울특별시"}, 3347)]
+    # Snapshot counts matching source site v2.2 (dataset v1.9.4)
+    combos = [({}, 11666), ({"sido": "서울특별시", "budget_eok": 10}, 583), ({"sido": "경기도", "budget_eok": 7}, 2542), ({"sido": "인천광역시", "budget_eok": 5}, 584), ({"sido": "인천광역시", "budget_eok": 5, "region": "bp"}, 106), ({"sido": "서울특별시"}, 3347)]
     counts = []
     for kw, exp in combos:
         got = ds.recommend_by_budget(age_profile="plan", limit=1, **kw)["total_candidates"]
         counts.append((got, exp))
-    check("recommend plan-profile counts match site v2.1 figures (6 combos)", all(g == e for g, e in counts), counts)
+    check("recommend plan-profile counts match site v2.2 figures (6 combos)", all(g == e for g, e in counts), counts)
 
     section("C. Validation & errors")
     errs = {}
@@ -279,7 +279,7 @@ def main():
     check("CLI metrics --id bp-101", rc == 0 and json.loads(out)["complex"]["id"] == "bp-101")
     rc, out, err = run_cli(["recommend", "--budget", "5", "--sido", "인천광역시", "--profile", "elem", "--school-weight", "0.5", "--limit", "3", "--compact"])
     d_out = json.loads(out) if rc == 0 else {}
-    check("CLI recommend --budget 5 --sido 인천광역시 --profile elem --school-weight 0.5", rc == 0 and d_out.get("total_candidates") == 589 and len(d_out.get("results", [])) == 3)
+    check("CLI recommend --budget 5 --sido 인천광역시 --profile elem --school-weight 0.5", rc == 0 and d_out.get("total_candidates") == 587 and len(d_out.get("results", [])) == 3)
     rc, out, err = run_cli(["regions", "--sido", "경기도", "--compact"])
     check("CLI regions --sido 경기도", rc == 0 and json.loads(out)["count"] == 47)
     rc, out, err = run_cli(["metrics", "--id", "nope", "--compact"])
@@ -348,11 +348,11 @@ def main():
         st, h, _ = _http_json(base + "/v1/complex/bp-101")
         check("GET /v1/complex/bp-101", st == 200 and h["complex"]["name"] == "더샵부평센트럴시티")
         st, h, _ = _http_json(base + "/v1/recommend_by_budget", "POST", {"sido": "인천광역시", "budget_eok": "5", "age_profile": "elem", "school_weight": "0.5", "limit": 3})
-        check("POST /v1/recommend_by_budget (string numbers accepted)", st == 200 and h["total_candidates"] == 589 and len(h["results"]) == 3)
+        check("POST /v1/recommend_by_budget (string numbers accepted)", st == 200 and h["total_candidates"] == 587 and len(h["results"]) == 3)
         st, h, _ = _http_json(base + "/v1/regions?sido=" + urllib.parse.quote("서울특별시"))
         check("GET /v1/regions? sido=서울특별시 -> 25", st == 200 and h["count"] == 25)
         st, h, _ = _http_json(base + "/v1/meta")
-        check("GET /v1/meta public metadata", st == 200 and h["coverage"]["complexes_total"] == 12501 and "field_dictionary" in h)
+        check("GET /v1/meta public metadata", st == 200 and h["coverage"]["complexes_total"] == 12498 and "field_dictionary" in h)
         st, h, _ = _http_json(base + "/v1/search_complex?sort=nope")
         check("GET bad sort -> HTTP 400 JSON error", st == 400 and h["error"]["code"] == "INVALID_ARGUMENT", st)
         st, h, _ = _http_json(base + "/v1/complex/does-not-exist")
@@ -466,7 +466,7 @@ def main():
         out = json.loads(p.stdout)
     except Exception:
         out = {}
-    check("main.py --args recommend_by_budget works", p.returncode == 0 and out.get("ok") is True and out.get("total_candidates") == 589 and len(out.get("results", [])) == 3, p.stderr[:300])
+    check("main.py --args recommend_by_budget works", p.returncode == 0 and out.get("ok") is True and out.get("total_candidates") == 587 and len(out.get("results", [])) == 3, p.stderr[:300])
     p2 = subprocess.run([sys.executable, "main.py"], cwd=ROOT, input=json.dumps({"tool": "search_complex", "q": "중흥", "limit": 1, "args": None}), capture_output=True, text=True, timeout=30)
     try:
         out2 = json.loads(p2.stdout)
@@ -508,11 +508,11 @@ def main():
                     break
             except Exception:
                 time.sleep(0.1)
-        check("/healthz ready (alias of /health)", ready3 and body3.get("product") == "kr-apt-school-mcp" and body3.get("version") == "1.2.0" and body3.get("complexes") == 12501, body3.get("version"))
+        check("/healthz ready (alias of /health)", ready3 and body3.get("product") == "kr-apt-school-mcp" and body3.get("version") == "1.2.1" and body3.get("complexes") == 12498, body3.get("version"))
         st, _, hdrs3 = _http_json(base3 + "/healthz")
         check("security headers + Server banner without Python version + default rate-limit headers",
               hdrs3.get("X-Content-Type-Options") == "nosniff" and hdrs3.get("Referrer-Policy") == "no-referrer"
-              and hdrs3.get("Server") == "kr-apt-school-mcp/1.2.0" and hdrs3.get("X-RateLimit-Limit") == "120" and hdrs3.get("X-RateLimit-Remaining") is not None,
+              and hdrs3.get("Server") == "kr-apt-school-mcp/1.2.1" and hdrs3.get("X-RateLimit-Limit") == "120" and hdrs3.get("X-RateLimit-Remaining") is not None,
               (hdrs3.get("Server"), hdrs3.get("X-RateLimit-Limit")))
 
         def modern_meta():
@@ -547,12 +547,12 @@ def main():
         tr = (tc or {}).get("result", {})
         check("modern tools/call search_complex: resultType complete, serverInfo, isError=false, total 65",
               st == 200 and tr.get("resultType") == "complete" and tr.get("isError") is False
-              and tr.get("_meta", {}).get("io.modelcontextprotocol/serverInfo", {}).get("version") == "1.2.0"
+              and tr.get("_meta", {}).get("io.modelcontextprotocol/serverInfo", {}).get("version") == "1.2.1"
               and tr.get("structuredContent", {}).get("total") == 65 and len(tr.get("structuredContent", {}).get("results", [])) == 2, st)
         st, tc2, _ = modern_post("tools/call", {"jsonrpc": "2.0", "id": 104, "method": "tools/call", "params": {"name": "get_complex_metrics", "arguments": {"id": "bp-101"}, "_meta": meta}}, {"Mcp-Name": "get_complex_metrics"})
         check("modern tools/call get_complex_metrics", st == 200 and tc2["result"]["isError"] is False and tc2["result"]["structuredContent"]["complex"]["name"] == "더샵부평센트럴시티", st)
         st, tc3, _ = modern_post("tools/call", {"jsonrpc": "2.0", "id": 105, "method": "tools/call", "params": {"name": "recommend_by_budget", "arguments": {"sido": "인천광역시", "budget_eok": 5, "age_profile": "elem", "school_weight": 0.5, "limit": 3}, "_meta": meta}}, {"Mcp-Name": "recommend_by_budget"})
-        check("modern tools/call recommend_by_budget", st == 200 and tc3["result"]["isError"] is False and tc3["result"]["structuredContent"]["total_candidates"] == 589, st)
+        check("modern tools/call recommend_by_budget", st == 200 and tc3["result"]["isError"] is False and tc3["result"]["structuredContent"]["total_candidates"] == 587, st)
 
         # tool error in modern mode: isError result still carries resultType + serverInfo, no structuredContent
         st, tce, _ = modern_post("tools/call", {"jsonrpc": "2.0", "id": 106, "method": "tools/call", "params": {"name": "search_complex", "arguments": {"budget_max_eok": -5}, "_meta": meta}}, {"Mcp-Name": "search_complex"})
@@ -881,7 +881,7 @@ def main():
     check("server.json remote is streamable-http, deployed https /mcp URL, namespace io.github.cranbeldor", remote["type"] == "streamable-http" and remote["url"].startswith("https://") and remote["url"].rstrip("/").endswith("/mcp") and not pf._is_placeholder(remote["url"]) and sj["name"] == "io.github.cranbeldor/kr-apt-school-mcp" and len(sj["description"]) <= 100, remote["url"])
     with open(os.path.join(ROOT, "openapi.yaml"), encoding="utf-8") as f_oa:
         oas2 = yaml.safe_load(f_oa)
-    check("OpenAPI 1.2.0 documents /healthz and 408/413/415/503 responses", oas2["info"]["version"] == "1.2.0" and "/healthz" in oas2["paths"] and all(k in oas2["components"]["responses"] for k in ("RequestTimeout", "PayloadTooLarge", "UnsupportedMediaType", "ServiceUnavailable")), oas2["info"]["version"])
+    check("OpenAPI 1.2.1 documents /healthz and 408/413/415/503 responses", oas2["info"]["version"] == "1.2.1" and "/healthz" in oas2["paths"] and all(k in oas2["components"]["responses"] for k in ("RequestTimeout", "PayloadTooLarge", "UnsupportedMediaType", "ServiceUnavailable")), oas2["info"]["version"])
     check("free release ships no paid x402 MCPize template (preflight notes it as optional)", not os.path.isfile(os.path.join(ROOT, "registry", "mcpize.yaml")) and any("mcpize.yaml" in x[1] and x[0] == "OK" for x in rep.items))
     tmpd = tempfile.mkdtemp(prefix="kr-reg-")
     try:
@@ -916,10 +916,10 @@ def main():
         "littly": "https://litt.ly/cranbeldor",
     }
     pseo_counts = (ds.pseo or {}).get("counts", {})
-    check("M1 pseo link map loaded: 12,501 complexes + 93 regions + 1,129 dongs = 13,724 학군 pages, 800 관리비미터 pages",
-          len(ds.pseo_complexes) == 12501 and len(ds.pseo_regions) == 93
+    check("M1 pseo link map loaded: 12,498 complexes + 93 regions + 1,129 dongs = 13,721 학군 pages, 12,155 관리비미터 pages",
+          len(ds.pseo_complexes) == 12498 and len(ds.pseo_regions) == 93
           and sum(len(r.get("dongs") or {}) for r in ds.pseo_regions.values()) == 1129
-          and pseo_counts.get("pages_total") == 13724 and len(ds.pseo_fee_codes) == 800, pseo_counts)
+          and pseo_counts.get("pages_total") == 13721 and len(ds.pseo_fee_codes) == 12155, pseo_counts)
     check("M2 every dataset complex maps to its exact pSEO URL https://hakgun.pages.dev/apt/{id}/",
           all(ds.pseo_complexes.get(it["id"]) == f"{HAKGUN}/apt/{it['id']}/" for it in ds.items))
     region_urls_ok = True
@@ -940,8 +940,8 @@ def main():
           and all(c.get("url") == f"{HAKGUN}/apt/{c['id']}/" and c.get("region_url", "").startswith(f"{HAKGUN}/region/") and c.get("region_url", "").endswith("/") for c in cards_link)
           and all(c.get("dong_url", "").startswith(f"{HAKGUN}/region/") and c.get("dong_url", "").endswith("/") for c in cards_link if c.get("dong"))
           and rs_link["links"] == CTA_EXPECT, (cards_link[0].get("url"), rs_link["links"].get("wizard")))
-    check("M6 중흥 cards include 관리비미터 fee_meter_url for covered complexes (2 of 25) with exact kapt_code URL",
-          sum(1 for c in cards_link if c.get("fee_meter_url")) == 2
+    check("M6 중흥 cards include 관리비미터 fee_meter_url for covered complexes (24 of 25) with exact kapt_code URL",
+          sum(1 for c in cards_link if c.get("fee_meter_url")) == 24
           and all(c["fee_meter_url"] == f"https://apt-fee-meter.pages.dev/complex/{c['kapt_code']}/" for c in cards_link if c.get("fee_meter_url")))
     rm_link = ds.get_complex_metrics(id="bp-101")
     cm_link = rm_link["complex"]
@@ -953,9 +953,10 @@ def main():
           and rm_link["links"] == CTA_EXPECT,
           {k: cm_link.get(k) for k in ("url", "region_url", "dong_url", "fee_meter_url")})
     cm2_link = ds.get_complex_metrics(kapt_code="A44080402")["complex"]
-    check("M8 get_complex_metrics by kapt_code resolves id-based pSEO url (동진맨션 → gA44080402), no fee_meter_url when uncovered",
+    check("M8 get_complex_metrics by kapt_code resolves id-based pSEO url (동진맨션 → gA44080402) + fee_meter_url",
           cm2_link.get("url") == f"{HAKGUN}/apt/{cm2_link['id']}/" and cm2_link["id"] == "gA44080402"
-          and cm2_link.get("dong_url", "").endswith("/songjuk-dong/") and "fee_meter_url" not in cm2_link)
+          and cm2_link.get("dong_url", "").endswith("/songjuk-dong/")
+          and cm2_link.get("fee_meter_url") == "https://apt-fee-meter.pages.dev/complex/A44080402/", cm2_link.get("fee_meter_url"))
     cm3_link = ds.get_complex_metrics(id="g41360-p001")["complex"]
     check("M9 dong-less presale complex gets url + region_url but no dong_url/fee_meter_url",
           cm3_link.get("url") == f"{HAKGUN}/apt/g41360-p001/"
@@ -977,11 +978,11 @@ def main():
           and rl_link["links"] == CTA_EXPECT, bp_row)
     pm_link = ds.public_meta()
     check("M13 public meta (/v1/meta, kr-apt://meta) documents pseo deep-link counts, patterns and CTA",
-          pm_link["pseo_links"]["counts"].get("pages_total") == 13724 and pm_link["pseo_links"]["cta"] == CTA_EXPECT
+          pm_link["pseo_links"]["counts"].get("pages_total") == 13721 and pm_link["pseo_links"]["cta"] == CTA_EXPECT
           and pm_link["pseo_links"]["patterns"].get("complex") == "https://hakgun.pages.dev/apt/{complex_id}/")
     kapt_in_ds = {it.get("kapt_code") for it in ds.items if it.get("kapt_code")}
-    check("M14 all 800 관리비미터 codes are real K-apt codes present in the dataset",
-          len(ds.pseo_fee_codes) == 800 and ds.pseo_fee_codes.issubset(kapt_in_ds))
+    check("M14 all 12,155 관리비미터 codes are real K-apt codes present in the dataset",
+          len(ds.pseo_fee_codes) == 12155 and ds.pseo_fee_codes.issubset(kapt_in_ds))
     from kr_apt_mcp.schema import TOOLS as _TOOLS
     check("M15 tools/list outputSchema declares links + descriptions mention 학군 pSEO deep links / 리틀리",
           all("links" in t["outputSchema"]["properties"] for t in _TOOLS)
@@ -1014,8 +1015,8 @@ def main():
               st7 == 200 and h8["results"][0].get("url") == f"{HAKGUN}/apt/{h8['results'][0]['id']}/"
               and h8["links"] == CTA_EXPECT and h8["query"].get("region_url") == f"{HAKGUN}/region/incheon-bupyeong-gu/")
         st7, h9, _ = _http_json(base7 + "/v1/meta")
-        check("M18 REST /v1/meta exposes pseo_links (12,501 complexes / 13,724 pages / CTA)",
-              st7 == 200 and h9["pseo_links"]["counts"]["complexes"] == 12501 and h9["pseo_links"]["cta"] == CTA_EXPECT)
+        check("M18 REST /v1/meta exposes pseo_links (12,498 complexes / 13,721 pages / CTA)",
+              st7 == 200 and h9["pseo_links"]["counts"]["complexes"] == 12498 and h9["pseo_links"]["cta"] == CTA_EXPECT)
     finally:
         srv7.terminate()
         try:

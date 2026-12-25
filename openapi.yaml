@@ -2,8 +2,8 @@
 openapi: 3.0.3
 info:
   title: kr-apt-school-mcp — Korea Apartment & School Data API
-  version: 1.2.0
-  description: 'REST API over a normalized public-data snapshot of **12,501 apartment complexes in 93 city/district regions
+  version: 1.2.1
+  description: 'REST API over a normalized public-data snapshot of **12,498 apartment complexes in 93 city/district regions
     of Seoul, Gyeonggi, Incheon, Busan, Daegu, Daejeon, Gwangju, Ulsan and Sejong, South Korea** (snapshot 2026-12-23, dataset
     v1.9.4): MOLIT real transaction prices (resale/jeonse/monthly/presale), K-apt common-area maintenance fees, reserve fund
     and parking, assigned elementary schools, nearest middle/high schools and schoolinfo advancement indicators, academy counts,
@@ -33,9 +33,9 @@ info:
 
     **Companion pSEO deep links (학군 ↔ MCP)**: every complex card/metrics object carries `url` (exact 학군 pSEO page `https://hakgun.pages.dev/apt/{complex_id}/`),
     `region_url` (`https://hakgun.pages.dev/region/{region_slug}/`), `dong_url` (`https://hakgun.pages.dev/region/{region_slug}/{dong_slug}/`)
-    and `fee_meter_url` (`https://apt-fee-meter.pages.dev/complex/{kapt_code}/`, 800 covered complexes). Every response carries
-    a top-level `links` object with CTA links: recommendation wizard `https://hakgun.pages.dev/#recommendHero`, 관리비미터 `https://apt-fee-meter.pages.dev/`,
-    리틀리 `https://litt.ly/cranbeldor`. All companion sites are free (0 KRW).
+    and `fee_meter_url` (`https://apt-fee-meter.pages.dev/complex/{kapt_code}/`, 12,155 covered complexes). Every response
+    carries a top-level `links` object with CTA links: recommendation wizard `https://hakgun.pages.dev/#recommendHero`, 관리비미터
+    `https://apt-fee-meter.pages.dev/`, 리틀리 `https://litt.ly/cranbeldor`. All companion sites are free (0 KRW).
 
 
     **Properties**: 100% local normalized JSON snapshot (no upstream calls, sub-50 ms warm queries, no personal data). Attribution:
@@ -46,7 +46,7 @@ info:
     coordinates, the transit/life score components, and the combined balance/profile scores).
 
 
-    **Disclaimer**: percentile scores (0–100) are relative positions among the 12,501 monitored complexes — reference sorting
+    **Disclaimer**: percentile scores (0–100) are relative positions among the 12,498 monitored complexes — reference sorting
     indices, NOT quality ratings, school rankings, recommendations, or appraisals. Prices are reported transactions only (no
     asking prices). `price_84m2_eok` is a pyeong-based conversion (exclusive-area median per 3.3m2 × 84 ÷ 3.3058 ÷ 10,000),
     not an actual 84m2 transaction. Common maintenance fee 84m2 uses BILLED area, not exclusive floor area. Verify with original
@@ -191,7 +191,7 @@ paths:
                 - region_id: bp
                   label: 부평구
                   sido: 인천광역시
-                  complexes: 216
+                  complexes: 215
                   url: https://hakgun.pages.dev/region/incheon-bupyeong-gu/
                   dong_count: 9
                 - region_id: gy
@@ -208,7 +208,7 @@ paths:
                   littly: https://litt.ly/cranbeldor
                 meta:
                   product: kr-apt-school-mcp
-                  version: 1.2.0
+                  version: 1.2.1
                   dataset_version: 1.9.4
                   data_as_of: '2026-12-23'
                   price_window: '2026-10 ~ 2026-12 (3-month median resale price; lease: new contracts after 2026-09)'
@@ -227,7 +227,7 @@ paths:
                   - © OpenStreetMap contributors (ODbL 1.0)
                   disclaimer: Reference index derived from public Korean data (MOLIT real transactions, K-apt, schoolinfo,
                     education offices, HIRA, MOIS, and OpenStreetMap ODbL 1.0). Percentile scores are relative positions among
-                    the 12,501 monitored complexes and are NOT evaluations, rankings, or guarantees of any apartment, school,
+                    the 12,498 monitored complexes and are NOT evaluations, rankings, or guarantees of any apartment, school,
                     or neighborhood. No personal data is included. Values are not appraisals; verify with the original sources
                     before any financial or housing decision.
                   licenses:
@@ -260,7 +260,7 @@ paths:
       - search
       operationId: searchComplexGet
       summary: Search apartment complexes (query string)
-      description: Search 12,501 complexes by Korean name keyword, province/district, budget (84m2-converted reference price
+      description: Search 12,498 complexes by Korean name keyword, province/district, budget (84m2-converted reference price
         in 억원), maintenance fee, households, completion year, or percentile scores. Name matching ignores spaces, hyphens,
         dots and parentheses; 에스클래스 and S클래스 match each other. Returns compact cards only (limit 1-25).
       parameters:
@@ -354,6 +354,7 @@ paths:
                   url: https://hakgun.pages.dev/apt/gA42084906/
                   region_url: https://hakgun.pages.dev/region/gyeonggi-bucheon-si-wonmi-gu/
                   dong_url: https://hakgun.pages.dev/region/gyeonggi-bucheon-si-wonmi-gu/jung-dong/
+                  fee_meter_url: https://apt-fee-meter.pages.dev/complex/A42084906/
                 - id: gA42084903
                   kapt_code: A42084903
                   name: 중흥마을(극동)
@@ -397,6 +398,7 @@ paths:
                   url: https://hakgun.pages.dev/apt/gA42084903/
                   region_url: https://hakgun.pages.dev/region/gyeonggi-bucheon-si-wonmi-gu/
                   dong_url: https://hakgun.pages.dev/region/gyeonggi-bucheon-si-wonmi-gu/jung-dong/
+                  fee_meter_url: https://apt-fee-meter.pages.dev/complex/A42084903/
                 links:
                   hakgun: https://hakgun.pages.dev/
                   wizard: https://hakgun.pages.dev/#recommendHero
@@ -405,7 +407,7 @@ paths:
                   littly: https://litt.ly/cranbeldor
                 meta:
                   product: kr-apt-school-mcp
-                  version: 1.2.0
+                  version: 1.2.1
                   dataset_version: 1.9.4
                   data_as_of: '2026-12-23'
                   price_window: '2026-10 ~ 2026-12 (3-month median resale price; lease: new contracts after 2026-09)'
@@ -424,7 +426,7 @@ paths:
                   - © OpenStreetMap contributors (ODbL 1.0)
                   disclaimer: Reference index derived from public Korean data (MOLIT real transactions, K-apt, schoolinfo,
                     education offices, HIRA, MOIS, and OpenStreetMap ODbL 1.0). Percentile scores are relative positions among
-                    the 12,501 monitored complexes and are NOT evaluations, rankings, or guarantees of any apartment, school,
+                    the 12,498 monitored complexes and are NOT evaluations, rankings, or guarantees of any apartment, school,
                     or neighborhood. No personal data is included. Values are not appraisals; verify with the original sources
                     before any financial or housing decision.
                   licenses:
@@ -800,7 +802,7 @@ paths:
                   littly: https://litt.ly/cranbeldor
                 meta:
                   product: kr-apt-school-mcp
-                  version: 1.2.0
+                  version: 1.2.1
                   dataset_version: 1.9.4
                   data_as_of: '2026-12-23'
                   price_window: '2026-10 ~ 2026-12 (3-month median resale price; lease: new contracts after 2026-09)'
@@ -819,7 +821,7 @@ paths:
                   - © OpenStreetMap contributors (ODbL 1.0)
                   disclaimer: Reference index derived from public Korean data (MOLIT real transactions, K-apt, schoolinfo,
                     education offices, HIRA, MOIS, and OpenStreetMap ODbL 1.0). Percentile scores are relative positions among
-                    the 12,501 monitored complexes and are NOT evaluations, rankings, or guarantees of any apartment, school,
+                    the 12,498 monitored complexes and are NOT evaluations, rankings, or guarantees of any apartment, school,
                     or neighborhood. No personal data is included. Values are not appraisals; verify with the original sources
                     before any financial or housing decision.
                   licenses:
@@ -1025,7 +1027,7 @@ paths:
                   offset: 0
                   budget_basis: 84m2-converted reference price = price_per_pyeong_10k_krw × 84 ÷ 3.3058 ÷ 10000 (not an actual
                     84m2 transaction)
-                total_candidates: 107
+                total_candidates: 106
                 count: 2
                 offset: 0
                 limit: 2
@@ -1054,7 +1056,7 @@ paths:
                     - library_dist_m
                     - park_dist_m
                   final_score: final = round((1 - 0.5) × base + 0.5 × school_axis)
-                  note: Sorted by user-selected weighted percentile scores (0-100 relative positions among all 12,501 monitored
+                  note: Sorted by user-selected weighted percentile scores (0-100 relative positions among all 12,498 monitored
                     complexes). This is a reference sorting index, NOT a quality rating, school ranking, recommendation, or
                     appraisal. Coordinates-approximate complexes (coord_approx=true) and complexes missing data are excluded.
                 results:
@@ -1102,6 +1104,7 @@ paths:
                   url: https://hakgun.pages.dev/apt/bp-162/
                   region_url: https://hakgun.pages.dev/region/incheon-bupyeong-gu/
                   dong_url: https://hakgun.pages.dev/region/incheon-bupyeong-gu/galsan-dong/
+                  fee_meter_url: https://apt-fee-meter.pages.dev/complex/A40378909/
                   data_quality:
                     incheon_hira_amenities: true
                   score_breakdown:
@@ -1146,7 +1149,7 @@ paths:
                     housing: 1
                     balance: 28
                     profile:
-                      infant: 84
+                      infant: 85
                       elem: 85
                       mid: 60
                       high: 47
@@ -1170,7 +1173,7 @@ paths:
                   littly: https://litt.ly/cranbeldor
                 meta:
                   product: kr-apt-school-mcp
-                  version: 1.2.0
+                  version: 1.2.1
                   dataset_version: 1.9.4
                   data_as_of: '2026-12-23'
                   price_window: '2026-10 ~ 2026-12 (3-month median resale price; lease: new contracts after 2026-09)'
@@ -1189,7 +1192,7 @@ paths:
                   - © OpenStreetMap contributors (ODbL 1.0)
                   disclaimer: Reference index derived from public Korean data (MOLIT real transactions, K-apt, schoolinfo,
                     education offices, HIRA, MOIS, and OpenStreetMap ODbL 1.0). Percentile scores are relative positions among
-                    the 12,501 monitored complexes and are NOT evaluations, rankings, or guarantees of any apartment, school,
+                    the 12,498 monitored complexes and are NOT evaluations, rankings, or guarantees of any apartment, school,
                     or neighborhood. No personal data is included. Values are not appraisals; verify with the original sources
                     before any financial or housing decision.
                   licenses:
@@ -1513,7 +1516,7 @@ components:
     Scores:
       type: object
       description: Percentile reference scores (0-100, null when data coverage rule fails). Higher = relatively more of that
-        public indicator in the stated direction. Relative positions among the 12,501 monitored complexes — NOT quality ratings,
+        public indicator in the stated direction. Relative positions among the 12,498 monitored complexes — NOT quality ratings,
         school rankings, or appraisals.
       properties:
         school:
@@ -1723,7 +1726,7 @@ components:
         fee_meter_url:
           type: string
           nullable: true
-          description: 관리비미터 complex page https://apt-fee-meter.pages.dev/complex/{kapt_code}/; present for the 800 covered
+          description: 관리비미터 complex page https://apt-fee-meter.pages.dev/complex/{kapt_code}/; present for the 12,155 covered
             complexes
           example: https://apt-fee-meter.pages.dev/complex/A10023810/
         scores:
@@ -2399,7 +2402,7 @@ components:
         fee_meter_url:
           type: string
           nullable: true
-          description: 관리비미터 complex page https://apt-fee-meter.pages.dev/complex/{kapt_code}/ (800 covered complexes)
+          description: 관리비미터 complex page https://apt-fee-meter.pages.dev/complex/{kapt_code}/ (12,155 covered complexes)
           example: https://apt-fee-meter.pages.dev/complex/A10023810/
         scores:
           $ref: '#/components/schemas/Scores'
@@ -2416,7 +2419,7 @@ components:
           example: kr-apt-school-mcp
         version:
           type: string
-          example: 1.2.0
+          example: 1.2.1
         dataset_version:
           type: string
           example: 1.9.4
@@ -2483,7 +2486,7 @@ components:
             type: object
           pseo_links:
             type: object
-            description: Companion 학군 pSEO deep-link coverage (12,501 complex + 93 region + 1,129 dong pages), URL patterns
+            description: Companion 학군 pSEO deep-link coverage (12,498 complex + 93 region + 1,129 dong pages), URL patterns
               and CTA links
           refresh_policy:
             type: string

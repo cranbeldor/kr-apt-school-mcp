@@ -66,7 +66,7 @@ Only aggregate public statistics and public housing complex data are present.
 
 ## Disclaimer
 
-Scores are relative percentile reference indices among the 12,501 monitored complexes and are not
+Scores are relative percentile reference indices among the 12,498 monitored complexes and are not
 evaluations, rankings, recommendations, or appraisals. Prices are reported transactions only (no asking
 prices). The `price_84m2_eok` value is a pyeong-based conversion (exclusive-area median per 3.3 m2 × 84 ÷
 3.3058 ÷ 10,000), not an actual 84 m2 transaction. Common maintenance fee 84 m2 uses billed area.

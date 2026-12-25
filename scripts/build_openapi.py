@@ -48,6 +48,7 @@ def main():
     AS_OF = ds.meta["data_as_of"]
     PS = (ds.pseo or {}).get("counts", {})
     N_DONG = PS.get("dongs", 0)
+    N_FEE = PS.get("fee_meter_complexes", 0)
 
     def ref(name):
         return {"$ref": f"#/components/schemas/{name}"}
@@ -165,7 +166,7 @@ def main():
             "url": {"type": "string", "description": "Exact 학군 pSEO deep link for this complex: https://hakgun.pages.dev/apt/{complex_id}/", "example": e1.get("url")},
             "region_url": {"type": "string", "description": "Exact 학군 pSEO region page: https://hakgun.pages.dev/region/{region_slug}/", "example": e1.get("region_url")},
             "dong_url": {"type": "string", "nullable": True, "description": "Exact 학군 pSEO dong page: https://hakgun.pages.dev/region/{region_slug}/{dong_slug}/ (omitted for the 205 presale/public-sale complexes that have no dong)", "example": e1.get("dong_url")},
-            "fee_meter_url": {"type": "string", "nullable": True, "description": "관리비미터 complex page https://apt-fee-meter.pages.dev/complex/{kapt_code}/; present for the 800 covered complexes", "example": "https://apt-fee-meter.pages.dev/complex/A10023810/"},
+            "fee_meter_url": {"type": "string", "nullable": True, "description": f"관리비미터 complex page https://apt-fee-meter.pages.dev/complex/{{kapt_code}}/; present for the {N_FEE:,} covered complexes", "example": "https://apt-fee-meter.pages.dev/complex/A10023810/"},
             "scores": ref("Scores"),
             "data_quality": {"type": "object", "nullable": True, "description": "Present for Incheon complexes: {\"incheon_hira_amenities\": true} means pediatric_clinic and pharmacy indicators are null and excluded from the life/infant scores for this record.", "properties": {"incheon_hira_amenities": {"type": "boolean"}}},
         },
@@ -350,7 +351,7 @@ def main():
             "url": {"type": "string", "description": "Exact 학군 pSEO deep link: https://hakgun.pages.dev/apt/{complex_id}/", "example": c.get("url")},
             "region_url": {"type": "string", "description": "Exact 학군 pSEO region page: https://hakgun.pages.dev/region/{region_slug}/", "example": c.get("region_url")},
             "dong_url": {"type": "string", "nullable": True, "description": "Exact 학군 pSEO dong page (omitted when the complex has no dong)", "example": c.get("dong_url")},
-            "fee_meter_url": {"type": "string", "nullable": True, "description": "관리비미터 complex page https://apt-fee-meter.pages.dev/complex/{kapt_code}/ (800 covered complexes)", "example": c.get("fee_meter_url")},
+            "fee_meter_url": {"type": "string", "nullable": True, "description": f"관리비미터 complex page https://apt-fee-meter.pages.dev/complex/{{kapt_code}}/ ({N_FEE:,} covered complexes)", "example": c.get("fee_meter_url")},
             "scores": ref("Scores"),
             "data_quality": {"type": "object", "nullable": True, "description": "Present when an indicator has a known source-coverage limitation (e.g. Incheon HIRA pediatric/pharmacy counts)."},
         },
@@ -523,7 +524,7 @@ def main():
                 "**Companion pSEO deep links (학군 ↔ MCP)**: every complex card/metrics object carries `url` (exact 학군 pSEO page "
                 "`https://hakgun.pages.dev/apt/{complex_id}/`), `region_url` (`https://hakgun.pages.dev/region/{region_slug}/`), "
                 "`dong_url` (`https://hakgun.pages.dev/region/{region_slug}/{dong_slug}/`) and `fee_meter_url` "
-                "(`https://apt-fee-meter.pages.dev/complex/{kapt_code}/`, 800 covered complexes). Every response carries a top-level "
+                f"(`https://apt-fee-meter.pages.dev/complex/{{kapt_code}}/`, {N_FEE:,} covered complexes). Every response carries a top-level "
                 "`links` object with CTA links: recommendation wizard `https://hakgun.pages.dev/#recommendHero`, 관리비미터 "
                 "`https://apt-fee-meter.pages.dev/`, 리틀리 `https://litt.ly/cranbeldor`. All companion sites are free (0 KRW).\n\n"
                 "**Properties**: 100% local normalized JSON snapshot (no upstream calls, sub-50 ms warm queries, no personal data). "

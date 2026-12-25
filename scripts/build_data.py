@@ -12,12 +12,12 @@ Output:
     work/kr_public_mcp/data/details.json.gz  -> full nested metrics per complex (lazy loaded)
     work/kr_public_mcp/data/meta.json        -> dataset metadata, sources, attribution, coverage
     work/kr_public_mcp/data/sources.json     -> source/license registry
-    work/kr_public_mcp/data/regions.json     -> 82 region labels
+    work/kr_public_mcp/data/regions.json     -> 93 region labels
 
 Nothing in work/school_district_site is modified.
 
 Scoring (percentile 0..100, higher = relatively more of that public indicator):
-  * 5 axis scores replicate the public site's 5-axis radar logic (same as site v2.1)
+  * 5 axis scores replicate the public site's 5-axis radar logic (same as site v2.2)
       school(학군·학원), care(보육), transit(교통), life(생활), housing(주거)
   * balance = round(0.6 * harmonic_mean(5 axes) + 0.4 * arithmetic_mean(5 axes))
   * age-profile weighted percentile scores replicate the site recommendation wizard.
@@ -579,7 +579,7 @@ def main():
     print("summary items:", len(summary_items), " missing detail:", len(missing_details))
     assert not missing_details, missing_details[:10]
 
-    # ---- validation counts against site v2.1 figures ----
+    # ---- validation counts against site v2.2 figures ----
     def b84_budget_ok(c, budget):
         rtp = num(c.get("rtp"))
         if not rtp or rtp <= 0:
@@ -593,7 +593,7 @@ def main():
     chk_ic5 = sum(1 for s in summary_items if not s["coord_approx"] and s["sido"] == "인천광역시" and s["scores"]["balance"] is not None and (s["price"]["price_84m2_eok"] is not None and s["price"]["price_84m2_eok"] <= 5 + 1e-9))
     chk_bp5 = sum(1 for s in summary_items if not s["coord_approx"] and s["region_id"] == "bp" and s["scores"]["balance"] is not None and (s["price"]["price_84m2_eok"] is not None and s["price"]["price_84m2_eok"] <= 5 + 1e-9))
     chk_seoul_all = sum(1 for s in summary_items if not s["coord_approx"] and s["sido"] == "서울특별시" and s["scores"]["balance"] is not None)
-    print("SCORE CHECK (previous v1.8.0: total5ax=9299, seoul10=571, gg7=2397, ic5=586, bp5=107, seoulAll=3065; site v2.1 live TOP default = 11,669)")
+    print("SCORE CHECK (previous v1.8.0: total5ax=9299, seoul10=571, gg7=2397, ic5=586, bp5=107, seoulAll=3065; site v2.2: total5ax=11666, seoul10=583, gg7=2542, ic5=584, bp5=106, seoulAll=3347)")
     print("            ", dict(total5ax=chk_total_5ax, seoul10=chk_seoul10, gg7=chk_gg7, ic5=chk_ic5, bp5=chk_bp5, seoul_all=chk_seoul_all))
 
     # ---- coverage stats ----
@@ -657,7 +657,7 @@ def main():
         "data_quality_notes": {
             "incheon_hira_amenities": "Pediatric-clinic and pharmacy indicators (pediatric_clinic_dist_m, pediatric_clinic_1km, pharmacy_1km) are null for Incheon complexes in this snapshot because source HIRA coverage for Incheon is incomplete; they are excluded from percentile distributions and from the life/infant scores for Incheon (remaining weights renormalized).",
             "coord_approx": f"{coverage['coord_approx']} complexes have district-level approximate coordinates (coord_approx=true) and are excluded from recommend_by_budget.",
-            "coverage_tiers": "Snapshot covers 12,501 complexes in 93 city/district regions: Seoul 25, Gyeonggi 47, Incheon 10 (metro, data as of 2026-12-18), Busan 4 (Haeundae/Dongnae/Suyeong/Yeonje), Daegu 2 (Suseong/Dalseo), Daejeon 2 (Seo/Yuseong) (data as of 2026-12-22 for Haeundae/Suseong/Seo, 2026-12-23 for the other 8 districts), Gwangju Nam-gu, Ulsan Nam-gu and Sejong (2026-12-23). Ulsan Nam-gu and Sejong have no urban railway, so transit-axis indicators are null there.",
+            "coverage_tiers": f"Snapshot covers {n_total:,} complexes in {len(regions)} city/district regions: Seoul 25, Gyeonggi 47, Incheon 10 (metro, data as of 2026-12-18), Busan 4 (Haeundae/Dongnae/Suyeong/Yeonje), Daegu 2 (Suseong/Dalseo), Daejeon 2 (Seo/Yuseong) (data as of 2026-12-22 for Haeundae/Suseong/Seo, 2026-12-23 for the other 8 districts), Gwangju Nam-gu, Ulsan Nam-gu and Sejong (2026-12-23). Ulsan Nam-gu and Sejong have no urban railway, so transit-axis indicators are null there.",
             "general_high_gender": "school.general_high_gender (boys/girls/co-ed) is derived from the schoolinfo school list for the nearest general high school; omitted where the school name is ambiguous across regions.",
         },
         "licenses": {

@@ -48,7 +48,7 @@ def main():
     dump("sources.json", {"sources": ds.sources})
     # README sanity check on numbers
     r = ds.recommend_by_budget(sido="인천광역시", region="bp", budget_eok=5, age_profile="elem", school_weight=0.5, limit=1)
-    assert r["total_candidates"] == 107 and r["results"][0]["id"] == "bp-162", r["total_candidates"]
+    assert r["total_candidates"] == 106 and r["results"][0]["id"] == "bp-162", r["total_candidates"]
     print("examples OK")
 
 

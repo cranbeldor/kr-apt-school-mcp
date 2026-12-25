@@ -10,7 +10,7 @@
       "region_id": "bp",
       "label": "부평구",
       "sido": "인천광역시",
-      "complexes": 216,
+      "complexes": 215,
       "url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/",
       "dong_count": 9
     },
@@ -34,7 +34,7 @@
       "region_id": "gd",
       "label": "검단구",
       "sido": "인천광역시",
-      "complexes": 161,
+      "complexes": 160,
       "url": "https://hakgun.pages.dev/region/incheon-geomdan-gu/",
       "dong_count": 9
     },
@@ -58,7 +58,7 @@
       "region_id": "ys",
       "label": "연수구",
       "sido": "인천광역시",
-      "complexes": 211,
+      "complexes": 210,
       "url": "https://hakgun.pages.dev/region/incheon-yeonsu-gu/",
       "dong_count": 8
     },
@@ -760,7 +760,7 @@
   },
   "meta": {
     "product": "kr-apt-school-mcp",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "dataset_version": "1.9.4",
     "data_as_of": "2026-12-23",
     "price_window": "2026-10 ~ 2026-12 (3-month median resale price; lease: new contracts after 2026-09)",
@@ -778,7 +778,7 @@
       "행정안전부 주민등록인구통계",
       "© OpenStreetMap contributors (ODbL 1.0)"
     ],
-    "disclaimer": "Reference index derived from public Korean data (MOLIT real transactions, K-apt, schoolinfo, education offices, HIRA, MOIS, and OpenStreetMap ODbL 1.0). Percentile scores are relative positions among the 12,501 monitored complexes and are NOT evaluations, rankings, or guarantees of any apartment, school, or neighborhood. No personal data is included. Values are not appraisals; verify with the original sources before any financial or housing decision.",
+    "disclaimer": "Reference index derived from public Korean data (MOLIT real transactions, K-apt, schoolinfo, education offices, HIRA, MOIS, and OpenStreetMap ODbL 1.0). Percentile scores are relative positions among the 12,498 monitored complexes and are NOT evaluations, rankings, or guarantees of any apartment, school, or neighborhood. No personal data is included. Values are not appraisals; verify with the original sources before any financial or housing decision.",
     "licenses": {
       "osm_derived_fields": "ODbL 1.0 — © OpenStreetMap contributors (https://www.openstreetmap.org/copyright) · ODbL 1.0 offer: https://cranbeldor.github.io/kr-apt-school-mcp/odbl/osm_derived_fields.json.gz",
       "public_data": "공공누리/공공데이터포털 조건 — 출처표시 (see data/sources.json)",

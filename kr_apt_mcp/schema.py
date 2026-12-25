@@ -138,7 +138,7 @@ TOOLS = [
     {
         "name": "search_complex",
         "description": (
-            "Search 12,501 apartment complexes in 93 city/district regions of Seoul, Gyeonggi, Incheon, Busan, Daegu, Daejeon, Gwangju, Ulsan and Sejong (South Korea) by Korean name, province/district, "
+            "Search 12,498 apartment complexes in 93 city/district regions of Seoul, Gyeonggi, Incheon, Busan, Daegu, Daejeon, Gwangju, Ulsan and Sejong (South Korea) by Korean name, province/district, "
             "budget (84m2-converted reference price in 억원), maintenance fee, households, completion year, or percentile scores. "
             "Returns compact cards with MOLIT resale price, K-apt maintenance fee/parking, assigned elementary school, "
             "school/academy indicators, and 0-100 reference scores. Every card includes exact 학군 pSEO deep links: "

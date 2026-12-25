@@ -1,6 +1,6 @@
 {
   "title": "kr-apt-school-mcp input",
-  "description": "Choose a tool and its arguments. Dataset: 12,501 apartment complexes in 93 city/district regions of South Korea (Seoul, Gyeonggi, Incheon, Busan, Daegu, Daejeon, Gwangju, Ulsan, Sejong), snapshot 2026-12-23 (v1.9.4).",
+  "description": "Choose a tool and its arguments. Dataset: 12,498 apartment complexes in 93 city/district regions of South Korea (Seoul, Gyeonggi, Incheon, Busan, Daegu, Daejeon, Gwangju, Ulsan, Sejong), snapshot 2026-12-23 (v1.9.4).",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
@@ -30,7 +30,7 @@
       "description": "search_complex: apartment name keyword, e.g. 중흥, 래미안, 힐스테이트. Spaces, hyphens, dots and parentheses are ignored; 에스클래스 and S클래스 match each other. Max 100 characters.",
       "example": "중흥",
       "sectionCaption": "search_complex — search complexes",
-      "sectionDescription": "Search 12,501 complexes. Budget is the 84m2-converted reference price = exclusive-area median resale price per 3.3m2 (10,000 KRW) × 84 ÷ 3.3058 ÷ 10,000 (억원); not an actual 84m2 transaction."
+      "sectionDescription": "Search 12,498 complexes. Budget is the 84m2-converted reference price = exclusive-area median resale price per 3.3m2 (10,000 KRW) × 84 ÷ 3.3058 ÷ 10,000 (억원); not an actual 84m2 transaction."
     },
     "sido": {
       "title": "Province",

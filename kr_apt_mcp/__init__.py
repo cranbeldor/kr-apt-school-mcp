@@ -3,5 +3,5 @@ apartment, resale price, maintenance fee, parking, and school-data MCP server & 
 
 Pure standard-library Python. Data: local normalized public-data snapshot (2026-12-23, dataset v1.9.4).
 """
-__version__ = "1.2.0"
+__version__ = "1.2.1"
 PRODUCT = "kr-apt-school-mcp"
