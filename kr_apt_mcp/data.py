@@ -21,8 +21,25 @@ SIDO_ALIASES = {
     "서울특별시": "서울특별시", "서울": "서울특별시", "서울시": "서울특별시", "seoul": "서울특별시",
     "경기도": "경기도", "경기": "경기도", "경기특별자치도": "경기도", "gyeonggi": "경기도",
     "인천광역시": "인천광역시", "인천": "인천광역시", "인천시": "인천광역시", "incheon": "인천광역시",
+    "부산광역시": "부산광역시", "부산": "부산광역시", "부산시": "부산광역시", "busan": "부산광역시",
+    "대구광역시": "대구광역시", "대구": "대구광역시", "대구시": "대구광역시", "daegu": "대구광역시",
+    "대전광역시": "대전광역시", "대전": "대전광역시", "대전시": "대전광역시", "daejeon": "대전광역시",
+    "전남광주통합특별시": "전남광주통합특별시", "광주광역시": "전남광주통합특별시", "광주": "전남광주통합특별시", "gwangju": "전남광주통합특별시",
+    "울산광역시": "울산광역시", "울산": "울산광역시", "울산시": "울산광역시", "ulsan": "울산광역시",
+    "세종특별자치시": "세종특별자치시", "세종": "세종특별자치시", "세종시": "세종특별자치시", "sejong": "세종특별자치시",
+    "수도권": "수도권", "수도권 전체": "수도권", "metro": "수도권",
 }
-ALL_SIDO_VALUES = {"all", "전체", "수도권", "수도권 전체", ""}
+ALL_SIDO_VALUES = {"all", "전체", ""}
+METRO_SIDOS = {"서울특별시", "경기도", "인천광역시"}
+
+
+def _sido_match(filter_sido: Optional[str], sido: Optional[str]) -> bool:
+    """sido 필터 일치 여부. '수도권' 은 서울·경기·인천 3개 시·도만 매칭한다."""
+    if filter_sido is None:
+        return True
+    if filter_sido == "수도권":
+        return sido in METRO_SIDOS
+    return sido == filter_sido
 
 PROFILE_FIELD_NAMES = {
     "ae": "assigned_elem_dist_m", "epc": "assigned_elem_per_class", "acad3": "academy_3km",
@@ -273,7 +290,7 @@ class Dataset:
         if value is None or value == "":
             return None
         if not isinstance(value, str):
-            raise ApiError("INVALID_ARGUMENT", "'sido' must be a string (서울특별시/경기도/인천광역시).")
+            raise ApiError("INVALID_ARGUMENT", "'sido' must be a string (서울특별시/경기도/인천광역시/부산광역시/대구광역시/대전광역시/전남광주통합특별시/울산광역시/세종특별자치시/수도권).")
         if _CTRL_RE.search(value):
             raise ApiError("INVALID_ARGUMENT", "'sido' contains control characters.")
         if len(value) > 20:
@@ -284,7 +301,7 @@ class Dataset:
         key = s.lower()
         if key in SIDO_ALIASES:
             return SIDO_ALIASES[key]
-        raise ApiError("INVALID_ARGUMENT", f"Unknown sido '{_echo(value)}'. Use 서울특별시/경기도/인천광역시 (or aliases: 서울/경기/인천).")
+        raise ApiError("INVALID_ARGUMENT", f"Unknown sido '{_echo(value)}'. Use 서울특별시/경기도/인천광역시/부산광역시/대구광역시/대전광역시/광주/울산광역시/세종특별자치시/수도권 (or aliases: 서울/경기/인천/부산/대구/대전/광주/울산/세종, or 'all').")
 
     def _resolve_region(self, value: Any) -> Optional[dict]:
         if value is None or value == "":
@@ -450,12 +467,12 @@ class Dataset:
         q_raw = q_s or ""
         q_norm = _norm_name(q_raw)
         tokens = [_norm_name(t) for t in q_raw.split() if _norm_name(t)]
-        if reg is not None and sido_n is not None and reg.get("sido") != sido_n:
+        if reg is not None and not _sido_match(sido_n, reg.get("sido")):
             raise ApiError("INVALID_ARGUMENT", f"region '{reg['label']}' is not in sido '{sido_n}'.")
 
         matched: List[Tuple[dict, int]] = []
         for cid, nn, it, _bal in self._norm_names:
-            if sido_n is not None and it.get("sido") != sido_n:
+            if not _sido_match(sido_n, it.get("sido")):
                 continue
             if reg is not None and it.get("region_id") != reg["id"]:
                 continue
@@ -869,7 +886,7 @@ class Dataset:
         profile = (age_profile or "plan").strip().lower()
         if len(profile) > 20 or _CTRL_RE.search(profile) or profile not in PROFILE_KEYS:
             raise ApiError("INVALID_ARGUMENT", f"Unknown age_profile '{_echo(age_profile, 30)}'. Valid: {', '.join(PROFILE_KEYS)}.")
-        if reg is not None and sido_n is not None and reg.get("sido") != sido_n:
+        if reg is not None and not _sido_match(sido_n, reg.get("sido")):
             raise ApiError("INVALID_ARGUMENT", f"region '{reg['label']}' is not in sido '{sido_n}'.")
 
         axis_w: Optional[Dict[str, float]] = None
@@ -891,7 +908,7 @@ class Dataset:
         excluded = {"coord_approx": 0, "no_price": 0, "over_budget": 0, "filtered_out": 0, "insufficient_data": 0}
         rows = []
         for it in self.items:
-            if sido_n is not None and it.get("sido") != sido_n:
+            if not _sido_match(sido_n, it.get("sido")):
                 continue
             if reg is not None and it.get("region_id") != reg["id"]:
                 continue
@@ -961,7 +978,7 @@ class Dataset:
             base_desc = "Custom weighted average of the selected axis percentile scores (coverage must be >=50% of weights)."
         elif profile == "plan":
             weight_desc = {"balance": "round(0.6 × harmonic_mean(5 axes) + 0.4 × arithmetic_mean(5 axes))"}
-            base_desc = "5-axis balance score (dataset v1.8.0 formula)."
+            base_desc = "5-axis balance score (dataset v1.9.4 formula)."
         else:
             pd = self.meta.get("score_definition", {}).get("profiles", {}).get(profile, {})
             if isinstance(pd, dict) and isinstance(pd.get("weights"), dict):
@@ -998,7 +1015,7 @@ class Dataset:
                 "base_score": base_desc,
                 "weights_used": weight_desc,
                 "final_score": final_desc,
-                "note": "Sorted by user-selected weighted percentile scores (0-100 relative positions among all 9,737 monitored complexes). This is a reference sorting index, NOT a quality rating, school ranking, recommendation, or appraisal. Coordinates-approximate complexes (coord_approx=true) and complexes missing data are excluded.",
+                "note": f"Sorted by user-selected weighted percentile scores (0-100 relative positions among all {len(self.items):,} monitored complexes). This is a reference sorting index, NOT a quality rating, school ranking, recommendation, or appraisal. Coordinates-approximate complexes (coord_approx=true) and complexes missing data are excluded.",
             },
             "results": results,
             "links": self.cta_links(),
@@ -1014,7 +1031,7 @@ class Dataset:
             counts[it["region_id"]] = counts.get(it["region_id"], 0) + 1
         rows = []
         for r in self.regions:
-            if sido_n is not None and r.get("sido") != sido_n:
+            if not _sido_match(sido_n, r.get("sido")):
                 continue
             row = {
                 "region_id": r["id"], "label": r["label"], "sido": r["sido"],

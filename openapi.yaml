@@ -2,12 +2,12 @@
 openapi: 3.0.3
 info:
   title: kr-apt-school-mcp — Korea Apartment & School Data API
-  version: 1.1.0
-  description: 'REST API over a normalized public-data snapshot of **9,737 apartment complexes in Seoul, Gyeonggi, and Incheon,
-    South Korea** (snapshot 2026-12-20, dataset v1.8.0): MOLIT real transaction prices (resale/jeonse/monthly/presale), K-apt
-    common-area maintenance fees, reserve fund and parking, assigned elementary schools, nearest middle/high schools and schoolinfo
-    advancement indicators, academy counts, daycare/kindergarten, subway access, living amenities, population, and transparent
-    0–100 percentile reference scores.
+  version: 1.2.0
+  description: 'REST API over a normalized public-data snapshot of **12,501 apartment complexes in 93 city/district regions
+    of Seoul, Gyeonggi, Incheon, Busan, Daegu, Daejeon, Gwangju, Ulsan and Sejong, South Korea** (snapshot 2026-12-23, dataset
+    v1.9.4): MOLIT real transaction prices (resale/jeonse/monthly/presale), K-apt common-area maintenance fees, reserve fund
+    and parking, assigned elementary schools, nearest middle/high schools and schoolinfo advancement indicators, academy counts,
+    daycare/kindergarten, subway access, living amenities, population, and transparent 0–100 percentile reference scores.
 
 
     **MCP endpoint (Streamable HTTP, read-only)**: `POST /mcp` — supports the **MCP 2026-07-28 stateless** protocol (`params._meta`
@@ -46,7 +46,7 @@ info:
     coordinates, the transit/life score components, and the combined balance/profile scores).
 
 
-    **Disclaimer**: percentile scores (0–100) are relative positions among the 9,737 monitored complexes — reference sorting
+    **Disclaimer**: percentile scores (0–100) are relative positions among the 12,501 monitored complexes — reference sorting
     indices, NOT quality ratings, school rankings, recommendations, or appraisals. Prices are reported transactions only (no
     asking prices). `price_84m2_eok` is a pyeong-based conversion (exclusive-area median per 3.3m2 × 84 ÷ 3.3058 ÷ 10,000),
     not an actual 84m2 transaction. Common maintenance fee 84m2 uses BILLED area, not exclusive floor area. Verify with original
@@ -173,7 +173,7 @@ paths:
       tags:
       - meta
       operationId: listRegions
-      summary: List the 82 covered city/district regions
+      summary: List the 93 covered city/district regions
       parameters:
       - $ref: '#/components/parameters/sido'
       responses:
@@ -208,9 +208,9 @@ paths:
                   littly: https://litt.ly/cranbeldor
                 meta:
                   product: kr-apt-school-mcp
-                  version: 1.1.0
-                  dataset_version: 1.8.0
-                  data_as_of: '2026-12-20'
+                  version: 1.2.0
+                  dataset_version: 1.9.4
+                  data_as_of: '2026-12-23'
                   price_window: '2026-10 ~ 2026-12 (3-month median resale price; lease: new contracts after 2026-09)'
                   attribution:
                   - 국토교통부 실거래가 공개시스템 (MOLIT Real Transaction Public System)
@@ -227,7 +227,7 @@ paths:
                   - © OpenStreetMap contributors (ODbL 1.0)
                   disclaimer: Reference index derived from public Korean data (MOLIT real transactions, K-apt, schoolinfo,
                     education offices, HIRA, MOIS, and OpenStreetMap ODbL 1.0). Percentile scores are relative positions among
-                    the 9,737 monitored complexes and are NOT evaluations, rankings, or guarantees of any apartment, school,
+                    the 12,501 monitored complexes and are NOT evaluations, rankings, or guarantees of any apartment, school,
                     or neighborhood. No personal data is included. Values are not appraisals; verify with the original sources
                     before any financial or housing decision.
                   licenses:
@@ -260,7 +260,7 @@ paths:
       - search
       operationId: searchComplexGet
       summary: Search apartment complexes (query string)
-      description: Search 9,737 complexes by Korean name keyword, province/district, budget (84m2-converted reference price
+      description: Search 12,501 complexes by Korean name keyword, province/district, budget (84m2-converted reference price
         in 억원), maintenance fee, households, completion year, or percentile scores. Name matching ignores spaces, hyphens,
         dots and parentheses; 에스클래스 and S클래스 match each other. Returns compact cards only (limit 1-25).
       parameters:
@@ -305,7 +305,7 @@ paths:
                   sort: relevance
                   limit: 2
                   offset: 0
-                total: 42
+                total: 65
                 count: 2
                 offset: 0
                 limit: 2
@@ -339,18 +339,18 @@ paths:
                   academy_3km: 1421
                   station_walk_min: 12
                   scores:
-                    school: 78
-                    care: 88
-                    transit: 54
-                    life: 82
+                    school: 80
+                    care: 89
+                    transit: 53
+                    life: 84
                     housing: 47
-                    balance: 67
+                    balance: 68
                     profile:
-                      infant: 85
-                      elem: 69
+                      infant: 86
+                      elem: 71
                       mid: 64
                       high: 58
-                      plan: 67
+                      plan: 68
                   url: https://hakgun.pages.dev/apt/gA42084906/
                   region_url: https://hakgun.pages.dev/region/gyeonggi-bucheon-si-wonmi-gu/
                   dong_url: https://hakgun.pages.dev/region/gyeonggi-bucheon-si-wonmi-gu/jung-dong/
@@ -382,17 +382,17 @@ paths:
                   academy_3km: 1362
                   station_walk_min: 6
                   scores:
-                    school: 79
-                    care: 87
-                    transit: 69
-                    life: 72
-                    housing: 33
+                    school: 80
+                    care: 88
+                    transit: 68
+                    life: 74
+                    housing: 32
                     balance: 63
                     profile:
-                      infant: 78
-                      elem: 64
-                      mid: 66
-                      high: 54
+                      infant: 79
+                      elem: 66
+                      mid: 67
+                      high: 55
                       plan: 63
                   url: https://hakgun.pages.dev/apt/gA42084903/
                   region_url: https://hakgun.pages.dev/region/gyeonggi-bucheon-si-wonmi-gu/
@@ -405,9 +405,9 @@ paths:
                   littly: https://litt.ly/cranbeldor
                 meta:
                   product: kr-apt-school-mcp
-                  version: 1.1.0
-                  dataset_version: 1.8.0
-                  data_as_of: '2026-12-20'
+                  version: 1.2.0
+                  dataset_version: 1.9.4
+                  data_as_of: '2026-12-23'
                   price_window: '2026-10 ~ 2026-12 (3-month median resale price; lease: new contracts after 2026-09)'
                   attribution:
                   - 국토교통부 실거래가 공개시스템 (MOLIT Real Transaction Public System)
@@ -424,7 +424,7 @@ paths:
                   - © OpenStreetMap contributors (ODbL 1.0)
                   disclaimer: Reference index derived from public Korean data (MOLIT real transactions, K-apt, schoolinfo,
                     education offices, HIRA, MOIS, and OpenStreetMap ODbL 1.0). Percentile scores are relative positions among
-                    the 9,737 monitored complexes and are NOT evaluations, rankings, or guarantees of any apartment, school,
+                    the 12,501 monitored complexes and are NOT evaluations, rankings, or guarantees of any apartment, school,
                     or neighborhood. No personal data is included. Values are not appraisals; verify with the original sources
                     before any financial or housing decision.
                   licenses:
@@ -772,18 +772,18 @@ paths:
                     age_0_5_pct: 6.2
                     age_65_plus_pct: 18.8
                   scores:
-                    school: 58
-                    care: 51
-                    transit: 61
-                    life: 33
-                    housing: 88
-                    balance: 55
+                    school: 60
+                    care: 54
+                    transit: 60
+                    life: 35
+                    housing: 87
+                    balance: 56
                     profile:
-                      infant: 48
-                      elem: 46
-                      mid: 35
+                      infant: 51
+                      elem: 49
+                      mid: 38
                       high: 45
-                      plan: 55
+                      plan: 56
                   url: https://hakgun.pages.dev/apt/bp-101/
                   region_url: https://hakgun.pages.dev/region/incheon-bupyeong-gu/
                   dong_url: https://hakgun.pages.dev/region/incheon-bupyeong-gu/sipjeong-dong/
@@ -800,9 +800,9 @@ paths:
                   littly: https://litt.ly/cranbeldor
                 meta:
                   product: kr-apt-school-mcp
-                  version: 1.1.0
-                  dataset_version: 1.8.0
-                  data_as_of: '2026-12-20'
+                  version: 1.2.0
+                  dataset_version: 1.9.4
+                  data_as_of: '2026-12-23'
                   price_window: '2026-10 ~ 2026-12 (3-month median resale price; lease: new contracts after 2026-09)'
                   attribution:
                   - 국토교통부 실거래가 공개시스템 (MOLIT Real Transaction Public System)
@@ -819,7 +819,7 @@ paths:
                   - © OpenStreetMap contributors (ODbL 1.0)
                   disclaimer: Reference index derived from public Korean data (MOLIT real transactions, K-apt, schoolinfo,
                     education offices, HIRA, MOIS, and OpenStreetMap ODbL 1.0). Percentile scores are relative positions among
-                    the 9,737 monitored complexes and are NOT evaluations, rankings, or guarantees of any apartment, school,
+                    the 12,501 monitored complexes and are NOT evaluations, rankings, or guarantees of any apartment, school,
                     or neighborhood. No personal data is included. Values are not appraisals; verify with the original sources
                     before any financial or housing decision.
                   licenses:
@@ -1054,7 +1054,7 @@ paths:
                     - library_dist_m
                     - park_dist_m
                   final_score: final = round((1 - 0.5) × base + 0.5 × school_axis)
-                  note: Sorted by user-selected weighted percentile scores (0-100 relative positions among all 9,737 monitored
+                  note: Sorted by user-selected weighted percentile scores (0-100 relative positions among all 12,501 monitored
                     complexes). This is a reference sorting index, NOT a quality rating, school ranking, recommendation, or
                     appraisal. Coordinates-approximate complexes (coord_approx=true) and complexes missing data are excluded.
                 results:
@@ -1088,16 +1088,16 @@ paths:
                   station_walk_min: 11
                   scores:
                     school: 93
-                    care: 74
-                    transit: 69
-                    life: 72
-                    housing: 42
+                    care: 76
+                    transit: 68
+                    life: 74
+                    housing: 41
                     balance: 67
                     profile:
-                      infant: 76
-                      elem: 84
+                      infant: 78
+                      elem: 85
                       mid: 64
-                      high: 68
+                      high: 67
                       plan: 67
                   url: https://hakgun.pages.dev/apt/bp-162/
                   region_url: https://hakgun.pages.dev/region/incheon-bupyeong-gu/
@@ -1106,7 +1106,7 @@ paths:
                     incheon_hira_amenities: true
                   score_breakdown:
                     final_score: 89
-                    base_score: 84
+                    base_score: 85
                     school_axis_score: 93
                     school_weight: 0.5
                     base_profile: elem
@@ -1139,27 +1139,27 @@ paths:
                   academy_3km: 1821
                   station_walk_min: 18
                   scores:
-                    school: 90
-                    care: 79
+                    school: 91
+                    care: 82
                     transit: 60
-                    life: 74
+                    life: 75
                     housing: 1
-                    balance: 27
+                    balance: 28
                     profile:
-                      infant: 83
-                      elem: 84
+                      infant: 84
+                      elem: 85
                       mid: 60
                       high: 47
-                      plan: 27
+                      plan: 28
                   url: https://hakgun.pages.dev/apt/bp-275/
                   region_url: https://hakgun.pages.dev/region/incheon-bupyeong-gu/
                   dong_url: https://hakgun.pages.dev/region/incheon-bupyeong-gu/bugae-dong/
                   data_quality:
                     incheon_hira_amenities: true
                   score_breakdown:
-                    final_score: 87
-                    base_score: 84
-                    school_axis_score: 90
+                    final_score: 88
+                    base_score: 85
+                    school_axis_score: 91
                     school_weight: 0.5
                     base_profile: elem
                 links:
@@ -1170,9 +1170,9 @@ paths:
                   littly: https://litt.ly/cranbeldor
                 meta:
                   product: kr-apt-school-mcp
-                  version: 1.1.0
-                  dataset_version: 1.8.0
-                  data_as_of: '2026-12-20'
+                  version: 1.2.0
+                  dataset_version: 1.9.4
+                  data_as_of: '2026-12-23'
                   price_window: '2026-10 ~ 2026-12 (3-month median resale price; lease: new contracts after 2026-09)'
                   attribution:
                   - 국토교통부 실거래가 공개시스템 (MOLIT Real Transaction Public System)
@@ -1189,7 +1189,7 @@ paths:
                   - © OpenStreetMap contributors (ODbL 1.0)
                   disclaimer: Reference index derived from public Korean data (MOLIT real transactions, K-apt, schoolinfo,
                     education offices, HIRA, MOIS, and OpenStreetMap ODbL 1.0). Percentile scores are relative positions among
-                    the 9,737 monitored complexes and are NOT evaluations, rankings, or guarantees of any apartment, school,
+                    the 12,501 monitored complexes and are NOT evaluations, rankings, or guarantees of any apartment, school,
                     or neighborhood. No personal data is included. Values are not appraisals; verify with the original sources
                     before any financial or housing decision.
                   licenses:
@@ -1241,16 +1241,30 @@ components:
     sido:
       name: sido
       in: query
-      description: Province filter (omit for all three). Aliases 서울/경기/인천 accepted.
+      description: Province filter (omit or all for every region; 수도권 = Seoul/Gyeonggi/Incheon). Short aliases 서울/경기/인천/부산/대구/대전/광주/울산/세종
+        accepted.
       schema:
         type: string
         enum:
         - 서울특별시
         - 경기도
         - 인천광역시
+        - 부산광역시
+        - 대구광역시
+        - 대전광역시
+        - 전남광주통합특별시
+        - 울산광역시
+        - 세종특별자치시
+        - 수도권
         - 서울
         - 경기
         - 인천
+        - 부산
+        - 대구
+        - 대전
+        - 광주
+        - 울산
+        - 세종
         - all
       example: 인천광역시
     region:
@@ -1499,7 +1513,7 @@ components:
     Scores:
       type: object
       description: Percentile reference scores (0-100, null when data coverage rule fails). Higher = relatively more of that
-        public indicator in the stated direction. Relative positions among the 9,737 monitored complexes — NOT quality ratings,
+        public indicator in the stated direction. Relative positions among the 12,501 monitored complexes — NOT quality ratings,
         school rankings, or appraisals.
       properties:
         school:
@@ -1561,18 +1575,18 @@ components:
               type: integer
               nullable: true
       example:
-        school: 78
-        care: 88
-        transit: 54
-        life: 82
+        school: 80
+        care: 89
+        transit: 53
+        life: 84
         housing: 47
-        balance: 67
+        balance: 68
         profile:
-          infant: 85
-          elem: 69
+          infant: 86
+          elem: 71
           mid: 64
           high: 58
-          plan: 67
+          plan: 68
     Links:
       type: object
       description: 'Companion-site CTA links embedded in every response (all free, 0 KRW): hakgun (https://hakgun.pages.dev/),
@@ -2402,13 +2416,13 @@ components:
           example: kr-apt-school-mcp
         version:
           type: string
-          example: 1.1.0
+          example: 1.2.0
         dataset_version:
           type: string
-          example: 1.8.0
+          example: 1.9.4
         data_as_of:
           type: string
-          example: '2026-12-20'
+          example: '2026-12-23'
         price_window:
           type: string
         attribution:
@@ -2469,8 +2483,8 @@ components:
             type: object
           pseo_links:
             type: object
-            description: Companion 학군 pSEO deep-link coverage (9,737 complex + 82 region + 932 dong pages), URL patterns and
-              CTA links
+            description: Companion 학군 pSEO deep-link coverage (12,501 complex + 93 region + 1,129 dong pages), URL patterns
+              and CTA links
           refresh_policy:
             type: string
           no_bulk_extraction_note:
@@ -2496,9 +2510,22 @@ components:
           - 서울특별시
           - 경기도
           - 인천광역시
+          - 부산광역시
+          - 대구광역시
+          - 대전광역시
+          - 전남광주통합특별시
+          - 울산광역시
+          - 세종특별자치시
+          - 수도권
           - 서울
           - 경기
           - 인천
+          - 부산
+          - 대구
+          - 대전
+          - 광주
+          - 울산
+          - 세종
           - all
         region:
           type: string
@@ -2630,9 +2657,22 @@ components:
           - 서울특별시
           - 경기도
           - 인천광역시
+          - 부산광역시
+          - 대구광역시
+          - 대전광역시
+          - 전남광주통합특별시
+          - 울산광역시
+          - 세종특별자치시
+          - 수도권
           - 서울
           - 경기
           - 인천
+          - 부산
+          - 대구
+          - 대전
+          - 광주
+          - 울산
+          - 세종
           - all
         region:
           type: string

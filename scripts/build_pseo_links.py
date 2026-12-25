@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build data/pseo_links.json.gz — the exact 학군 (hakgun.pages.dev) pSEO deep-link map.
 
-Source (confirmed pSEO URL map, 10,752 pages = 1 directory + 82 regions + 932 dongs + 9,737 complexes):
+Source (confirmed pSEO URL map, 13,724 pages = 1 directory + 93 regions + 1,129 dongs + 12,501 complexes):
     ../hakgun_pseo/urls.json
 Companion 관리비미터 (apt-fee-meter.pages.dev) complex pages (800 complexes, keyed by K-apt code):
     ../apt_fee_meter/dist/search.json

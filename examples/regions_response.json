@@ -4,506 +4,765 @@
   "query": {
     "sido": null
   },
-  "count": 82,
+  "count": 93,
   "results": [
     {
       "region_id": "bp",
       "label": "부평구",
       "sido": "인천광역시",
-      "complexes": 216
+      "complexes": 216,
+      "url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/",
+      "dong_count": 9
     },
     {
       "region_id": "gy",
       "label": "계양구",
       "sido": "인천광역시",
-      "complexes": 152
+      "complexes": 152,
+      "url": "https://hakgun.pages.dev/region/incheon-gyeyang-gu/",
+      "dong_count": 13
     },
     {
       "region_id": "sh",
       "label": "서해구",
       "sido": "인천광역시",
-      "complexes": 139
+      "complexes": 139,
+      "url": "https://hakgun.pages.dev/region/incheon-seohae-gu/",
+      "dong_count": 10
     },
     {
       "region_id": "gd",
       "label": "검단구",
       "sido": "인천광역시",
-      "complexes": 161
+      "complexes": 161,
+      "url": "https://hakgun.pages.dev/region/incheon-geomdan-gu/",
+      "dong_count": 9
     },
     {
       "region_id": "nd",
       "label": "남동구",
       "sido": "인천광역시",
-      "complexes": 169
+      "complexes": 169,
+      "url": "https://hakgun.pages.dev/region/incheon-namdong-gu/",
+      "dong_count": 8
     },
     {
       "region_id": "mc",
       "label": "미추홀구",
       "sido": "인천광역시",
-      "complexes": 123
+      "complexes": 123,
+      "url": "https://hakgun.pages.dev/region/incheon-michuhol-gu/",
+      "dong_count": 6
     },
     {
       "region_id": "ys",
       "label": "연수구",
       "sido": "인천광역시",
-      "complexes": 211
+      "complexes": 211,
+      "url": "https://hakgun.pages.dev/region/incheon-yeonsu-gu/",
+      "dong_count": 8
     },
     {
       "region_id": "jp",
       "label": "제물포구",
       "sido": "인천광역시",
-      "complexes": 47
+      "complexes": 47,
+      "url": "https://hakgun.pages.dev/region/incheon-jemulpo-gu/",
+      "dong_count": 13
     },
     {
       "region_id": "yj",
       "label": "영종구",
       "sido": "인천광역시",
-      "complexes": 62
+      "complexes": 62,
+      "url": "https://hakgun.pages.dev/region/incheon-yeongjong-gu/",
+      "dong_count": 4
     },
     {
       "region_id": "gh",
       "label": "강화·옹진",
       "sido": "인천광역시",
-      "complexes": 9
+      "complexes": 9,
+      "url": "https://hakgun.pages.dev/region/incheon-ganghwa-ongjin/",
+      "dong_count": 4
     },
     {
       "region_id": "g41111",
       "label": "수원시 장안구",
       "sido": "경기도",
-      "complexes": 92
+      "complexes": 94,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-suwon-si-jangan-gu/",
+      "dong_count": 9
     },
     {
       "region_id": "g41113",
       "label": "수원시 권선구",
       "sido": "경기도",
-      "complexes": 144
+      "complexes": 155,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-suwon-si-gwonseon-gu/",
+      "dong_count": 13
     },
     {
       "region_id": "g41115",
       "label": "수원시 팔달구",
       "sido": "경기도",
-      "complexes": 70
+      "complexes": 74,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-suwon-si-paldal-gu/",
+      "dong_count": 9
     },
     {
       "region_id": "g41117",
       "label": "수원시 영통구",
       "sido": "경기도",
-      "complexes": 133
+      "complexes": 138,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-suwon-si-yeongtong-gu/",
+      "dong_count": 7
     },
     {
       "region_id": "g41131",
       "label": "성남시 수정구",
       "sido": "경기도",
-      "complexes": 58
+      "complexes": 64,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-seongnam-si-sujeong-gu/",
+      "dong_count": 10
     },
     {
       "region_id": "g41133",
       "label": "성남시 중원구",
       "sido": "경기도",
-      "complexes": 51
+      "complexes": 55,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-seongnam-si-jungwon-gu/",
+      "dong_count": 8
     },
     {
       "region_id": "g41135",
       "label": "성남시 분당구",
       "sido": "경기도",
-      "complexes": 203
+      "complexes": 224,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-seongnam-si-bundang-gu/",
+      "dong_count": 13
     },
     {
       "region_id": "g41150",
       "label": "의정부시",
       "sido": "경기도",
-      "complexes": 238
+      "complexes": 254,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-uijeongbu-si/",
+      "dong_count": 12
     },
     {
       "region_id": "g41171",
       "label": "안양시 만안구",
       "sido": "경기도",
-      "complexes": 80
+      "complexes": 85,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-anyang-si-manan-gu/",
+      "dong_count": 3
     },
     {
       "region_id": "g41173",
       "label": "안양시 동안구",
       "sido": "경기도",
-      "complexes": 127
+      "complexes": 138,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-anyang-si-dongan-gu/",
+      "dong_count": 4
     },
     {
       "region_id": "g41192",
       "label": "부천시 원미구",
       "sido": "경기도",
-      "complexes": 124
+      "complexes": 131,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-bucheon-si-wonmi-gu/",
+      "dong_count": 8
     },
     {
       "region_id": "g41194",
       "label": "부천시 소사구",
       "sido": "경기도",
-      "complexes": 88
+      "complexes": 94,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-bucheon-si-sosa-gu/",
+      "dong_count": 6
     },
     {
       "region_id": "g41196",
       "label": "부천시 오정구",
       "sido": "경기도",
-      "complexes": 45
+      "complexes": 46,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-bucheon-si-ojeong-gu/",
+      "dong_count": 6
     },
     {
       "region_id": "g41210",
       "label": "광명시",
       "sido": "경기도",
-      "complexes": 96
+      "complexes": 99,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-gwangmyeong-si/",
+      "dong_count": 5
     },
     {
       "region_id": "g41220",
       "label": "평택시",
       "sido": "경기도",
-      "complexes": 300
+      "complexes": 331,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-pyeongtaek-si/",
+      "dong_count": 46
     },
     {
       "region_id": "g41250",
       "label": "동두천시",
       "sido": "경기도",
-      "complexes": 45
+      "complexes": 47,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-dongducheon-si/",
+      "dong_count": 5
     },
     {
       "region_id": "g41271",
       "label": "안산시 상록구",
       "sido": "경기도",
-      "complexes": 55
+      "complexes": 56,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-ansan-si-sangrok-gu/",
+      "dong_count": 9
     },
     {
       "region_id": "g41273",
       "label": "안산시 단원구",
       "sido": "경기도",
-      "complexes": 75
+      "complexes": 87,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-ansan-si-danwon-gu/",
+      "dong_count": 7
     },
     {
       "region_id": "g41281",
       "label": "고양시 덕양구",
       "sido": "경기도",
-      "complexes": 206
+      "complexes": 206,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-goyang-si-deokyang-gu/",
+      "dong_count": 16
     },
     {
       "region_id": "g41285",
       "label": "고양시 일산동구",
       "sido": "경기도",
-      "complexes": 114
+      "complexes": 115,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-goyang-si-ilsandong-gu/",
+      "dong_count": 9
     },
     {
       "region_id": "g41287",
       "label": "고양시 일산서구",
       "sido": "경기도",
-      "complexes": 148
+      "complexes": 148,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-goyang-si-ilsanseo-gu/",
+      "dong_count": 6
     },
     {
       "region_id": "g41290",
       "label": "과천시",
       "sido": "경기도",
-      "complexes": 22
+      "complexes": 28,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-gwacheon-si/",
+      "dong_count": 5
     },
     {
       "region_id": "g41310",
       "label": "구리시",
       "sido": "경기도",
-      "complexes": 89
+      "complexes": 92,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-guri-si/",
+      "dong_count": 5
     },
     {
       "region_id": "g41360",
       "label": "남양주시",
       "sido": "경기도",
-      "complexes": 325
+      "complexes": 341,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-namyangju-si/",
+      "dong_count": 30
     },
     {
       "region_id": "g41370",
       "label": "오산시",
       "sido": "경기도",
-      "complexes": 103
+      "complexes": 116,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-osan-si/",
+      "dong_count": 21
     },
     {
       "region_id": "g41390",
       "label": "시흥시",
       "sido": "경기도",
-      "complexes": 238
+      "complexes": 262,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-siheung-si/",
+      "dong_count": 23
     },
     {
       "region_id": "g41410",
       "label": "군포시",
       "sido": "경기도",
-      "complexes": 95
+      "complexes": 98,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-gunpo-si/",
+      "dong_count": 7
     },
     {
       "region_id": "g41430",
       "label": "의왕시",
       "sido": "경기도",
-      "complexes": 84
+      "complexes": 98,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-uiwang-si/",
+      "dong_count": 9
     },
     {
       "region_id": "g41450",
       "label": "하남시",
       "sido": "경기도",
-      "complexes": 119
+      "complexes": 123,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-hanam-si/",
+      "dong_count": 9
     },
     {
       "region_id": "g41461",
       "label": "용인시 처인구",
       "sido": "경기도",
-      "complexes": 86
+      "complexes": 93,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-yongin-si-cheoin-gu/",
+      "dong_count": 20
     },
     {
       "region_id": "g41463",
       "label": "용인시 기흥구",
       "sido": "경기도",
-      "complexes": 229
+      "complexes": 241,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-yongin-si-giheung-gu/",
+      "dong_count": 18
     },
     {
       "region_id": "g41465",
       "label": "용인시 수지구",
       "sido": "경기도",
-      "complexes": 202
+      "complexes": 209,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-yongin-si-suji-gu/",
+      "dong_count": 6
     },
     {
       "region_id": "g41480",
       "label": "파주시",
       "sido": "경기도",
-      "complexes": 185
+      "complexes": 215,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-paju-si/",
+      "dong_count": 27
     },
     {
       "region_id": "g41500",
       "label": "이천시",
       "sido": "경기도",
-      "complexes": 112
+      "complexes": 122,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-icheon-si/",
+      "dong_count": 31
     },
     {
       "region_id": "g41550",
       "label": "안성시",
       "sido": "경기도",
-      "complexes": 83
+      "complexes": 88,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-anseong-si/",
+      "dong_count": 30
     },
     {
       "region_id": "g41570",
       "label": "김포시",
       "sido": "경기도",
-      "complexes": 199
+      "complexes": 209,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-gimpo-si/",
+      "dong_count": 18
     },
     {
       "region_id": "g41591",
       "label": "화성시 만세구",
       "sido": "경기도",
-      "complexes": 25
+      "complexes": 93,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-hwaseong-si-manse-gu/",
+      "dong_count": 20
     },
     {
       "region_id": "g41593",
       "label": "화성시 효행구",
       "sido": "경기도",
-      "complexes": 18
+      "complexes": 71,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-hwaseong-si-hyohaeng-gu/",
+      "dong_count": 17
     },
     {
       "region_id": "g41595",
       "label": "화성시 병점구",
       "sido": "경기도",
-      "complexes": 65
+      "complexes": 75,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-hwaseong-si-byeongjeom-gu/",
+      "dong_count": 8
     },
     {
       "region_id": "g41597",
       "label": "화성시 동탄구",
       "sido": "경기도",
-      "complexes": 132
+      "complexes": 196,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-hwaseong-si-dongtan-gu/",
+      "dong_count": 11
     },
     {
       "region_id": "g41610",
       "label": "광주시",
       "sido": "경기도",
-      "complexes": 124
+      "complexes": 145,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-gwangju-si/",
+      "dong_count": 25
     },
     {
       "region_id": "g41630",
       "label": "양주시",
       "sido": "경기도",
-      "complexes": 146
+      "complexes": 158,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-yangju-si/",
+      "dong_count": 20
     },
     {
       "region_id": "g41650",
       "label": "포천시",
       "sido": "경기도",
-      "complexes": 39
+      "complexes": 43,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-pocheon-si/",
+      "dong_count": 14
     },
     {
       "region_id": "g41670",
       "label": "여주시",
       "sido": "경기도",
-      "complexes": 39
+      "complexes": 40,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-yeoju-si/",
+      "dong_count": 13
     },
     {
       "region_id": "g41800",
       "label": "연천군",
       "sido": "경기도",
-      "complexes": 13
+      "complexes": 13,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-yeoncheon-gun/",
+      "dong_count": 4
     },
     {
       "region_id": "g41820",
       "label": "가평군",
       "sido": "경기도",
-      "complexes": 23
+      "complexes": 23,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-gapyeong-gun/",
+      "dong_count": 6
     },
     {
       "region_id": "g41830",
       "label": "양평군",
       "sido": "경기도",
-      "complexes": 34
+      "complexes": 34,
+      "url": "https://hakgun.pages.dev/region/gyeonggi-yangpyeong-gun/",
+      "dong_count": 7
     },
     {
       "region_id": "s11110",
       "label": "종로구",
       "sido": "서울특별시",
-      "complexes": 31
+      "complexes": 38,
+      "url": "https://hakgun.pages.dev/region/seoul-jongro-gu/",
+      "dong_count": 17
     },
     {
       "region_id": "s11140",
       "label": "중구",
       "sido": "서울특별시",
-      "complexes": 40
+      "complexes": 49,
+      "url": "https://hakgun.pages.dev/region/seoul-jung-gu/",
+      "dong_count": 17
     },
     {
       "region_id": "s11170",
       "label": "용산구",
       "sido": "서울특별시",
-      "complexes": 76
+      "complexes": 86,
+      "url": "https://hakgun.pages.dev/region/seoul-yongsan-gu/",
+      "dong_count": 23
     },
     {
       "region_id": "s11200",
       "label": "성동구",
       "sido": "서울특별시",
-      "complexes": 117
+      "complexes": 128,
+      "url": "https://hakgun.pages.dev/region/seoul-seongdong-gu/",
+      "dong_count": 17
     },
     {
       "region_id": "s11215",
       "label": "광진구",
       "sido": "서울특별시",
-      "complexes": 92
+      "complexes": 96,
+      "url": "https://hakgun.pages.dev/region/seoul-gwangjin-gu/",
+      "dong_count": 6
     },
     {
       "region_id": "s11230",
       "label": "동대문구",
       "sido": "서울특별시",
-      "complexes": 122
+      "complexes": 137,
+      "url": "https://hakgun.pages.dev/region/seoul-dongdaemun-gu/",
+      "dong_count": 10
     },
     {
       "region_id": "s11260",
       "label": "중랑구",
       "sido": "서울특별시",
-      "complexes": 128
+      "complexes": 136,
+      "url": "https://hakgun.pages.dev/region/seoul-jungrang-gu/",
+      "dong_count": 6
     },
     {
       "region_id": "s11290",
       "label": "성북구",
       "sido": "서울특별시",
-      "complexes": 136
+      "complexes": 148,
+      "url": "https://hakgun.pages.dev/region/seoul-seongbuk-gu/",
+      "dong_count": 20
     },
     {
       "region_id": "s11305",
       "label": "강북구",
       "sido": "서울특별시",
-      "complexes": 57
+      "complexes": 58,
+      "url": "https://hakgun.pages.dev/region/seoul-gangbuk-gu/",
+      "dong_count": 4
     },
     {
       "region_id": "s11320",
       "label": "도봉구",
       "sido": "서울특별시",
-      "complexes": 115
+      "complexes": 119,
+      "url": "https://hakgun.pages.dev/region/seoul-dobong-gu/",
+      "dong_count": 4
     },
     {
       "region_id": "s11350",
       "label": "노원구",
       "sido": "서울특별시",
-      "complexes": 220
+      "complexes": 233,
+      "url": "https://hakgun.pages.dev/region/seoul-nowon-gu/",
+      "dong_count": 5
     },
     {
       "region_id": "s11380",
       "label": "은평구",
       "sido": "서울특별시",
-      "complexes": 152
+      "complexes": 162,
+      "url": "https://hakgun.pages.dev/region/seoul-eunpyeong-gu/",
+      "dong_count": 11
     },
     {
       "region_id": "s11410",
       "label": "서대문구",
       "sido": "서울특별시",
-      "complexes": 82
+      "complexes": 96,
+      "url": "https://hakgun.pages.dev/region/seoul-seodaemun-gu/",
+      "dong_count": 14
     },
     {
       "region_id": "s11440",
       "label": "마포구",
       "sido": "서울특별시",
-      "complexes": 136
+      "complexes": 144,
+      "url": "https://hakgun.pages.dev/region/seoul-mapo-gu/",
+      "dong_count": 23
     },
     {
       "region_id": "s11470",
       "label": "양천구",
       "sido": "서울특별시",
-      "complexes": 145
+      "complexes": 150,
+      "url": "https://hakgun.pages.dev/region/seoul-yangcheon-gu/",
+      "dong_count": 3
     },
     {
       "region_id": "s11500",
       "label": "강서구",
       "sido": "서울특별시",
-      "complexes": 188
+      "complexes": 213,
+      "url": "https://hakgun.pages.dev/region/seoul-gangseo-gu/",
+      "dong_count": 8
     },
     {
       "region_id": "s11530",
       "label": "구로구",
       "sido": "서울특별시",
-      "complexes": 153
+      "complexes": 179,
+      "url": "https://hakgun.pages.dev/region/seoul-guro-gu/",
+      "dong_count": 10
     },
     {
       "region_id": "s11545",
       "label": "금천구",
       "sido": "서울특별시",
-      "complexes": 50
+      "complexes": 56,
+      "url": "https://hakgun.pages.dev/region/seoul-geumcheon-gu/",
+      "dong_count": 3
     },
     {
       "region_id": "s11560",
       "label": "영등포구",
       "sido": "서울특별시",
-      "complexes": 168
+      "complexes": 184,
+      "url": "https://hakgun.pages.dev/region/seoul-yeongdeungpo-gu/",
+      "dong_count": 28
     },
     {
       "region_id": "s11590",
       "label": "동작구",
       "sido": "서울특별시",
-      "complexes": 128
+      "complexes": 138,
+      "url": "https://hakgun.pages.dev/region/seoul-dongjak-gu/",
+      "dong_count": 8
     },
     {
       "region_id": "s11620",
       "label": "관악구",
       "sido": "서울특별시",
-      "complexes": 85
+      "complexes": 92,
+      "url": "https://hakgun.pages.dev/region/seoul-gwanak-gu/",
+      "dong_count": 3
     },
     {
       "region_id": "s11650",
       "label": "서초구",
       "sido": "서울특별시",
-      "complexes": 185
+      "complexes": 203,
+      "url": "https://hakgun.pages.dev/region/seoul-seocho-gu/",
+      "dong_count": 8
     },
     {
       "region_id": "s11680",
       "label": "강남구",
       "sido": "서울특별시",
-      "complexes": 215
+      "complexes": 234,
+      "url": "https://hakgun.pages.dev/region/seoul-gangnam-gu/",
+      "dong_count": 14
     },
     {
       "region_id": "s11710",
       "label": "송파구",
       "sido": "서울특별시",
-      "complexes": 174
+      "complexes": 181,
+      "url": "https://hakgun.pages.dev/region/seoul-songpa-gu/",
+      "dong_count": 13
     },
     {
       "region_id": "s11740",
       "label": "강동구",
       "sido": "서울특별시",
-      "complexes": 132
+      "complexes": 150,
+      "url": "https://hakgun.pages.dev/region/seoul-gangdong-gu/",
+      "dong_count": 9
+    },
+    {
+      "region_id": "b26350",
+      "label": "해운대구",
+      "sido": "부산광역시",
+      "complexes": 204,
+      "url": "https://hakgun.pages.dev/region/busan-haeundae-gu/",
+      "dong_count": 7
+    },
+    {
+      "region_id": "d27260",
+      "label": "수성구",
+      "sido": "대구광역시",
+      "complexes": 273,
+      "url": "https://hakgun.pages.dev/region/daegu-suseong-gu/",
+      "dong_count": 19
+    },
+    {
+      "region_id": "j30170",
+      "label": "서구",
+      "sido": "대전광역시",
+      "complexes": 182,
+      "url": "https://hakgun.pages.dev/region/daejeon-seo-gu/",
+      "dong_count": 16
+    },
+    {
+      "region_id": "b26260",
+      "label": "동래구",
+      "sido": "부산광역시",
+      "complexes": 130,
+      "url": "https://hakgun.pages.dev/region/busan-dongrae-gu/",
+      "dong_count": 8
+    },
+    {
+      "region_id": "b26500",
+      "label": "수영구",
+      "sido": "부산광역시",
+      "complexes": 66,
+      "url": "https://hakgun.pages.dev/region/busan-suyeong-gu/",
+      "dong_count": 5
+    },
+    {
+      "region_id": "b26470",
+      "label": "연제구",
+      "sido": "부산광역시",
+      "complexes": 110,
+      "url": "https://hakgun.pages.dev/region/busan-yeonje-gu/",
+      "dong_count": 2
+    },
+    {
+      "region_id": "d27290",
+      "label": "달서구",
+      "sido": "대구광역시",
+      "complexes": 252,
+      "url": "https://hakgun.pages.dev/region/daegu-dalseo-gu/",
+      "dong_count": 20
+    },
+    {
+      "region_id": "j30200",
+      "label": "유성구",
+      "sido": "대전광역시",
+      "complexes": 173,
+      "url": "https://hakgun.pages.dev/region/daejeon-yuseong-gu/",
+      "dong_count": 29
+    },
+    {
+      "region_id": "gj12270",
+      "label": "남구",
+      "sido": "전남광주통합특별시",
+      "complexes": 175,
+      "url": "https://hakgun.pages.dev/region/gwangju-nam-gu/",
+      "dong_count": 14
+    },
+    {
+      "region_id": "u31140",
+      "label": "남구",
+      "sido": "울산광역시",
+      "complexes": 178,
+      "url": "https://hakgun.pages.dev/region/ulsan-nam-gu/",
+      "dong_count": 10
+    },
+    {
+      "region_id": "sj36110",
+      "label": "세종특별자치시",
+      "sido": "세종특별자치시",
+      "complexes": 192,
+      "url": "https://hakgun.pages.dev/region/sejong/",
+      "dong_count": 16
     }
   ],
+  "links": {
+    "hakgun": "https://hakgun.pages.dev/",
+    "wizard": "https://hakgun.pages.dev/#recommendHero",
+    "directory": "https://hakgun.pages.dev/region/",
+    "fee_meter": "https://apt-fee-meter.pages.dev/",
+    "littly": "https://litt.ly/cranbeldor"
+  },
   "meta": {
     "product": "kr-apt-school-mcp",
-    "version": "1.1.0",
-    "dataset_version": "1.8.0",
-    "data_as_of": "2026-12-20",
+    "version": "1.2.0",
+    "dataset_version": "1.9.4",
+    "data_as_of": "2026-12-23",
     "price_window": "2026-10 ~ 2026-12 (3-month median resale price; lease: new contracts after 2026-09)",
     "attribution": [
       "국토교통부 실거래가 공개시스템 (MOLIT Real Transaction Public System)",
@@ -519,7 +778,7 @@
       "행정안전부 주민등록인구통계",
       "© OpenStreetMap contributors (ODbL 1.0)"
     ],
-    "disclaimer": "Reference index derived from public Korean data (MOLIT real transactions, K-apt, schoolinfo, education offices, HIRA, MOIS, and OpenStreetMap ODbL 1.0). Percentile scores are relative positions among the 9,737 monitored complexes and are NOT evaluations, rankings, or guarantees of any apartment, school, or neighborhood. No personal data is included. Values are not appraisals; verify with the original sources before any financial or housing decision.",
+    "disclaimer": "Reference index derived from public Korean data (MOLIT real transactions, K-apt, schoolinfo, education offices, HIRA, MOIS, and OpenStreetMap ODbL 1.0). Percentile scores are relative positions among the 12,501 monitored complexes and are NOT evaluations, rankings, or guarantees of any apartment, school, or neighborhood. No personal data is included. Values are not appraisals; verify with the original sources before any financial or housing decision.",
     "licenses": {
       "osm_derived_fields": "ODbL 1.0 — © OpenStreetMap contributors (https://www.openstreetmap.org/copyright) · ODbL 1.0 offer: https://cranbeldor.github.io/kr-apt-school-mcp/odbl/osm_derived_fields.json.gz",
       "public_data": "공공누리/공공데이터포털 조건 — 출처표시 (see data/sources.json)",

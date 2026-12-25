@@ -1,12 +1,12 @@
 # Attribution & Data Licenses — kr-apt-school-mcp
 
-The data snapshot (`data/`, API responses, dataset version 1.8.0, as of 2026-12-20) is derived from the
+The data snapshot (`data/`, API responses, dataset version 1.9.4, as of 2026-12-23) is derived from the
 following public sources. Attribution must be preserved in any public display, API documentation, or
 redistribution. The full machine-readable registry is `data/sources.json` and `GET /v1/sources`.
 
 | Source | Provider | Used for | License / condition (as documented by source portal) | As of |
 |---|---|---|---|---|
-| 국토교통부 실거래가 공개시스템 (MOLIT Real Transaction Public System) | 국토교통부 | Resale / jeonse / monthly / presale transactions | Public data portal data — attribution (출처표시); verify per-dataset terms before commercial redistribution | 2026-12-20 |
+| 국토교통부 실거래가 공개시스템 (MOLIT Real Transaction Public System) | 국토교통부 | Resale / jeonse / monthly / presale transactions | Public data portal data — attribution (출처표시); verify per-dataset terms before commercial redistribution | 2026-12-23 |
 | K-apt 공동주택관리정보시스템 · 국토교통부 공용관리비 정보 | 국토교통부 · 한국부동산원 | Complex basics, common maintenance fee, reserve fund, parking, elevators | Public data portal data — attribution; verify terms | 2026-12 |
 | 한국부동산원 청약홈 APT 분양정보 | 한국부동산원 | Move-in month, upcoming complexes, supply households | Public data portal data — attribution | 2026-12 |
 | 학교알리미 공개용 데이터 · 졸업생의 진로 현황 | 한국교육학술정보원(KERIS) · 교육부 | Class size, teacher ratio, advancement rates, care rooms, violence-prevention hours | 공공누리 제1유형 (출처표시) — commercial use allowed | 2026-04-01 |
@@ -52,7 +52,7 @@ transit/life components can be recomputed.
 
 ## Known data-quality limitation (Incheon HIRA amenities)
 
-In this snapshot (2026-12-20), source HIRA coverage of pediatric clinics and pharmacies for Incheon
+In this snapshot (2026-12-23), source HIRA coverage of pediatric clinics and pharmacies for Incheon
 complexes is incomplete (0-count share: pharmacies 41%, pediatric clinics 76%, vs ~0.1% in Seoul; median
 distance to a pediatric clinic 2,157 m vs 194–265 m in Seoul/Gyeonggi). `pediatric_clinic_dist_m`,
 `pediatric_clinic_1km`, and `pharmacy_1km` are therefore returned as **null** for Incheon complexes and are
@@ -66,7 +66,7 @@ Only aggregate public statistics and public housing complex data are present.
 
 ## Disclaimer
 
-Scores are relative percentile reference indices among the 9,737 monitored complexes and are not
+Scores are relative percentile reference indices among the 12,501 monitored complexes and are not
 evaluations, rankings, recommendations, or appraisals. Prices are reported transactions only (no asking
 prices). The `price_84m2_eok` value is a pyeong-based conversion (exclusive-area median per 3.3 m2 × 84 ÷
 3.3058 ÷ 10,000), not an actual 84 m2 transaction. Common maintenance fee 84 m2 uses billed area.

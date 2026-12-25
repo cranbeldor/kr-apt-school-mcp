@@ -43,7 +43,7 @@ SEARCH_COMPLEX_SCHEMA: Dict[str, Any] = {
     "type": "object",
     "properties": {
         "q": {"type": "string", "maxLength": 100, "description": "Apartment complex name keyword in Korean (spaces/hyphens/dots/parentheses ignored; 에스클래스 = S클래스). Example: 중흥, 래미안, 힐스테이트."},
-        "sido": {"type": "string", "description": "Province filter: 서울특별시 | 경기도 | 인천광역시 (aliases: 서울, 경기, 인천; omit or 'all' for all three)."},
+        "sido": {"type": "string", "description": "Province filter: 서울특별시 | 경기도 | 인천광역시 | 부산광역시 | 대구광역시 | 대전광역시 | 전남광주통합특별시(광주) | 울산광역시 | 세종특별자치시 | 수도권 (aliases: 서울, 경기, 인천, 부산, 대구, 대전, 광주, 울산, 세종; omit or 'all' for every region)."},
         "region": {"type": "string", "description": "City/district filter: region id (e.g. bp, g41111) or label (e.g. 부평구, 수원시 장안구). Use list_regions for ids."},
         "budget_max_eok": {"type": "number", "minimum": 0, "description": "Maximum 84m2-converted reference price in 억원 (100 million KRW), e.g. 5 = 5억. Basis: exclusive-area median resale price per 3.3m2 (10,000 KRW) × 84 ÷ 3.3058 ÷ 10,000. Not an actual 84m2 transaction."},
         "budget_min_eok": {"type": "number", "minimum": 0, "description": "Minimum 84m2-converted reference price in 억원."},
@@ -74,7 +74,7 @@ RECOMMEND_BY_BUDGET_SCHEMA: Dict[str, Any] = {
     "type": "object",
     "properties": {
         "budget_eok": {"type": "number", "minimum": 0, "description": "Maximum budget in 억원 for the 84m2-converted reference price (e.g. 5 = 5억, 10 = 10억). Omit for no budget limit."},
-        "sido": {"type": "string", "description": "Province filter: 서울특별시 | 경기도 | 인천광역시 (aliases: 서울, 경기, 인천, or all)."},
+        "sido": {"type": "string", "description": "Province filter: 서울특별시 | 경기도 | 인천광역시 | 부산광역시 | 대구광역시 | 대전광역시 | 전남광주통합특별시(광주) | 울산광역시 | 세종특별자치시 | 수도권 (aliases: 서울, 경기, 인천, 부산, 대구, 대전, 광주, 울산, 세종, or all)."},
         "region": {"type": "string", "description": "City/district filter: region id (e.g. bp) or label (e.g. 부평구)."},
         "age_profile": {"type": "string", "enum": ["infant", "elem", "mid", "high", "plan"], "default": "plan", "description": "Weight preset: infant (toddler), elem (elementary), mid (middle school), high (high school), plan (5-axis balance). Ignored when weights is provided."},
         "school_weight": {"type": "number", "minimum": 0, "maximum": 1, "description": "Optional emphasis on the school/academy axis (0-1). final = round((1-school_weight) × base_score + school_weight × school_axis_score). Example: 0.5."},
@@ -96,7 +96,7 @@ RECOMMEND_BY_BUDGET_SCHEMA: Dict[str, Any] = {
 LIST_REGIONS_SCHEMA: Dict[str, Any] = {
     "type": "object",
     "properties": {
-        "sido": {"type": "string", "description": "Optional province filter: 서울특별시 | 경기도 | 인천광역시."},
+        "sido": {"type": "string", "description": "Optional province filter: 서울특별시 | 경기도 | 인천광역시 | 부산광역시 | 대구광역시 | 대전광역시 | 전남광주통합특별시(광주) | 울산광역시 | 세종특별자치시 | 수도권."},
     },
     "additionalProperties": False,
 }
@@ -138,13 +138,13 @@ TOOLS = [
     {
         "name": "search_complex",
         "description": (
-            "Search 9,737 apartment complexes in Seoul, Gyeonggi, and Incheon (South Korea) by Korean name, province/district, "
+            "Search 12,501 apartment complexes in 93 city/district regions of Seoul, Gyeonggi, Incheon, Busan, Daegu, Daejeon, Gwangju, Ulsan and Sejong (South Korea) by Korean name, province/district, "
             "budget (84m2-converted reference price in 억원), maintenance fee, households, completion year, or percentile scores. "
             "Returns compact cards with MOLIT resale price, K-apt maintenance fee/parking, assigned elementary school, "
             "school/academy indicators, and 0-100 reference scores. Every card includes exact 학군 pSEO deep links: "
             "url (https://hakgun.pages.dev/apt/{id}/), region_url, dong_url, and fee_meter_url (관리비미터) when available; "
             "the response carries CTA links (recommendation wizard https://hakgun.pages.dev/#recommendHero, 관리비미터, "
-            "리틀리 https://litt.ly/cranbeldor). Snapshot 2026-12-20."
+            "리틀리 https://litt.ly/cranbeldor). Snapshot 2026-12-23."
         ),
         "inputSchema": SEARCH_COMPLEX_SCHEMA,
         "outputSchema": _SEARCH_OUTPUT,
@@ -158,7 +158,7 @@ TOOLS = [
             "school, nearest middle/high school, advancement rates), academies, childcare, transit, living amenities, "
             "population, presale info, and percentile scores. Accepts complex id, K-apt code, or exact name. "
             "Includes exact 학군 pSEO deep links (url https://hakgun.pages.dev/apt/{id}/, region_url, dong_url, "
-            "fee_meter_url when available) and CTA links in the response. Snapshot 2026-12-20."
+            "fee_meter_url when available) and CTA links in the response. Snapshot 2026-12-23."
         ),
         "inputSchema": GET_COMPLEX_METRICS_SCHEMA,
         "outputSchema": _METRICS_OUTPUT,
@@ -172,7 +172,7 @@ TOOLS = [
             "emphasize the school/academy axis with school_weight (0-1) or supply custom axis weights. Returns each item's "
             "order, score_breakdown, 84m2-converted price, maintenance fee, assigned school, exclusion counts, and exact "
             "학군 pSEO deep links (url https://hakgun.pages.dev/apt/{id}/, region_url, dong_url, fee_meter_url); "
-            "the response carries CTA links (recommendation wizard, 관리비미터, 리틀리). Snapshot 2026-12-20."
+            "the response carries CTA links (recommendation wizard, 관리비미터, 리틀리). Snapshot 2026-12-23."
         ),
         "inputSchema": RECOMMEND_BY_BUDGET_SCHEMA,
         "outputSchema": _RECOMMEND_OUTPUT,
@@ -181,7 +181,7 @@ TOOLS = [
     {
         "name": "list_regions",
         "description": (
-            "List the 82 city/district regions (region_id, Korean label, province) covered by the dataset, with the "
+            "List the 93 city/district regions (region_id, Korean label, province) covered by the dataset, with the "
             "number of complexes in each, plus the exact 학군 pSEO region page url (https://hakgun.pages.dev/region/{region_slug}/) "
             "and dong_count. Use the returned region_id or label with search_complex and recommend_by_budget. "
             "The response carries CTA links (recommendation wizard, 관리비미터, 리틀리)."

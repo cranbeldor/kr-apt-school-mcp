@@ -6,6 +6,7 @@
     "sido": null,
     "region": null,
     "region_label": null,
+    "region_url": null,
     "budget_max_eok": null,
     "budget_min_eok": null,
     "min_school_score": null,
@@ -18,7 +19,7 @@
     "limit": 2,
     "offset": 0
   },
-  "total": 42,
+  "total": 65,
   "count": 2,
   "offset": 0,
   "limit": 2,
@@ -53,20 +54,23 @@
       "academy_3km": 1421,
       "station_walk_min": 12,
       "scores": {
-        "school": 78,
-        "care": 88,
-        "transit": 54,
-        "life": 82,
+        "school": 80,
+        "care": 89,
+        "transit": 53,
+        "life": 84,
         "housing": 47,
-        "balance": 67,
+        "balance": 68,
         "profile": {
-          "infant": 85,
-          "elem": 69,
+          "infant": 86,
+          "elem": 71,
           "mid": 64,
           "high": 58,
-          "plan": 67
+          "plan": 68
         }
-      }
+      },
+      "url": "https://hakgun.pages.dev/apt/gA42084906/",
+      "region_url": "https://hakgun.pages.dev/region/gyeonggi-bucheon-si-wonmi-gu/",
+      "dong_url": "https://hakgun.pages.dev/region/gyeonggi-bucheon-si-wonmi-gu/jung-dong/"
     },
     {
       "id": "gA42084903",
@@ -97,27 +101,37 @@
       "academy_3km": 1362,
       "station_walk_min": 6,
       "scores": {
-        "school": 79,
-        "care": 87,
-        "transit": 69,
-        "life": 72,
-        "housing": 33,
+        "school": 80,
+        "care": 88,
+        "transit": 68,
+        "life": 74,
+        "housing": 32,
         "balance": 63,
         "profile": {
-          "infant": 78,
-          "elem": 64,
-          "mid": 66,
-          "high": 54,
+          "infant": 79,
+          "elem": 66,
+          "mid": 67,
+          "high": 55,
           "plan": 63
         }
-      }
+      },
+      "url": "https://hakgun.pages.dev/apt/gA42084903/",
+      "region_url": "https://hakgun.pages.dev/region/gyeonggi-bucheon-si-wonmi-gu/",
+      "dong_url": "https://hakgun.pages.dev/region/gyeonggi-bucheon-si-wonmi-gu/jung-dong/"
     }
   ],
+  "links": {
+    "hakgun": "https://hakgun.pages.dev/",
+    "wizard": "https://hakgun.pages.dev/#recommendHero",
+    "directory": "https://hakgun.pages.dev/region/",
+    "fee_meter": "https://apt-fee-meter.pages.dev/",
+    "littly": "https://litt.ly/cranbeldor"
+  },
   "meta": {
     "product": "kr-apt-school-mcp",
-    "version": "1.1.0",
-    "dataset_version": "1.8.0",
-    "data_as_of": "2026-12-20",
+    "version": "1.2.0",
+    "dataset_version": "1.9.4",
+    "data_as_of": "2026-12-23",
     "price_window": "2026-10 ~ 2026-12 (3-month median resale price; lease: new contracts after 2026-09)",
     "attribution": [
       "국토교통부 실거래가 공개시스템 (MOLIT Real Transaction Public System)",
@@ -133,7 +147,7 @@
       "행정안전부 주민등록인구통계",
       "© OpenStreetMap contributors (ODbL 1.0)"
     ],
-    "disclaimer": "Reference index derived from public Korean data (MOLIT real transactions, K-apt, schoolinfo, education offices, HIRA, MOIS, and OpenStreetMap ODbL 1.0). Percentile scores are relative positions among the 9,737 monitored complexes and are NOT evaluations, rankings, or guarantees of any apartment, school, or neighborhood. No personal data is included. Values are not appraisals; verify with the original sources before any financial or housing decision.",
+    "disclaimer": "Reference index derived from public Korean data (MOLIT real transactions, K-apt, schoolinfo, education offices, HIRA, MOIS, and OpenStreetMap ODbL 1.0). Percentile scores are relative positions among the 12,501 monitored complexes and are NOT evaluations, rankings, or guarantees of any apartment, school, or neighborhood. No personal data is included. Values are not appraisals; verify with the original sources before any financial or housing decision.",
     "licenses": {
       "osm_derived_fields": "ODbL 1.0 — © OpenStreetMap contributors (https://www.openstreetmap.org/copyright) · ODbL 1.0 offer: https://cranbeldor.github.io/kr-apt-school-mcp/odbl/osm_derived_fields.json.gz",
       "public_data": "공공누리/공공데이터포털 조건 — 출처표시 (see data/sources.json)",

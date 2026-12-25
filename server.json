@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.cranbeldor/kr-apt-school-mcp",
-  "title": "Korea Apartment & School Data (Seoul · Gyeonggi · Incheon)",
-  "description": "Read-only MCP server & REST API for 9,737 Seoul-area apartments: prices, maintenance, schools.",
-  "version": "1.1.0",
+  "title": "Korea Apartment & School Data (Seoul · Gyeonggi · Incheon · Busan · Daegu · Daejeon · Gwangju · Ulsan · Sejong)",
+  "description": "Read-only MCP server & REST API for 12,501 Korean apartments: prices, maintenance, schools.",
+  "version": "1.2.0",
   "remotes": [
     {
       "type": "streamable-http",
@@ -14,8 +14,8 @@
     "io.modelcontextprotocol.registry/publisher-provided": {
       "product": "kr-apt-school-mcp",
       "readOnly": true,
-      "datasetVersion": "1.8.0",
-      "dataAsOf": "2026-12-20",
+      "datasetVersion": "1.9.4",
+      "dataAsOf": "2026-12-23",
       "protocols": [
         "2026-07-28",
         "2025-11-25",

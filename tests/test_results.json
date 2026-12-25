@@ -1,42 +1,42 @@
 {
- "ran_at": "2026-12-21T12:04:13Z",
+ "ran_at": "2026-12-25T01:00:26Z",
  "passed": 185,
  "failed": 0,
  "total": 185,
  "benchmark_ms": {
   "search": {
-   "mean_ms": 1.77,
-   "p95_ms": 3.77,
-   "max_ms": 4.65
+   "mean_ms": 1.27,
+   "p95_ms": 1.32,
+   "max_ms": 1.47
   },
   "recommend": {
-   "mean_ms": 2.63,
-   "p95_ms": 4.67,
-   "max_ms": 8.36
+   "mean_ms": 1.25,
+   "p95_ms": 1.42,
+   "max_ms": 1.7
   },
   "metrics": {
-   "mean_ms": 0.06,
-   "p95_ms": 0.1,
-   "max_ms": 0.1
+   "mean_ms": 0.02,
+   "p95_ms": 0.03,
+   "max_ms": 0.06
   },
-  "index_load_ms": 395.6,
-  "details_load_ms": 897.1
+  "index_load_ms": 347.5,
+  "details_load_ms": 757.4
  },
  "results": [
   {
-   "test": "dataset loads 9,737 complexes",
+   "test": "dataset loads 12,501 complexes",
    "ok": true,
-   "detail": "9737"
+   "detail": "12501"
   },
   {
-   "test": "82 regions",
+   "test": "93 regions",
    "ok": true,
-   "detail": "82"
+   "detail": "93"
   },
   {
-   "test": "dataset version 1.8.0 / as of 2026-12-20",
+   "test": "dataset version 1.9.4 / as of 2026-12-23",
    "ok": true,
-   "detail": "('1.8.0', '2026-12-20')"
+   "detail": "('1.9.4', '2026-12-23')"
   },
   {
    "test": "no personal data marker",
@@ -54,14 +54,14 @@
    "detail": "0"
   },
   {
-   "test": "summary scoring counts match source site v1.8.0 (5-axis 9,299)",
+   "test": "summary scoring counts match source site v2.1 (5-axis 11,669)",
    "ok": true,
    "detail": ""
   },
   {
-   "test": "details load 9,737 records",
+   "test": "details load 12,501 records",
    "ok": true,
-   "detail": "9737"
+   "detail": "12501"
   },
   {
    "test": "every summary has a detail key",
@@ -69,9 +69,9 @@
    "detail": ""
   },
   {
-   "test": "Q1 search_complex(q=중흥) finds 42 and includes 검단중흥S-클래스에듀파크 (paginated 25+17)",
+   "test": "Q1 search_complex(q=중흥) finds 65 and includes 검단중흥S-클래스에듀파크 (paginated 25+25+15)",
    "ok": true,
-   "detail": "total=42"
+   "detail": "total=65"
   },
   {
    "test": "Q1 pagination fields (limit 25 max, has_more)",
@@ -81,7 +81,7 @@
   {
    "test": "Q2 search_complex(region=부평구, budget_max_eok=5, sort=balance) returns sorted matches",
    "ok": true,
-   "detail": "total=111 top=[('부개주공3단지', 4.279, 71), ('갈산주공1단지', 4.0224, 69), ('부개주공5단지', 4.866, 68)]"
+   "detail": "total=111 top=[('부개주공3단지', 4.279, 71), ('갈산주공1단지', 4.0224, 69), ('부개주공5단지', 4.866, 69)]"
   },
   {
    "test": "Q3 get_complex_metrics(id=bp-101) 더샵부평센트럴시티 core metrics",
@@ -131,7 +131,7 @@
   {
    "test": "Q5 recommend_by_budget(인천, 5억, elem, school_weight=0.5) -> 589 candidates, sorted top 10 (order + score_breakdown)",
    "ok": true,
-   "detail": "total=589 finals=[89, 87, 85, 84, 83]"
+   "detail": "total=589 finals=[89, 88, 86, 85, 84]"
   },
   {
    "test": "Q5 weights_used exposes readable field names (not internal codes)",
@@ -144,9 +144,9 @@
    "detail": "(115, {'coord_approx': 38, 'no_price': 403, 'over_budget': 256, 'filtered_out': 476, 'insufficient_data': 1})"
   },
   {
-   "test": "Q6 recommend_by_budget(서울, 10억, high) -> 572 candidates, 5 sorted results",
+   "test": "Q6 recommend_by_budget(서울, 10억, high) -> 584 candidates, 5 sorted results",
    "ok": true,
-   "detail": "572"
+   "detail": "584"
   },
   {
    "test": "Q6b custom axis weights works",
@@ -169,9 +169,9 @@
    "detail": "('bp-101', 'gA42084906')"
   },
   {
-   "test": "recommend plan-profile counts match site v1.8.0 documented figures (6 combos)",
+   "test": "recommend plan-profile counts match site v2.1 figures (6 combos)",
    "ok": true,
-   "detail": "[(9299, 9299), (571, 571), (2397, 2397), (586, 586), (107, 107), (3065, 3065)]"
+   "detail": "[(11669, 11669), (583, 583), (2542, 2542), (586, 586), (107, 107), (3347, 3347)]"
   },
   {
    "test": "NOT_FOUND 404 for unknown complex",
@@ -196,7 +196,7 @@
   {
    "test": "all warm queries < 50 ms (p95 & max)",
    "ok": true,
-   "detail": "{'search': {'mean_ms': 1.77, 'p95_ms': 3.77, 'max_ms': 4.65}, 'recommend': {'mean_ms': 2.63, 'p95_ms': 4.67, 'max_ms': 8.36}, 'metrics': {'mean_ms': 0.06, 'p95_ms': 0.1, 'max_ms': 0.1}, 'index_load_ms': 395.6, 'details_load_ms': 897.1}"
+   "detail": "{'search': {'mean_ms': 1.27, 'p95_ms': 1.32, 'max_ms': 1.47}, 'recommend': {'mean_ms': 1.25, 'p95_ms': 1.42, 'max_ms': 1.7}, 'metrics': {'mean_ms': 0.02, 'p95_ms': 0.03, 'max_ms': 0.06}, 'index_load_ms': 347.5, 'details_load_ms': 757.4}"
   },
   {
    "test": "CLI search --q 중흥 --limit 2",
@@ -226,7 +226,7 @@
   {
    "test": "MCP initialize returns serverInfo & tools capability",
    "ok": true,
-   "detail": "{'name': 'kr-apt-school-mcp', 'version': '1.1.0'}"
+   "detail": "{'name': 'kr-apt-school-mcp', 'version': '1.2.0'}"
   },
   {
    "test": "MCP tools/list exposes 4 tools with inputSchema + outputSchema",
@@ -276,17 +276,17 @@
   {
    "test": "server /health ready",
    "ok": true,
-   "detail": "{'ok': True, 'status': 'ok', 'product': 'kr-apt-school-mcp', 'version': '1.1.0', 'dataset_version': '1.8.0', 'data_as_of': '2026-12-20', 'complexes': 9737, 'regions': 82, 'load_ms': 378.2, 'charging': {'apify_run_detected': False, 'charging_disabled': False, 'events': {'search_complex': 'search-complex', 'get_complex_metrics': 'get-complex-metrics', 'recommend_by_budget': 'recommend-by-budget'}, 'charged_ok': 0, 'failed': 0}}"
+   "detail": "{'ok': True, 'status': 'ok', 'product': 'kr-apt-school-mcp', 'version': '1.2.0', 'dataset_version': '1.9.4', 'data_as_of': '2026-12-23', 'complexes': 12501, 'regions': 93, 'load_ms': 278.8, 'charging': {'apify_run_detected': False, 'charging_disabled': False, 'events': {'search_complex': 'search-complex', 'get_complex_metrics': 'get-complex-metrics', 'recommend_by_budget': 'recommend-by-budget'}, 'charged_ok': 0, 'failed': 0}}"
   },
   {
    "test": "GET /v1/search_complex q=중흥",
    "ok": true,
-   "detail": "42"
+   "detail": "65"
   },
   {
    "test": "CORS header + X-Elapsed-Ms present",
    "ok": true,
-   "detail": "8.04"
+   "detail": "9.43"
   },
   {
    "test": "GET /v1/complex/bp-101",
@@ -321,7 +321,7 @@
   {
    "test": "GET /openapi.yaml served (OpenAPI 3.0)",
    "ok": true,
-   "detail": "99582"
+   "detail": "100374"
   },
   {
    "test": "POST /mcp initialize (JSON response)",
@@ -436,12 +436,12 @@
   {
    "test": "/healthz ready (alias of /health)",
    "ok": true,
-   "detail": "1.1.0"
+   "detail": "1.2.0"
   },
   {
    "test": "security headers + Server banner without Python version + default rate-limit headers",
    "ok": true,
-   "detail": "('kr-apt-school-mcp/1.1.0', '120')"
+   "detail": "('kr-apt-school-mcp/1.2.0', '120')"
   },
   {
    "test": "modern server/discover: resultType=complete, supportedVersions[0]=2026-07-28, capabilities, _meta.serverInfo, ttlMs/cacheScope",
@@ -459,7 +459,7 @@
    "detail": "['search_complex', 'get_complex_metrics', 'recommend_by_budget', 'list_regions']"
   },
   {
-   "test": "modern tools/call search_complex: resultType complete, serverInfo, isError=false, total 42",
+   "test": "modern tools/call search_complex: resultType complete, serverInfo, isError=false, total 65",
    "ok": true,
    "detail": "200"
   },
@@ -834,9 +834,9 @@
    "detail": "https://kr-apt-school-mcp.onrender.com/mcp"
   },
   {
-   "test": "OpenAPI 1.1.0 documents /healthz and 408/413/415/503 responses",
+   "test": "OpenAPI 1.2.0 documents /healthz and 408/413/415/503 responses",
    "ok": true,
-   "detail": "1.1.0"
+   "detail": "1.2.0"
   },
   {
    "test": "free release ships no paid x402 MCPize template (preflight notes it as optional)",
@@ -854,9 +854,9 @@
    "detail": "2"
   },
   {
-   "test": "M1 pseo link map loaded: 9,737 complexes + 82 regions + 932 dongs = 10,752 학군 pages, 800 관리비미터 pages",
+   "test": "M1 pseo link map loaded: 12,501 complexes + 93 regions + 1,129 dongs = 13,724 학군 pages, 800 관리비미터 pages",
    "ok": true,
-   "detail": "{'regions': 82, 'dongs': 932, 'complexes': 9737, 'pages_total': 10752, 'fee_meter_complexes': 800, 'complexes_without_dong': 205}"
+   "detail": "{'regions': 93, 'dongs': 1129, 'complexes': 12501, 'pages_total': 13724, 'fee_meter_complexes': 800, 'complexes_without_dong': 205}"
   },
   {
    "test": "M2 every dataset complex maps to its exact pSEO URL https://hakgun.pages.dev/apt/{id}/",
@@ -864,7 +864,7 @@
    "detail": ""
   },
   {
-   "test": "M3 all 82 region URLs and 932 dong URLs follow the confirmed 학군 URL patterns",
+   "test": "M3 all 93 region URLs and 1,129 dong URLs follow the confirmed 학군 URL patterns",
    "ok": true,
    "detail": ""
   },
@@ -879,7 +879,7 @@
    "detail": "('https://hakgun.pages.dev/apt/gA42084906/', 'https://hakgun.pages.dev/#recommendHero')"
   },
   {
-   "test": "M6 중흥 cards include 관리비미터 fee_meter_url for covered complexes (5 of 25) with exact kapt_code URL",
+   "test": "M6 중흥 cards include 관리비미터 fee_meter_url for covered complexes (2 of 25) with exact kapt_code URL",
    "ok": true,
    "detail": ""
   },
@@ -909,7 +909,7 @@
    "detail": ""
   },
   {
-   "test": "M12 list_regions: all 82 rows carry exact region url + dong_count (부평구 9 dongs) + response links",
+   "test": "M12 list_regions: all 93 rows carry exact region url + dong_count (부평구 9 dongs) + response links",
    "ok": true,
    "detail": "{'region_id': 'bp', 'label': '부평구', 'sido': '인천광역시', 'complexes': 216, 'url': 'https://hakgun.pages.dev/region/incheon-bupyeong-gu/', 'dong_count': 9}"
   },
@@ -939,7 +939,7 @@
    "detail": ""
   },
   {
-   "test": "M18 REST /v1/meta exposes pseo_links (9,737 complexes / 10,752 pages / CTA)",
+   "test": "M18 REST /v1/meta exposes pseo_links (12,501 complexes / 13,724 pages / CTA)",
    "ok": true,
    "detail": ""
   },

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kr-apt-school-mcp"
-version = "1.1.0"
-description = "Korean apartment · resale price · maintenance fee · school data MCP server & REST API (Seoul/Gyeonggi/Incheon, 9,737 complexes)"
+version = "1.2.0"
+description = "Korean apartment · resale price · maintenance fee · school data MCP server & REST API (Seoul/Gyeonggi/Incheon/Busan/Daegu/Daejeon/Gwangju/Ulsan/Sejong, 12,501 complexes)"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"

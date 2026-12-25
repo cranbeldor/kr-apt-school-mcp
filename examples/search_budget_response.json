@@ -6,6 +6,7 @@
     "sido": null,
     "region": "bp",
     "region_label": "부평구",
+    "region_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/",
     "budget_max_eok": 5.0,
     "budget_min_eok": null,
     "min_school_score": null,
@@ -54,19 +55,23 @@
       "station_walk_min": 12,
       "scores": {
         "school": 78,
-        "care": 70,
-        "transit": 65,
-        "life": 85,
-        "housing": 60,
+        "care": 73,
+        "transit": 64,
+        "life": 86,
+        "housing": 59,
         "balance": 71,
         "profile": {
-          "infant": 73,
-          "elem": 73,
-          "mid": 62,
+          "infant": 75,
+          "elem": 74,
+          "mid": 63,
           "high": 54,
           "plan": 71
         }
       },
+      "url": "https://hakgun.pages.dev/apt/bp-107/",
+      "region_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/",
+      "dong_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/bugae-dong/",
+      "fee_meter_url": "https://apt-fee-meter.pages.dev/complex/A40373010/",
       "data_quality": {
         "incheon_hira_amenities": true
       }
@@ -101,19 +106,23 @@
       "station_walk_min": 13,
       "scores": {
         "school": 76,
-        "care": 84,
-        "transit": 63,
-        "life": 77,
+        "care": 86,
+        "transit": 62,
+        "life": 78,
         "housing": 52,
         "balance": 69,
         "profile": {
-          "infant": 84,
-          "elem": 83,
-          "mid": 64,
-          "high": 68,
+          "infant": 86,
+          "elem": 84,
+          "mid": 63,
+          "high": 66,
           "plan": 69
         }
       },
+      "url": "https://hakgun.pages.dev/apt/bp-06/",
+      "region_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/",
+      "dong_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/galsan-dong/",
+      "fee_meter_url": "https://apt-fee-meter.pages.dev/complex/A40375111/",
       "data_quality": {
         "incheon_hira_amenities": true
       }
@@ -147,67 +156,23 @@
       "academy_3km": 1835,
       "station_walk_min": 17,
       "scores": {
-        "school": 87,
-        "care": 66,
-        "transit": 62,
-        "life": 69,
+        "school": 88,
+        "care": 69,
+        "transit": 61,
+        "life": 71,
         "housing": 58,
-        "balance": 68,
+        "balance": 69,
         "profile": {
-          "infant": 69,
-          "elem": 62,
+          "infant": 71,
+          "elem": 64,
           "mid": 61,
           "high": 52,
-          "plan": 68
+          "plan": 69
         }
       },
-      "data_quality": {
-        "incheon_hira_amenities": true
-      }
-    },
-    {
-      "id": "bp-162",
-      "kapt_code": "A40378909",
-      "name": "두산",
-      "sido": "인천광역시",
-      "region_id": "bp",
-      "region_label": "부평구",
-      "gu": "부평구",
-      "dong": "갈산동",
-      "road_address": "인천광역시 부평구 갈월동로 45",
-      "lat": 37.510967910038694,
-      "lng": 126.72773663822525,
-      "coord_approx": false,
-      "households": 574,
-      "built_year": 1992,
-      "price_84m2_eok": 3.8903,
-      "sale_median_3m_eok": 4.71,
-      "price_per_pyeong_10k_krw": 1531,
-      "sale_count_3m": 2,
-      "common_maint_fee_84m2_krw": 64985,
-      "parking_per_household": 0.95,
-      "assigned_elem": "인천갈산초등학교",
-      "assigned_elem_dist_m": 148,
-      "assigned_elem_per_class": 12.9,
-      "mid_special_private_rate": 3.5,
-      "general_high_univ4y_rate": 72.2,
-      "academy_3km": 1835,
-      "station_walk_min": 11,
-      "scores": {
-        "school": 93,
-        "care": 74,
-        "transit": 69,
-        "life": 72,
-        "housing": 42,
-        "balance": 67,
-        "profile": {
-          "infant": 76,
-          "elem": 84,
-          "mid": 64,
-          "high": 68,
-          "plan": 67
-        }
-      },
+      "url": "https://hakgun.pages.dev/apt/bp-130/",
+      "region_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/",
+      "dong_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/bugae-dong/",
       "data_quality": {
         "incheon_hira_amenities": true
       }
@@ -241,30 +206,91 @@
       "academy_3km": 1878,
       "station_walk_min": 4,
       "scores": {
-        "school": 85,
-        "care": 55,
+        "school": 86,
+        "care": 58,
         "transit": 73,
-        "life": 69,
-        "housing": 59,
-        "balance": 67,
+        "life": 70,
+        "housing": 58,
+        "balance": 68,
         "profile": {
-          "infant": 61,
-          "elem": 79,
+          "infant": 64,
+          "elem": 80,
           "mid": 69,
           "high": 66,
-          "plan": 67
+          "plan": 68
         }
       },
+      "url": "https://hakgun.pages.dev/apt/bp-161/",
+      "region_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/",
+      "dong_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/bugae-dong/",
+      "data_quality": {
+        "incheon_hira_amenities": true
+      }
+    },
+    {
+      "id": "bp-116",
+      "kapt_code": "A40377312",
+      "name": "한화2차",
+      "sido": "인천광역시",
+      "region_id": "bp",
+      "region_label": "부평구",
+      "gu": "부평구",
+      "dong": "산곡동",
+      "road_address": "인천광역시 부평구 원적로 361",
+      "lat": 37.505479857006556,
+      "lng": 126.70641491096771,
+      "coord_approx": false,
+      "households": 1280,
+      "built_year": 1999,
+      "price_84m2_eok": 4.2409,
+      "sale_median_3m_eok": 4.27,
+      "price_per_pyeong_10k_krw": 1669,
+      "sale_count_3m": 15,
+      "common_maint_fee_84m2_krw": 63703,
+      "parking_per_household": 1.05,
+      "assigned_elem": "인천부마초등학교",
+      "assigned_elem_dist_m": 106,
+      "assigned_elem_per_class": 21.2,
+      "mid_special_private_rate": 4.8,
+      "general_high_univ4y_rate": 62.6,
+      "academy_3km": 1266,
+      "station_walk_min": 8,
+      "scores": {
+        "school": 67,
+        "care": 93,
+        "transit": 67,
+        "life": 54,
+        "housing": 65,
+        "balance": 68,
+        "profile": {
+          "infant": 85,
+          "elem": 69,
+          "mid": 56,
+          "high": 46,
+          "plan": 68
+        }
+      },
+      "url": "https://hakgun.pages.dev/apt/bp-116/",
+      "region_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/",
+      "dong_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/sangok-dong/",
+      "fee_meter_url": "https://apt-fee-meter.pages.dev/complex/A40377312/",
       "data_quality": {
         "incheon_hira_amenities": true
       }
     }
   ],
+  "links": {
+    "hakgun": "https://hakgun.pages.dev/",
+    "wizard": "https://hakgun.pages.dev/#recommendHero",
+    "directory": "https://hakgun.pages.dev/region/",
+    "fee_meter": "https://apt-fee-meter.pages.dev/",
+    "littly": "https://litt.ly/cranbeldor"
+  },
   "meta": {
     "product": "kr-apt-school-mcp",
-    "version": "1.1.0",
-    "dataset_version": "1.8.0",
-    "data_as_of": "2026-12-20",
+    "version": "1.2.0",
+    "dataset_version": "1.9.4",
+    "data_as_of": "2026-12-23",
     "price_window": "2026-10 ~ 2026-12 (3-month median resale price; lease: new contracts after 2026-09)",
     "attribution": [
       "국토교통부 실거래가 공개시스템 (MOLIT Real Transaction Public System)",
@@ -280,7 +306,7 @@
       "행정안전부 주민등록인구통계",
       "© OpenStreetMap contributors (ODbL 1.0)"
     ],
-    "disclaimer": "Reference index derived from public Korean data (MOLIT real transactions, K-apt, schoolinfo, education offices, HIRA, MOIS, and OpenStreetMap ODbL 1.0). Percentile scores are relative positions among the 9,737 monitored complexes and are NOT evaluations, rankings, or guarantees of any apartment, school, or neighborhood. No personal data is included. Values are not appraisals; verify with the original sources before any financial or housing decision.",
+    "disclaimer": "Reference index derived from public Korean data (MOLIT real transactions, K-apt, schoolinfo, education offices, HIRA, MOIS, and OpenStreetMap ODbL 1.0). Percentile scores are relative positions among the 12,501 monitored complexes and are NOT evaluations, rankings, or guarantees of any apartment, school, or neighborhood. No personal data is included. Values are not appraisals; verify with the original sources before any financial or housing decision.",
     "licenses": {
       "osm_derived_fields": "ODbL 1.0 — © OpenStreetMap contributors (https://www.openstreetmap.org/copyright) · ODbL 1.0 offer: https://cranbeldor.github.io/kr-apt-school-mcp/odbl/osm_derived_fields.json.gz",
       "public_data": "공공누리/공공데이터포털 조건 — 출처표시 (see data/sources.json)",

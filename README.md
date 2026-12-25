@@ -6,9 +6,9 @@
 [![GitLab mirror](https://img.shields.io/badge/GitLab-mirror-FC6D26)](https://gitlab.com/cranbeldor1/kr-apt-school-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**Korean apartment · resale price · maintenance fee · school data — MCP server and REST API for Seoul, Gyeonggi, and Incheon.**
+**Korean apartment · resale price · maintenance fee · school data — MCP server and REST API for Seoul, Gyeonggi, Incheon, Busan, Daegu, Daejeon, Gwangju, Ulsan, and Sejong.**
 
-A self-contained, zero-dependency Python package (standard library only) that serves a normalized 2026-12-20 snapshot of **9,737 apartment complexes across 82 city/district regions** in the Seoul Capital Area. The companion **학군** site (<https://hakgun.pages.dev>) now covers **10,396 complexes across 85 regions** — the capital area plus Busan Haeundae-gu (204) · Daegu Suseong-gu (273) · Daejeon Seo-gu (182) — while this package's bundled dataset remains the 9,737-complex capital-area snapshot described below. It exposes three data tools plus a region helper over **MCP (stdio, Streamable HTTP — MCP 2026-07-28 stateless modern protocol + legacy dual-era, legacy HTTP+SSE)**, **REST (RapidAPI-ready OpenAPI 3.0.3)**, **CLI**, and as an **Apify Actor / Server Actor**.
+A self-contained, zero-dependency Python package (standard library only) that serves a normalized 2026-12-23 snapshot of **12,501 apartment complexes across 93 city/district regions** in South Korea (Seoul Capital Area + Busan, Daegu, Daejeon, Gwangju, Ulsan, Sejong). The companion **학군** site (<https://hakgun.pages.dev>, v2.1) covers **12,501 complexes across 93 regions** (capital area 10,566 + 11 local districts 1,935: Busan 4 · Daegu 2 · Daejeon 2 · Gwangju Nam-gu · Ulsan Nam-gu · Sejong) and this package bundles the matching 12,501-complex snapshot described below. It exposes three data tools plus a region helper over **MCP (stdio, Streamable HTTP — MCP 2026-07-28 stateless modern protocol + legacy dual-era, legacy HTTP+SSE)**, **REST (RapidAPI-ready OpenAPI 3.0.3)**, **CLI**, and as an **Apify Actor / Server Actor**.
 
 > Built for AI agents (Claude, ChatGPT, Gemini, Cursor, n8n) and developers who need structured, English-keyed Korean housing data without parsing MOLIT, K-apt, schoolinfo, and education-office files or managing public-data API keys.
 
@@ -24,7 +24,7 @@ A self-contained, zero-dependency Python package (standard library only) that se
 - **100% local normalized snapshot** — no upstream API calls, no API keys from public portals, no external rate limits.
 - **Fast** — in-process warm queries complete in **~1 ms** (p95 ≈ 1–2 ms, excluding network/proxy RTT; target server latency < 50 ms). Cold start: ~0.4 s index load; full detail file (~5.3 MB gzip) loads lazily on the first `get_complex_metrics` call (~0.8–0.9 s).
 - **No personal data** — only public housing/school statistics; no names, phone numbers, or emails.
-- **Transparent scoring** — every score is a documented percentile (0–100) among the 9,737 complexes with explicit weights and missing-data rules. No black-box "school rating".
+- **Transparent scoring** — every score is a documented percentile (0–100) among the 12,501 complexes with explicit weights and missing-data rules. No black-box "school rating".
 - **Attribution built in** — every response carries dataset date, attribution list, licenses, and disclaimer; OSM-derived fields are documented as ODbL 1.0.
 - **100% read-only** — no write endpoints, no user-controlled file paths, no upstream network calls; all four MCP tools declare `readOnlyHint: true`. Hardened HTTP layer: strict JSON/schema validation (unknown arguments rejected, no type coercion, no NaN/Infinity, 64 KB body cap), sanitized error messages (no stack traces), per-IP rate limit (default 120 req/min), 15 s read timeout, 64-connection cap, Origin/DNS-rebinding check on MCP endpoints.
 - **Three transports, one core** — MCP stdio, MCP Streamable HTTP (`POST /mcp`), MCP HTTP+SSE (`/sse` + `/messages`), REST `/v1/*`, CLI — all share the same query engine.
@@ -41,28 +41,28 @@ A self-contained, zero-dependency Python package (standard library only) that se
 | `search_complex` | `GET/POST /v1/search_complex` | Search by Korean name, province/district, budget (84㎡-converted 억원), maintenance fee, households, completion year, subway walk, scores. Returns compact cards (limit 1–25, pagination). |
 | `get_complex_metrics` | `GET /v1/complex/{id}` · `GET/POST /v1/get_complex_metrics` | Full metrics for one complex by id, K-apt code, or exact name: resale/jeonse/monthly/presale transactions, maintenance fee & reserve fund, parking, school indicators, academies, childcare, transit, living amenities, population, scores. |
 | `recommend_by_budget` | `GET/POST /v1/recommend_by_budget` | Sort complexes within a budget and region by an age profile (`infant` / `elem` / `mid` / `high` / `plan`) and optional `school_weight` (0–1) or custom axis `weights`. Returns `order`, `score_breakdown`, and exclusion counts. A reference sorting tool, not a quality ranking. |
-| `list_regions` | `GET /v1/regions` | List the 82 covered regions (region id, Korean label, province, complex count, exact 학군 region `url`, `dong_count`). |
+| `list_regions` | `GET /v1/regions` | List the 93 covered regions (region id, Korean label, province, complex count, exact 학군 region `url`, `dong_count`). |
 
 Auxiliary endpoints: `GET /health` and `GET /healthz` (status + charging stats), `GET /v1/meta` (coverage, score definitions, field dictionary, enum dictionary, sources), `GET /v1/sources`, `GET /openapi.yaml`, `GET /llms.txt`, and `POST /mcp` (MCP Streamable HTTP, read-only).
 
-### Snapshot at a glance (dataset v1.8.0, as of 2026-12-20)
+### Snapshot at a glance (dataset v1.9.4, as of 2026-12-23)
 
 | Item | Value |
 |---|---|
-| Complexes / regions | **9,737** / **82** (Incheon 10 · Gyeonggi 47 · Seoul 25) |
-| Companion 학군 site (2026-12-23) | **10,396 complexes** / **85 regions** · 974 dong (수도권 + 부산 해운대구 204 · 대구 수성구 273 · 대전 서구 182) |
-| 3-month resale price (2026-10~12) | 5,852 complexes |
-| K-apt common maintenance fee 84㎡ | 8,565 complexes |
-| Reserve fund per ㎡ / parking per household | 8,044 / 8,787 complexes |
-| Assigned elementary school | 9,445 complexes |
+| Complexes / regions | **12,501** / **93** (Seoul 25 · Gyeonggi 47 · Incheon 10 · Busan 4 · Daegu 2 · Daejeon 2 · Gwangju 1 · Ulsan 1 · Sejong 1) |
+| Companion 학군 site (2026-12-25, v2.1) | **12,501 complexes** / **93 regions** · 1,129 dong · 13,724 pSEO pages (수도권 10,566 + 지방 11개 구 1,935: 부산 4·대구 2·대전 2·광주 남구·울산 남구·세종) |
+| 3-month resale price (2026-10~12) | 7,392 complexes |
+| K-apt common maintenance fee 84㎡ | 11,063 complexes |
+| Reserve fund per ㎡ / parking per household | 10,357 / 11,400 complexes |
+| Assigned elementary school | 12,194 complexes |
 | Approximate (district-level) coordinates | 228 complexes (flagged `coord_approx: true`; excluded from `recommend_by_budget`) |
-| 5-axis balance score available | 9,484 complexes (9,299 after coordinate-approx exclusion) |
+| 5-axis balance score available | 11,856 complexes (11,669 after coordinate-approx exclusion) |
 
-**Refresh cadence**: this release is a versioned static snapshot (`dataset_version` 1.8.0, `data_as_of` 2026-12-20). Refresh cadence is not an SLA; clients should check `GET /health` or `GET /v1/meta` for the current `dataset_version` / `data_as_of`.
+**Refresh cadence**: this release is a versioned static snapshot (`dataset_version` 1.9.4, `data_as_of` 2026-12-23). Refresh cadence is not an SLA; clients should check `GET /health` or `GET /v1/meta` for the current `dataset_version` / `data_as_of`.
 
 ### Companion pSEO deep links (학군 ↔ MCP)
 
-The MCP responses are wired bidirectionally with the companion **학군** pSEO site (`https://hakgun.pages.dev`). As of 2026-12-23 the live site covers **10,396 complexes · 85 regions · 974 dong** (수도권 + 부산 해운대·대구 수성·대전 서구; 11,456+ static pages). The link map bundled here was built 2026-12-21 for the 9,737-complex capital-area snapshot (10,752 pages: 9,737 complex + 82 region + 932 dong + 1 directory), and **관리비미터** (`https://apt-fee-meter.pages.dev`, 800 complex pages). All companion sites are free (0 KRW). The link map is built from the confirmed URL map by `scripts/build_pseo_links.py` into `data/pseo_links.json.gz` and cross-checked 1:1 against the dataset.
+The MCP responses are wired bidirectionally with the companion **학군** pSEO site (`https://hakgun.pages.dev`). As of 2026-12-25 (v2.1) the live site covers **12,501 complexes · 93 regions · 1,129 dong** (수도권 10,566 + 지방 11개 구 1,935: 부산 4·대구 2·대전 2·광주 남구·울산 남구·세종; 13,724 static pages). The link map bundled here was built 2026-12-25 for the 12,501-complex snapshot (13,724 pages: 12,501 complex + 93 region + 1,129 dong + 1 directory), and **관리비미터** (`https://apt-fee-meter.pages.dev`, 800 complex pages). All companion sites are free (0 KRW). The link map is built from the confirmed URL map by `scripts/build_pseo_links.py` into `data/pseo_links.json.gz` and cross-checked 1:1 against the dataset.
 
 | Field | Where | Value |
 |---|---|---|
@@ -242,8 +242,8 @@ Name matching ignores spaces, hyphens, dots, and parentheses, and treats `에스
     }
   ],
   "meta": {
-    "product": "kr-apt-school-mcp", "version": "1.1.0", "dataset_version": "1.8.0",
-    "data_as_of": "2026-12-20", "personal_data": "none",
+    "product": "kr-apt-school-mcp", "version": "1.2.0", "dataset_version": "1.9.4",
+    "data_as_of": "2026-12-23", "personal_data": "none",
     "attribution": ["국토교통부 실거래가 공개시스템 (MOLIT Real Transaction Public System)", "K-apt 공동주택관리정보시스템 / 국토교통부 공용관리비 정보", "..."],
     "disclaimer": "Reference index derived from public Korean data ... NOT evaluations, rankings, or guarantees ...",
     "licenses": {"osm_derived_fields": "ODbL 1.0 — © OpenStreetMap contributors (https://www.openstreetmap.org/copyright)", "public_data": "공공누리/공공데이터포털 조건 — 출처표시 (see data/sources.json)", "code": "MIT"}
@@ -316,7 +316,7 @@ Returns 111 candidates in 부평구 with 84㎡-converted price ≤ 5억, sorted 
     "transit": {"station": "동암", "station_dist_m": 752, "station_walk_min": 15, "lines_1_5km_cnt": 2, "stations_1_5km_cnt": 5},
     "scores": {"school": 58, "care": 51, "transit": 61, "life": 33, "housing": 88, "balance": 55, "profile": {"infant": 48, "elem": 46, "mid": 35, "high": 45, "plan": 55}}
   },
-  "meta": {"product": "kr-apt-school-mcp", "version": "1.1.0", "dataset_version": "1.8.0", "data_as_of": "2026-12-20", "personal_data": "none"}
+  "meta": {"product": "kr-apt-school-mcp", "version": "1.2.0", "dataset_version": "1.9.4", "data_as_of": "2026-12-23", "personal_data": "none"}
 }
 ```
 
@@ -362,7 +362,7 @@ Response (abridged; 1 of 2 results shown):
 - `order` is the 1-based position in this user-weighted sorted list (a sorting index, not a quality ranking); `score_breakdown` gives the arithmetic used.
 - Optional filters: `min_households`, `built_after`, `min_sale_count_3m` (liquidity); excluded counts are reported in `excluded.filtered_out`.
 - **Custom weights** (override `age_profile`): `"weights": {"school": 0.5, "transit": 0.3, "housing": 0.2}`. In GET query strings, pass `weights` as a JSON-encoded string.
-- Default `plan` profile filters reproduce the documented dataset v1.8.0 candidate counts: all 9,299 · Seoul ≤10억 571 · Gyeonggi ≤7억 2,397 · Incheon ≤5억 586 · Incheon 부평구 ≤5억 107 · Seoul all 3,065.
+- Default `plan` profile filters reproduce the dataset v1.9.4 candidate counts: all 11,669 · Seoul ≤10억 583 · Gyeonggi ≤7억 2,542 · Incheon ≤5억 586 · Incheon 부평구 ≤5억 107 · Seoul all 3,347.
 
 ### 5) MCP JSON-RPC example
 
@@ -423,7 +423,7 @@ Output: the same JSON envelope as the REST API, pushed to the run's default data
 ### Error envelope
 
 ```json
-{"ok": false, "error": {"code": "NOT_FOUND", "message": "No complex with id 'x'. Use search_complex to find an id."}, "meta": {"product": "kr-apt-school-mcp", "dataset_version": "1.8.0", "data_as_of": "2026-12-20"}}
+{"ok": false, "error": {"code": "NOT_FOUND", "message": "No complex with id 'x'. Use search_complex to find an id."}, "meta": {"product": "kr-apt-school-mcp", "dataset_version": "1.9.4", "data_as_of": "2026-12-23"}}
 ```
 
 Codes: `INVALID_ARGUMENT` (400), `NOT_FOUND` (404), `AMBIGUOUS_MATCH` (400, with `candidates`), `UNKNOWN_TOOL` (400, dispatcher only), `INVALID_JSON` (400), `INVALID_REQUEST` (400/413, body > 64 KB), `UNAUTHORIZED` (401), `FORBIDDEN_ORIGIN` (403, MCP endpoints), `RATE_LIMITED` (429), `TOO_MANY_SESSIONS` (503), `INTERNAL_ERROR` (500).
@@ -462,8 +462,8 @@ All scores are **0–100 percentiles** among complexes reporting each indicator 
 - **Missing values are `null`**, never estimated. Lease figures use new contracts only (renewals excluded). Sales exclude canceled/direct deals. `monthly_price_per_pyeong_series_10k_krw` covers 2026-01 through 2026-12 (oldest → newest; December 2026 is partial).
 - **Incheon HIRA amenity indicators are null**: `pediatric_clinic_dist_m`, `pediatric_clinic_1km`, and `pharmacy_1km` are null for Incheon complexes because source HIRA coverage for Incheon is incomplete in this snapshot (zero-count share 41% for pharmacies and 76% for pediatric clinics vs ~0.1% in Seoul). They are excluded from percentile distributions and from Incheon's `life` / `infant` scores (remaining weights renormalized); such records carry `data_quality.incheon_hira_amenities`.
 - **Field names**: `*_students_per_teacher` = students per teacher (lower is roomier). `mart_convenience_500m` = mart + convenience-store count within 500 m; `pediatric_clinic_1km` and `pharmacy_1km` are HIRA counts; `park_dist_m`, `library_dist_m`, `bigmart_dist_m`, `station_*`, `lines_1_5km_cnt`, `stations_1_5km_cnt` are OSM-derived (ODbL 1.0).
-- **Regions**: Incheon uses 10 districts (9 districts + Ganghwa·Ongjin consolidated), Gyeonggi 47, Seoul 25 = 82.
-- **Public-data as-of dates** vary by source: K-apt 2026-12, MOLIT 2026-12-20, schoolinfo/education offices 2026-04-01, school location 2026-10-01, academies 2026-09-30, HIRA 2026-09-30, MOIS 2026-11, OSM 2026-12. See `/v1/sources` or `data/sources.json`.
+- **Regions**: 93 city/district regions — Seoul 25, Gyeonggi 47, Incheon 10 (9 districts + Ganghwa·Ongjin consolidated), Busan 4 (Haeundae·Dongnae·Suyeong·Yeonje), Daegu 2 (Suseong·Dalseo), Daejeon 2 (Seo·Yuseong), Gwangju Nam-gu, Ulsan Nam-gu, Sejong. Data as of 2026-12-18 (metro), 2026-12-22 (Haeundae·Suseong·Seo), 2026-12-23 (the other 8 local districts). Ulsan Nam-gu and Sejong have no urban railway, so transit indicators are null there. `school.general_high_gender` (boys/girls/co-ed) is derived from the schoolinfo school list and omitted where the school name is ambiguous.
+- **Public-data as-of dates** vary by source: K-apt 2026-12, MOLIT 2026-12-18 (metro) / 2026-12-22 / 2026-12-23 (local districts), schoolinfo/education offices 2026-04-01, school location 2026-10-01, academies 2026-09-30, HIRA 2026-09-30, MOIS 2026-11, OSM 2026-12. See `/v1/sources` or `data/sources.json`.
 - **Enum values**: several categorical fields keep their original Korean values (`개별난방`, `혼합식`, `없음`, `과밀(28명+)`, `남학교`, `일반`, ...). `/v1/meta` → `enum_dictionary` provides the English meaning of each value.
 
 ---
@@ -530,7 +530,7 @@ RapidAPI takes a **25% marketplace fee** (since 2025-11-15), pays out via PayPal
 - Import `openapi.yaml` in RapidAPI Studio and set the base URL to a dedicated small instance (or Apify Server Actor host). For a standalone instance, start it with `KR_APT_MCP_RAPIDAPI_PROXY_SECRET=<secret from RapidAPI Provider Hub>`; only requests carrying the matching `X-RapidAPI-Proxy-Secret` header (injected by RapidAPI) are accepted, so the marketplace quota cannot be bypassed by sending a fake `x-rapidapi-key`.
 - **Hosting tip**: serving RapidAPI traffic from a small fixed-cost instance (instead of a Server Actor that bills platform compute in the developer's account) keeps platform cost predictable.
 - Terms: add a "no bulk extraction/resale" clause to the RapidAPI plan terms (with the ODbL 1.0 carve-out for OSM-derived data).
-- Recommended per-user daily cap for RapidAPI traffic: set `KR_APT_MCP_RAPIDAPI_DAILY_PER_USER` (e.g. Pro 60 / Ultra 200 / Mega 400 requests per UTC day) so a tier cannot be used to enumerate the whole 9,737-complex dataset in one session; the cap is keyed by the `X-RapidAPI-User` header injected by RapidAPI.
+- Recommended per-user daily cap for RapidAPI traffic: set `KR_APT_MCP_RAPIDAPI_DAILY_PER_USER` (e.g. Pro 60 / Ultra 200 / Mega 400 requests per UTC day) so a tier cannot be used to enumerate the whole 12,501-complex dataset in one session; the cap is keyed by the `X-RapidAPI-User` header injected by RapidAPI.
 
 ### Enabling paid pricing
 
@@ -559,7 +559,7 @@ RapidAPI takes a **25% marketplace fee** (since 2025-11-15), pays out via PayPal
 - **GitLab mirror (public)**: <https://gitlab.com/cranbeldor1/kr-apt-school-mcp> — mirrors the same `main` branch (GitHub OAuth account `cranbeldor`).
 - **Live remote MCP / REST endpoint**: <https://kr-apt-school-mcp.onrender.com/mcp> (Render free Docker web service, Singapore; health check `/healthz`). Verified: `GET /healthz` → 200, `POST /mcp` `server/discover` → 200 (MCP 2026-07-28), legacy `initialize` → 200, `tools/list` → 4 tools, `tools/call search_complex` → 200.
 - **`server.json`** carries the live URL; `python scripts/preflight_registry.py --strict` → 0 FAIL, 0 WARN; `python scripts/test_api.py` → 185/185.
-- **Official MCP Registry** (`io.github.cranbeldor/kr-apt-school-mcp`, version 1.1.0, status **active**, published 2026-12-21T09:44:20Z): published from this repository through the GitHub Actions OIDC workflow `.github/workflows/publish-mcp-registry.yml` (`mcp-publisher login github-oidc` → `mcp-publisher publish`). No stored secrets or account tokens are used. Check the entry: <https://registry.modelcontextprotocol.io/v0/servers?search=kr-apt-school-mcp>.
+- **Official MCP Registry** (`io.github.cranbeldor/kr-apt-school-mcp`, version 1.1.0, status **active**, published 2026-12-21T09:44:20Z — latest package 1.2.0 (dataset v1.9.4) awaiting registry re-publish): published from this repository through the GitHub Actions OIDC workflow `.github/workflows/publish-mcp-registry.yml` (`mcp-publisher login github-oidc` → `mcp-publisher publish`). No stored secrets or account tokens are used. Check the entry: <https://registry.modelcontextprotocol.io/v0/servers?search=kr-apt-school-mcp>.
 - **Glama**: approved and listed on 2026-12-21 — <https://glama.ai/mcp/servers/cranbeldor/kr-apt-school-mcp> (author verified, Docker build test passed, release 1.1.0 published, TDQS 4.0/5, Discovery score 100%). Listed in Glama search: <https://glama.ai/mcp/servers?query=kr-apt-school-mcp>. `glama.json` (`maintainers: ["cranbeldor"]`) is in the repository for the ownership claim. The Official MCP Registry entry is also synced as a Glama connector (<https://glama.ai/mcp/connectors/io.github.cranbeldor/kr-apt-school-mcp>).
 - **Other free MCP directories (zero-cost listings)**: Does It MCP — live report at <https://doesitmcp.com/yesitdoes/cranbeldor-kr-apt-school-mcp>; MCPCollection — <https://mcpcollection.com/server/kr-apt-school-mcp> (pending review); mcpservers.org (free plan, review within 2 weeks); mcp.directory (review within 24 h); Few Servers (claim sent); MCP Pub (editorial queue). Paid-only or closed: mcp.so ($69+), MCP Market ($29), mcpserverspot.com (paid), PulseMCP (submissions paused, imports the Official Registry), Smithery (shut down 2026-10-31).
 - **CI / maintenance**: GitHub Actions `CI` workflow (`.github/workflows/ci.yml`) runs `scripts/preflight_registry.py --strict` and the 185-check `scripts/test_api.py` suite on Python 3.10 and 3.12 for every push; Dependabot watches GitHub Actions and pip manifests.
@@ -677,11 +677,11 @@ kr-apt-school-mcp/
 │   ├── charging.py              # optional Apify Pay-Per-Event charging helper
 │   └── cli.py                   # CLI commands
 ├── data/
-│   ├── index.json.gz            # 9,737 summary records + scores (~2.1 MB)
+│   ├── index.json.gz            # 12,501 summary records + scores (~2.8 MB)
 │   ├── details.json.gz          # full nested metrics per complex (~5.3 MB)
 │   ├── meta.json                # metadata, coverage, score definitions, field & enum dictionaries
 │   ├── sources.json             # source & license registry
-│   └── regions.json             # 82 regions
+│   └── regions.json             # 93 regions
 ├── odbl/                        # ODbL 1.0 offer: OSM-derived fields + license notice
 ├── examples/                    # real input/output JSON examples generated from the snapshot
 ├── scripts/
@@ -701,7 +701,7 @@ kr-apt-school-mcp/
 
 `python scripts/test_api.py` runs 185 checks in ~16 s and writes `tests/test_results.json` (the `benchmark_ms` block holds query timings; `details_load_ms` is the lazy detail-load time):
 
-- Dataset integrity: 9,737 complexes, 82 regions, v1.8.0/2026-12-20, attribution list, PII scan, scoring parity with documented dataset counts.
+- Dataset integrity: 12,501 complexes, 93 regions, v1.9.4/2026-12-23, attribution list, PII scan, scoring parity with documented dataset counts.
 - Real tool queries (name search with pagination, region+budget sort, metrics by id and K-apt code, budget sort with school weight, filters, custom weights, regions) + 6 snapshot parity checks.
 - Validation/error cases: `INVALID_ARGUMENT`, `NOT_FOUND`, `AMBIGUOUS_MATCH`, `UNKNOWN_TOOL`, limit caps.
 - Warm latency: search mean ~0.7–1.1 ms (max ~2.2 ms), recommend mean ~0.8–1.5 ms (max ~2.9 ms), metrics mean ~0.02–0.03 ms — far below 50 ms.
@@ -720,7 +720,7 @@ Use the contact / Issues link on the marketplace listing (Apify Store or RapidAP
 
 ## Known limitations
 
-- Snapshot-based: data is only as fresh as 2026-12-20; there is no live crawler. Refresh by rebuilding the data pack and releasing a new `dataset_version`.
+- Snapshot-based: data is only as fresh as 2026-12-23; there is no live crawler. Refresh by rebuilding the data pack and releasing a new `dataset_version`.
 - Prices reflect MOLIT-reported transactions only (no asking prices or private indices); rental-only, newly built, or thinly traded complexes may return `null`.
 - Middle/high schools are nearest-by-coordinate, not attendance-zone assignments; advancement-rate denominators differ by province as noted above.
 - Academy counts include some adult-oriented language/computer/arts academies (classified by commercial district category); yoga/pilates/driving/exam-prep academies are excluded.
@@ -733,14 +733,14 @@ Use the contact / Issues link on the marketplace listing (Apify Store or RapidAP
 
 ### 개요
 
-**kr-apt-school-mcp**는 수도권(서울·경기·인천) 아파트 단지 **9,737곳(82개 지역)**의 공공데이터 정제 스냅샷(2026-12-20, v1.8.0)을 AI 에이전트와 개발자에게 AI 친화적 JSON으로 제공하는 **MCP 서버 겸 REST API**입니다. 자매 사이트 **`학군`**(<https://hakgun.pages.dev>)은 2026-12-23 기준 **10,396단지 · 85개 지역**(수도권 + 부산 해운대구 204 · 대구 수성구 273 · 대전 서구 182, 974개 동)을 제공하며, 이 MCP 패키지의 내장 스냅샷은 수도권 9,737단지·82개 지역 기준입니다. 외부 API 키나 실시간 공공 API 호출 없이 로컬 정제 JSON으로 즉시 응답합니다(브라우저·프록시 왕복 제외, 프로세스 내 웜 응답 약 1ms, 목표 서버 응답 < 50ms). 데이터 갱신은 버전이 붙은 스냅샷 단위이며 SLA는 없습니다. 현재 버전은 `GET /health` 또는 `GET /v1/meta`의 `dataset_version`·`data_as_of`에서 확인할 수 있습니다.
+**kr-apt-school-mcp**는 수도권(서울·경기·인천) 아파트 단지 **12,501곳(93개 지역)**의 공공데이터 정제 스냅샷(2026-12-23, v1.9.4)을 AI 에이전트와 개발자에게 AI 친화적 JSON으로 제공하는 **MCP 서버 겸 REST API**입니다. 자매 사이트 **`학군`**(<https://hakgun.pages.dev>)은 2026-12-25 v2.1 기준 **12,501단지 · 93개 지역**(수도권 10,566 + 지방 11개 구 1,935: 부산 4·대구 2·대전 2·광주 남구·울산 남구·세종, 1,129개 동)을 제공하며, 이 MCP 패키지의 내장 스냅샷도 같은 12,501단지·93개 지역(2026-12-23, v1.9.4) 기준입니다. 외부 API 키나 실시간 공공 API 호출 없이 로컬 정제 JSON으로 즉시 응답합니다(브라우저·프록시 왕복 제외, 프로세스 내 웜 응답 약 1ms, 목표 서버 응답 < 50ms). 데이터 갱신은 버전이 붙은 스냅샷 단위이며 SLA는 없습니다. 현재 버전은 `GET /health` 또는 `GET /v1/meta`의 `dataset_version`·`data_as_of`에서 확인할 수 있습니다.
 
 ### 제공 툴
 
 1. **`search_complex`** — 단지명(`q`, 띄어쓰기·하이픈·괄호 무시, 에스클래스=S클래스), 시·도(`sido`), 시·군·구(`region`), 예산(`budget_max_eok`/`budget_min_eok`, 84㎡ 환산 억원), 공용관리비(`max_maint_fee_84`), 세대수(`min_households`), 준공연도(`built_after`), 역 도보(`max_station_walk_min`), 학군·균형 점수(`min_school_score`, `min_balance_score`)로 검색. 카드만 반환하며 `limit` 1~25(기본 20)·`offset` 0~250 페이지네이션. 각 카드에 `학군` pSEO 딥링크(`url`·`region_url`·`dong_url`·`fee_meter_url`)가 포함됩니다.
 2. **`get_complex_metrics`** — 단지 1곳의 전체 지표 조회(`id`/`kapt_code`/정확한 `name`): 국토부 매매·전세·월세·분양권 실거래, K-apt 공용관리비(84㎡ 부과면적 기준)·장기수선충당금·주차, 배정 초등학교·최근접 중/고교·진학 지표, 학원(500m/1km/3km), 어린이집·유치원, 지하철, 생활편의, 인구, 백분위 점수. 월별 평당 실거래 시계열은 2026-01~2026-12(12개월, 월 라벨 포함)입니다.
 3. **`recommend_by_budget`** — 예산·지역 안에서 아이 나이 프로필(`infant`/`elem`/`mid`/`high`/`plan`)과 `school_weight`(0~1) 또는 사용자 정의 축 `weights`로 단지를 정렬하는 참고 도구. `limit` 1~20(기본 10)·`offset` 0~100, `min_households`·`built_after`·`min_sale_count_3m` 필터 지원. 응답의 각 항목은 `order`(정렬 순번)와 `score_breakdown`(점수 산출 내역), 제외 수(`coord_approx`, `no_price`, `over_budget`, `filtered_out`, `insufficient_data`)를 포함합니다. **우열 평가나 추천 보증이 아닌 사용자 가중치 기반 상대 백분위 정렬입니다.**
-4. **`list_regions`** — 82개 지역 ID·라벨·시도·단지 수 목록(무료). 각 행에 `학군` 지역 페이지 `url`과 `dong_count`를 포함합니다.
+4. **`list_regions`** — 93개 지역 ID·라벨·시도·단지 수 목록(무료). 각 행에 `학군` 지역 페이지 `url`과 `dong_count`를 포함합니다.
 
 **반환 링크(학군 ↔ MCP 양방향 연동)**: 모든 단지 항목에는 `url`(`https://hakgun.pages.dev/apt/{complex_id}/`), `region_url`(`https://hakgun.pages.dev/region/{region_slug}/`), `dong_url`(`https://hakgun.pages.dev/region/{region_slug}/{dong_slug}/`, 동 없는 분양·공공분양 205곳은 생략), 관리비미터 페이지가 있는 800곳에는 `fee_meter_url`(`https://apt-fee-meter.pages.dev/complex/{kapt_code}/`)이 붙습니다. 모든 응답 최상위 `links`에는 메인 마법사(`https://hakgun.pages.dev/#recommendHero`), 관리비미터(`https://apt-fee-meter.pages.dev/`), 리틀리(`https://litt.ly/cranbeldor`) CTA가 들어 있습니다(모두 무료). 링크 맵은 `scripts/build_pseo_links.py`가 확정 URL 매핑으로부터 `data/pseo_links.json.gz`로 생성하며 데이터셋과 1:1 대조합니다.
 
@@ -775,7 +775,7 @@ curl -s "http://localhost:8787/v1/recommend_by_budget?sido=인천광역시&regio
 - **`price_84m2_eok`는 전용 84㎡ 실제 거래가가 아니라** 전용면적 3.3㎡당 최근 3개월 중위 실거래가(만원) × 84 ÷ 3.3058 ÷ 10,000으로 환산한 참고가입니다.
 - **공용관리비 84㎡는 부과면적 기준**이며 개별사용료(전기·수도·난방)와 장기수선충당금이 빠진 공용관리비입니다(전용 84㎡ 관리비와 다름).
 - 초등학교는 통학구역 **배정교**, 중·고교는 좌표상 **최근접 학교(배정 아님)** 입니다. `general_high_univ4y_rate`는 대학 진학자 중 4년제 비중(재수·취업·미진학은 분모 제외)이고, `mid_special_private_rate`는 시·도별 분모가 다릅니다(서울·인천=졸업자 대비, 경기=진학자계 대비). `*_students_per_teacher`는 교원 1인당 학생 수(낮을수록 여유)입니다.
-- 백분위 점수는 9,737개 단지 내 **상대 위치 참고 지표**이며 단지·학교·지역의 우열 평가나 추천 보증이 아닙니다. 투자·주거 결정은 원천 자료로 직접 확인하세요.
+- 백분위 점수는 12,501개 단지 내 **상대 위치 참고 지표**이며 단지·학교·지역의 우열 평가나 추천 보증이 아닙니다. 투자·주거 결정은 원천 자료로 직접 확인하세요.
 - 인천 복합단지의 HIRA 소아청소년과·약국 지표(`pediatric_clinic_dist_m`, `pediatric_clinic_1km`, `pharmacy_1km`)는 원천 HIRA 인천 커버리지가 불완전해 이 스냅샷에서 null로 처리했습니다(서울 0건률 0.1% 대비 인천 약국 41%·소아과 76%). 인천의 `life`·`infant` 점수에서는 해당 가중치를 빼고 나머지로 재계산하며, 해당 단지 응답에 `data_quality.incheon_hira_amenities` 안내가 포함됩니다.
 - 응답의 일부 범주형 값은 원문 한국어(예: `개별난방`, `혼합식`, `과밀(28명+)`, `남학교`)이며 `/v1/meta`의 `enum_dictionary`에서 영문 의미를 확인할 수 있습니다.
 
@@ -789,8 +789,8 @@ curl -s "http://localhost:8787/v1/recommend_by_budget?sido=인천광역시&regio
 6. **보안·가드**: 전부 읽기 전용, 엄격한 입력 스키마 검증, 정제된 오류 메시지(스택 트레이스 비노출), 기본 레이트리밋 120회/분·읽기 타임아웃 15초·동시연결 64·본문 64KB 상한이 켜져 있습니다.
 7. 상업 게시 전 각 공공데이터 원천의 이용허락범위(출처표시·재배포 조건)와 OSM ODbL 표시를 최종 확인하고 증빙을 보관합니다.
 8. **GitLab 공개 미러**: <https://gitlab.com/cranbeldor1/kr-apt-school-mcp> — GitHub `main`과 같은 소스(README의 `학군`·`관리비미터`·`계산해봄`·`리틀리` 링크 포함).
-9. **학군 pSEO ↔ MCP 딥링크**: `학군` pSEO 10,752쪽(2026-12-21 빌드)과 MCP 응답을 양방향 연결했습니다. 응답의 각 단지 카드·상세 객체에 `url`·`region_url`·`dong_url`·`fee_meter_url`, 최상위에 `links`(추천 마법사·관리비미터·리틀리)가 포함되며, `학군` pSEO 페이지는 관리비미터·리틀리로 이어집니다.
+9. **학군 pSEO ↔ MCP 딥링크**: `학군` pSEO 13,724쪽(2026-12-25 v2.1 빌드)과 MCP 응답을 양방향 연결했습니다. 응답의 각 단지 카드·상세 객체에 `url`·`region_url`·`dong_url`·`fee_meter_url`, 최상위에 `links`(추천 마법사·관리비미터·리틀리)가 포함되며, `학군` pSEO 페이지는 관리비미터·리틀리로 이어집니다.
 
 ---
 
-*Snapshot v1.8.0 · API v1.1.0 · Built 2026-12-20. Reference data only — not an appraisal, ranking, or investment advice.*
+*Snapshot v1.9.4 · API v1.2.0 · Built 2026-12-23. Reference data only — not an appraisal, ranking, or investment advice.*

@@ -1,6 +1,6 @@
 {
   "title": "kr-apt-school-mcp input",
-  "description": "Choose a tool and its arguments. Dataset: 9,737 apartment complexes in Seoul, Gyeonggi, and Incheon (South Korea), snapshot 2026-12-20 (v1.8.0).",
+  "description": "Choose a tool and its arguments. Dataset: 12,501 apartment complexes in 93 city/district regions of South Korea (Seoul, Gyeonggi, Incheon, Busan, Daegu, Daejeon, Gwangju, Ulsan, Sejong), snapshot 2026-12-23 (v1.9.4).",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
@@ -8,7 +8,7 @@
       "title": "Tool",
       "type": "string",
       "editor": "select",
-      "description": "Which tool to run. search_complex = search by name/region/budget/filters; get_complex_metrics = full metrics for one complex; recommend_by_budget = sort complexes by budget, age profile and school weight; list_regions = list the 82 covered city/district regions.",
+      "description": "Which tool to run. search_complex = search by name/region/budget/filters; get_complex_metrics = full metrics for one complex; recommend_by_budget = sort complexes by budget, age profile and school weight; list_regions = list the 93 covered city/district regions.",
       "default": "search_complex",
       "enum": [
         "search_complex",
@@ -30,24 +30,38 @@
       "description": "search_complex: apartment name keyword, e.g. 중흥, 래미안, 힐스테이트. Spaces, hyphens, dots and parentheses are ignored; 에스클래스 and S클래스 match each other. Max 100 characters.",
       "example": "중흥",
       "sectionCaption": "search_complex — search complexes",
-      "sectionDescription": "Search 9,737 complexes. Budget is the 84m2-converted reference price = exclusive-area median resale price per 3.3m2 (10,000 KRW) × 84 ÷ 3.3058 ÷ 10,000 (억원); not an actual 84m2 transaction."
+      "sectionDescription": "Search 12,501 complexes. Budget is the 84m2-converted reference price = exclusive-area median resale price per 3.3m2 (10,000 KRW) × 84 ÷ 3.3058 ÷ 10,000 (억원); not an actual 84m2 transaction."
     },
     "sido": {
       "title": "Province",
       "type": "string",
       "editor": "select",
-      "description": "Province filter: 서울특별시, 경기도, or 인천광역시. Leave empty for all three (aliases 서울/경기/인천 also accepted by the API).",
+      "description": "Province filter: 서울특별시, 경기도, 인천광역시, 부산광역시, 대구광역시, 대전광역시, 전남광주통합특별시, 울산광역시, 세종특별자치시, or 수도권 (Seoul+Gyeonggi+Incheon). Leave empty for all regions (short aliases 서울/경기/인천/부산/대구/대전/광주/울산/세종 also accepted by the API).",
       "enum": [
         "",
         "서울특별시",
         "경기도",
-        "인천광역시"
+        "인천광역시",
+        "부산광역시",
+        "대구광역시",
+        "대전광역시",
+        "전남광주통합특별시",
+        "울산광역시",
+        "세종특별자치시",
+        "수도권"
       ],
       "enumTitles": [
-        "All (Seoul + Gyeonggi + Incheon)",
+        "All (93 regions)",
         "서울특별시 (Seoul)",
         "경기도 (Gyeonggi)",
-        "인천광역시 (Incheon)"
+        "인천광역시 (Incheon)",
+        "부산광역시 (Busan)",
+        "대구광역시 (Daegu)",
+        "대전광역시 (Daejeon)",
+        "전남광주통합특별시 (Gwangju)",
+        "울산광역시 (Ulsan)",
+        "세종특별자치시 (Sejong)",
+        "수도권 (Seoul+Gyeonggi+Incheon)"
       ],
       "default": ""
     },
@@ -55,7 +69,7 @@
       "title": "City / district (region id or label)",
       "type": "string",
       "editor": "textfield",
-      "description": "Region id or Korean label, e.g. bp or 부평구, g41111 or 수원시 장안구. Run list_regions for all 82 ids.",
+      "description": "Region id or Korean label, e.g. bp or 부평구, g41111 or 수원시 장안구. Run list_regions for all 93 ids.",
       "example": "bp"
     },
     "budget_max_eok": {

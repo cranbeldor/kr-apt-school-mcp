@@ -17,10 +17,10 @@ Output:
 Nothing in work/school_district_site is modified.
 
 Scoring (percentile 0..100, higher = relatively more of that public indicator):
-  * 5 axis scores replicate the public site's v1.8.0 radar logic
+  * 5 axis scores replicate the public site's 5-axis radar logic (same as site v2.1)
       school(학군·학원), care(보육), transit(교통), life(생활), housing(주거)
   * balance = round(0.6 * harmonic_mean(5 axes) + 0.4 * arithmetic_mean(5 axes))
-  * age-profile weighted percentile scores replicate the v1.8.0 recommendation wizard.
+  * age-profile weighted percentile scores replicate the site recommendation wizard.
 These are transparent *relative percentile indices*, not school/community quality ratings.
 """
 from __future__ import annotations
@@ -51,7 +51,7 @@ AXES = [
     ("housing", "주거", [("hh", 0.50, False), ("yr", 0.30, False), ("pp", 0.20, False)]),
 ]
 
-# Age profiles from school_district_site/app.js (WIZ_AGES, v1.8.0)
+# Age profiles from school_district_site/app.js (WIZ_AGES)
 PROFILES = {
     "infant": {
         "label_ko": "미취학·영유아",
@@ -210,7 +210,7 @@ SOURCE_REGISTRY = [
         "used_for": "최근 1년 매매·전월세·분양권 전매 실거래. 매매 3개월 중위(2026-10~12)·3.3㎡당 실거래가·전세가율·전월세 보증금/월세",
         "license": "공공데이터포털 공개 데이터 — 출처표시.",
         "url": "https://rt.molit.go.kr/",
-        "as_of": "2026-12-20",
+        "as_of": "2026-12-18 (metro) / 2026-12-22 (3 local districts) / 2026-12-23 (8 local districts)",
     },
     {
         "id": "applyhome",
@@ -311,7 +311,7 @@ SOURCE_REGISTRY = [
         "used_for": "5축 백분위 점수, 나이별 가중 점수, 84㎡ 환산 참고가, 전세가율",
         "license": "파생 지표는 원천별 라이선스(공공데이터 출처표시 / OSM ODbL 1.0)를 승계합니다.",
         "url": "https://cranbeldor.github.io/kr-apt-school-mcp/ATTRIBUTION.md",
-        "as_of": "2026-12-20",
+        "as_of": "2026-12-23",
     },
 ]
 
@@ -579,7 +579,7 @@ def main():
     print("summary items:", len(summary_items), " missing detail:", len(missing_details))
     assert not missing_details, missing_details[:10]
 
-    # ---- validation counts against site v1.8.0 documented figures ----
+    # ---- validation counts against site v2.1 figures ----
     def b84_budget_ok(c, budget):
         rtp = num(c.get("rtp"))
         if not rtp or rtp <= 0:
@@ -593,7 +593,7 @@ def main():
     chk_ic5 = sum(1 for s in summary_items if not s["coord_approx"] and s["sido"] == "인천광역시" and s["scores"]["balance"] is not None and (s["price"]["price_84m2_eok"] is not None and s["price"]["price_84m2_eok"] <= 5 + 1e-9))
     chk_bp5 = sum(1 for s in summary_items if not s["coord_approx"] and s["region_id"] == "bp" and s["scores"]["balance"] is not None and (s["price"]["price_84m2_eok"] is not None and s["price"]["price_84m2_eok"] <= 5 + 1e-9))
     chk_seoul_all = sum(1 for s in summary_items if not s["coord_approx"] and s["sido"] == "서울특별시" and s["scores"]["balance"] is not None)
-    print("SCORE CHECK (site v1.8.0 expected: total5ax=9299, seoul10=571, gg7=2397, ic5=586, bp5=107, seoulAll=3065)")
+    print("SCORE CHECK (previous v1.8.0: total5ax=9299, seoul10=571, gg7=2397, ic5=586, bp5=107, seoulAll=3065; site v2.1 live TOP default = 11,669)")
     print("            ", dict(total5ax=chk_total_5ax, seoul10=chk_seoul10, gg7=chk_gg7, ic5=chk_ic5, bp5=chk_bp5, seoul_all=chk_seoul_all))
 
     # ---- coverage stats ----
@@ -620,12 +620,15 @@ def main():
     # ---- write output ----
     os.makedirs(OUT_DIR, exist_ok=True)
     built_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    dataset_version = metrics_schema.get("version") or "1.9.4"
+    data_as_of = metrics_schema.get("updated_at") or "2026-12-23"
+    n_total = len(summary_items)
     meta = {
         "product": "kr-apt-school-mcp",
-        "dataset_version": "1.8.0",
+        "dataset_version": dataset_version,
         "schema_version": "1.0.0",
         "built_at": built_at,
-        "data_as_of": "2026-12-20",
+        "data_as_of": data_as_of,
         "price_window": "2026-10 ~ 2026-12 (3-month median resale price; lease: new contracts after 2026-09)",
         "coverage": coverage,
         "regions_count": len(regions),
@@ -633,7 +636,7 @@ def main():
         "metrics_schema_updated_at": metrics_schema.get("updated_at"),
         "disclaimer": (
             "Reference index derived from public Korean data (MOLIT real transactions, K-apt, schoolinfo, education offices, HIRA, MOIS, "
-            "and OpenStreetMap ODbL 1.0). Percentile scores are relative positions among the 9,737 monitored complexes and are NOT "
+            f"and OpenStreetMap ODbL 1.0). Percentile scores are relative positions among the {n_total:,} monitored complexes and are NOT "
             "evaluations, rankings, or guarantees of any apartment, school, or neighborhood. No personal data is included. Values are "
             "not appraisals; verify with the original sources before any financial or housing decision."
         ),
@@ -653,7 +656,9 @@ def main():
         ],
         "data_quality_notes": {
             "incheon_hira_amenities": "Pediatric-clinic and pharmacy indicators (pediatric_clinic_dist_m, pediatric_clinic_1km, pharmacy_1km) are null for Incheon complexes in this snapshot because source HIRA coverage for Incheon is incomplete; they are excluded from percentile distributions and from the life/infant scores for Incheon (remaining weights renormalized).",
-            "coord_approx": "228 complexes have district-level approximate coordinates (coord_approx=true) and are excluded from recommend_by_budget.",
+            "coord_approx": f"{coverage['coord_approx']} complexes have district-level approximate coordinates (coord_approx=true) and are excluded from recommend_by_budget.",
+            "coverage_tiers": "Snapshot covers 12,501 complexes in 93 city/district regions: Seoul 25, Gyeonggi 47, Incheon 10 (metro, data as of 2026-12-18), Busan 4 (Haeundae/Dongnae/Suyeong/Yeonje), Daegu 2 (Suseong/Dalseo), Daejeon 2 (Seo/Yuseong) (data as of 2026-12-22 for Haeundae/Suseong/Seo, 2026-12-23 for the other 8 districts), Gwangju Nam-gu, Ulsan Nam-gu and Sejong (2026-12-23). Ulsan Nam-gu and Sejong have no urban railway, so transit-axis indicators are null there.",
+            "general_high_gender": "school.general_high_gender (boys/girls/co-ed) is derived from the schoolinfo school list for the nearest general high school; omitted where the school name is ambiguous across regions.",
         },
         "licenses": {
             "osm_derived_fields": "ODbL 1.0 — © OpenStreetMap contributors (https://www.openstreetmap.org/copyright) · ODbL 1.0 offer: https://cranbeldor.github.io/kr-apt-school-mcp/odbl/osm_derived_fields.json.gz",
@@ -661,7 +666,7 @@ def main():
             "code": "MIT",
         },
         "score_definition": {
-            "percentile": "Percentile 0..100 among all 9,737 complexes that have the indicator (higher = relatively larger/closer in the direction noted; (inv) = lower value is better).",
+            "percentile": f"Percentile 0..100 among all {n_total:,} complexes that have the indicator (higher = relatively larger/closer in the direction noted; (inv) = lower value is better).",
             "axes": {
                 "school": "0.35×elem_dist_m(inv) + 0.25×mid_dist_m(inv) + 0.15×high_dist_m(inv) + 0.25×academy_3km",
                 "care": "0.45×daycare_1km + 0.35×kinder_1km + 0.20×kinder_nearest_m(inv)",
@@ -679,7 +684,7 @@ def main():
         },
         "field_dictionary": FIELD_DICTIONARY,
         "enum_dictionary": ENUM_DICTIONARY,
-        "refresh_policy": "Versioned static snapshot. This release is dataset v1.8.0 with data_as_of 2026-12-20. Refresh cadence is not an SLA; check /health and /v1/meta data_as_of/dataset_version for the current snapshot.",
+        "refresh_policy": f"Versioned static snapshot. This release is dataset v{dataset_version} with data_as_of {data_as_of}. Refresh cadence is not an SLA; check /health and /v1/meta data_as_of/dataset_version for the current snapshot.",
         "no_bulk_extraction_note": "The API is for interactive/agent queries. Systematic bulk extraction or redistribution of the non-OSM parts of the dataset requires a separate written license. OpenStreetMap-derived data is available under the ODbL 1.0 share-alike terms (see ATTRIBUTION.md and /v1/sources), and this note does not restrict rights granted by the ODbL.",
     }
 

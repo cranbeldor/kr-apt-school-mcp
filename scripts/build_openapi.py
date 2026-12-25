@@ -16,7 +16,7 @@ PYEONG_NOTE = (
     "84m2-converted reference price in 억원 = price_per_pyeong_10k_krw (exclusive-area median resale price per 3.3m2, "
     "in 10,000 KRW) × 84 ÷ 3.3058 ÷ 10,000. It is a pyeong-based conversion, NOT an actual 84m2 transaction."
 )
-SIDO_ENUM = ["서울특별시", "경기도", "인천광역시", "서울", "경기", "인천", "all"]
+SIDO_ENUM = ["서울특별시", "경기도", "인천광역시", "부산광역시", "대구광역시", "대전광역시", "전남광주통합특별시", "울산광역시", "세종특별자치시", "수도권", "서울", "경기", "인천", "부산", "대구", "대전", "광주", "울산", "세종", "all"]
 SORT_ENUM = ["relevance", "balance", "school", "care", "transit", "life", "housing", "price_asc", "price_desc",
              "households", "built_year", "maint_fee_asc", "academy_3km", "station_walk"]
 PROFILE_ENUM = ["infant", "elem", "mid", "high", "plan"]
@@ -41,6 +41,13 @@ def main():
     c = ex_metrics["complex"]
     e1 = ex_search["results"][0]
     r1 = ex_reco["results"][0]
+
+    N_TOTAL = ds.meta["coverage"]["complexes_total"]
+    N_REGIONS = ds.meta["regions_count"]
+    DS_VER = ds.meta["dataset_version"]
+    AS_OF = ds.meta["data_as_of"]
+    PS = (ds.pseo or {}).get("counts", {})
+    N_DONG = PS.get("dongs", 0)
 
     def ref(name):
         return {"$ref": f"#/components/schemas/{name}"}
@@ -68,7 +75,7 @@ def main():
 
     params = {
         "q": {"name": "q", "in": "query", "description": "Apartment complex name keyword in Korean (spaces/hyphens/dots/parentheses ignored; 에스클래스 = S클래스).", "schema": {"type": "string", "maxLength": 100}, "example": "중흥"},
-        "sido": {"name": "sido", "in": "query", "description": "Province filter (omit for all three). Aliases 서울/경기/인천 accepted.", "schema": {"type": "string", "enum": SIDO_ENUM}, "example": "인천광역시"},
+        "sido": {"name": "sido", "in": "query", "description": "Province filter (omit or all for every region; 수도권 = Seoul/Gyeonggi/Incheon). Short aliases 서울/경기/인천/부산/대구/대전/광주/울산/세종 accepted.", "schema": {"type": "string", "enum": SIDO_ENUM}, "example": "인천광역시"},
         "region": {"name": "region", "in": "query", "description": "City/district filter: region id (bp, g41111, ...) or Korean label (부평구, 수원시 장안구). See /v1/regions.", "schema": {"type": "string"}, "example": "bp"},
         "budget_max_eok": {"name": "budget_max_eok", "in": "query", "description": "Maximum " + PYEONG_NOTE, "schema": {"type": "number", "minimum": 0}, "example": 5},
         "budget_min_eok": {"name": "budget_min_eok", "in": "query", "description": "Minimum 84m2-converted reference price in 억원.", "schema": {"type": "number", "minimum": 0}, "example": 3},
@@ -96,7 +103,7 @@ def main():
     # ---------------- schema definitions ----------------
     scores = {
         "type": "object",
-        "description": "Percentile reference scores (0-100, null when data coverage rule fails). Higher = relatively more of that public indicator in the stated direction. Relative positions among the 9,737 monitored complexes — NOT quality ratings, school rankings, or appraisals.",
+        "description": f"Percentile reference scores (0-100, null when data coverage rule fails). Higher = relatively more of that public indicator in the stated direction. Relative positions among the {N_TOTAL:,} monitored complexes — NOT quality ratings, school rankings, or appraisals.",
         "properties": {
             "school": {"type": "integer", "nullable": True, "minimum": 0, "maximum": 100, "description": "0.35×elem_dist_m(inv) + 0.25×mid_dist_m(inv) + 0.15×high_dist_m(inv) + 0.25×academy_3km"},
             "care": {"type": "integer", "nullable": True, "minimum": 0, "maximum": 100, "description": "0.45×daycare_1km + 0.35×kinder_1km + 0.20×kinder_nearest_m(inv)"},
@@ -354,8 +361,8 @@ def main():
         "properties": {
             "product": {"type": "string", "example": "kr-apt-school-mcp"},
             "version": {"type": "string", "example": API_VERSION},
-            "dataset_version": {"type": "string", "example": "1.8.0"},
-            "data_as_of": {"type": "string", "example": "2026-12-20"},
+            "dataset_version": {"type": "string", "example": DS_VER},
+            "data_as_of": {"type": "string", "example": AS_OF},
             "price_window": {"type": "string"},
             "attribution": {"type": "array", "items": {"type": "string"}},
             "disclaimer": {"type": "string"},
@@ -372,7 +379,7 @@ def main():
         "Meta": meta_schema,
         "ErrorDetail": {"type": "object", "properties": {"code": {"type": "string"}, "message": {"type": "string"}, "details": {"type": "object"}}},
         "ErrorResponse": {"type": "object", "properties": {"ok": {"type": "boolean", "example": False}, "error": ref("ErrorDetail"), "meta": ref("Meta")}},
-        "MetaEnvelope": {"allOf": [{"type": "object", "properties": {"ok": {"type": "boolean"}}}, ref("Meta"), {"type": "object", "properties": {"coverage": {"type": "object"}, "score_definition": {"type": "object"}, "field_dictionary": {"type": "object"}, "enum_dictionary": {"type": "object"}, "data_quality_notes": {"type": "object"}, "pseo_links": {"type": "object", "description": "Companion 학군 pSEO deep-link coverage (9,737 complex + 82 region + 932 dong pages), URL patterns and CTA links"}, "refresh_policy": {"type": "string"}, "no_bulk_extraction_note": {"type": "string"}, "attribution_required": {"type": "array", "items": {"type": "string"}}, "sources": {"type": "array", "items": {"type": "object"}}}}]},
+        "MetaEnvelope": {"allOf": [{"type": "object", "properties": {"ok": {"type": "boolean"}}}, ref("Meta"), {"type": "object", "properties": {"coverage": {"type": "object"}, "score_definition": {"type": "object"}, "field_dictionary": {"type": "object"}, "enum_dictionary": {"type": "object"}, "data_quality_notes": {"type": "object"}, "pseo_links": {"type": "object", "description": f"Companion 학군 pSEO deep-link coverage ({N_TOTAL:,} complex + {N_REGIONS} region + {N_DONG:,} dong pages), URL patterns and CTA links"}, "refresh_policy": {"type": "string"}, "no_bulk_extraction_note": {"type": "string"}, "attribution_required": {"type": "array", "items": {"type": "string"}}, "sources": {"type": "array", "items": {"type": "object"}}}}]},
         "SearchRequest": {
             "type": "object", "additionalProperties": False,
             "properties": {
@@ -442,11 +449,11 @@ def main():
         "/healthz": {"get": {"tags": ["meta"], "operationId": "healthz", "summary": "Health check alias (load balancers / containers)", "security": [], "responses": {"200": resp("Server status and dataset info", ref("HealthResponse")), "429": {"$ref": "#/components/responses/TooManyRequests"}, "500": {"$ref": "#/components/responses/InternalError"}}}},
         "/v1/meta": {"get": {"tags": ["meta"], "operationId": "getMeta", "summary": "Dataset metadata, coverage, score formulas, field dictionary, enum dictionary, data quality notes, sources", "responses": {"200": resp("Public metadata", ref("MetaEnvelope")), "401": {"$ref": "#/components/responses/Unauthorized"}, "429": {"$ref": "#/components/responses/TooManyRequests"}, "500": {"$ref": "#/components/responses/InternalError"}}}},
         "/v1/sources": {"get": {"tags": ["meta"], "operationId": "getSources", "summary": "Source and license registry", "responses": {"200": resp("Source registry", {"type": "object", "properties": {"ok": {"type": "boolean"}, "sources": {"type": "array", "items": {"type": "object"}}, "meta": ref("Meta")}}), "401": {"$ref": "#/components/responses/Unauthorized"}, "429": {"$ref": "#/components/responses/TooManyRequests"}, "500": {"$ref": "#/components/responses/InternalError"}}}},
-        "/v1/regions": {"get": {"tags": ["meta"], "operationId": "listRegions", "summary": "List the 82 covered city/district regions", "parameters": P("sido"), "responses": {"200": resp("Regions with complex counts", ref("RegionsResponse"), {"ok": True, "tool": "list_regions", "count": 10, "results": ex_regions["results"], "links": ex_regions["links"], "meta": ex_regions["meta"]}), **std_errors}}},
+        "/v1/regions": {"get": {"tags": ["meta"], "operationId": "listRegions", "summary": f"List the {N_REGIONS} covered city/district regions", "parameters": P("sido"), "responses": {"200": resp("Regions with complex counts", ref("RegionsResponse"), {"ok": True, "tool": "list_regions", "count": 10, "results": ex_regions["results"], "links": ex_regions["links"], "meta": ex_regions["meta"]}), **std_errors}}},
         "/v1/search_complex": {
             "get": {
                 "tags": ["search"], "operationId": "searchComplexGet", "summary": "Search apartment complexes (query string)",
-                "description": "Search 9,737 complexes by Korean name keyword, province/district, budget (84m2-converted reference price in 억원), maintenance fee, households, completion year, or percentile scores. Name matching ignores spaces, hyphens, dots and parentheses; 에스클래스 and S클래스 match each other. Returns compact cards only (limit 1-25).",
+                "description": f"Search {N_TOTAL:,} complexes by Korean name keyword, province/district, budget (84m2-converted reference price in 억원), maintenance fee, households, completion year, or percentile scores. Name matching ignores spaces, hyphens, dots and parentheses; 에스클래스 and S클래스 match each other. Returns compact cards only (limit 1-25).",
                 "parameters": P("q", "sido", "region", "budget_max_eok", "budget_min_eok", "min_school_score", "min_balance_score", "max_maint_fee_84", "min_households", "built_after", "max_station_walk_min", "sort", "limit", "offset"),
                 "responses": {"200": resp("Matching complexes", ref("SearchResponse"), ex_search), **std_errors},
             },
@@ -498,8 +505,8 @@ def main():
             "title": "kr-apt-school-mcp — Korea Apartment & School Data API",
             "version": API_VERSION,
             "description": (
-                "REST API over a normalized public-data snapshot of **9,737 apartment complexes in Seoul, Gyeonggi, and Incheon, South Korea** "
-                "(snapshot 2026-12-20, dataset v1.8.0): MOLIT real transaction prices (resale/jeonse/monthly/presale), K-apt common-area maintenance "
+                f"REST API over a normalized public-data snapshot of **{N_TOTAL:,} apartment complexes in {N_REGIONS} city/district regions of Seoul, Gyeonggi, Incheon, Busan, Daegu, Daejeon, Gwangju, Ulsan and Sejong, South Korea** "
+                f"(snapshot {AS_OF}, dataset v{DS_VER}): MOLIT real transaction prices (resale/jeonse/monthly/presale), K-apt common-area maintenance "
                 "fees, reserve fund and parking, assigned elementary schools, nearest middle/high schools and schoolinfo advancement indicators, "
                 "academy counts, daycare/kindergarten, subway access, living amenities, population, and transparent 0–100 percentile reference scores.\n\n"
                 "**MCP endpoint (Streamable HTTP, read-only)**: `POST /mcp` — supports the **MCP 2026-07-28 stateless** protocol "
@@ -525,7 +532,7 @@ def main():
                 "Small Enterprise and Market Service commercial district data, HIRA, MOIS, and © OpenStreetMap contributors (ODbL 1.0 — OSM-derived "
                 "fields: station/park/library/big-mart distances and counts, road-crossing estimate, some district-approximate coordinates, the "
                 "transit/life score components, and the combined balance/profile scores).\n\n"
-                "**Disclaimer**: percentile scores (0–100) are relative positions among the 9,737 monitored complexes — reference sorting indices, "
+                f"**Disclaimer**: percentile scores (0–100) are relative positions among the {N_TOTAL:,} monitored complexes — reference sorting indices, "
                 "NOT quality ratings, school rankings, recommendations, or appraisals. Prices are reported transactions only (no asking prices). "
                 "`price_84m2_eok` is a pyeong-based conversion (exclusive-area median per 3.3m2 × 84 ÷ 3.3058 ÷ 10,000), not an actual 84m2 "
                 "transaction. Common maintenance fee 84m2 uses BILLED area, not exclusive floor area. Verify with original sources before "

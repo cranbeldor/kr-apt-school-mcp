@@ -44,8 +44,8 @@ META_CLIENT_CAPS = "io.modelcontextprotocol/clientCapabilities"
 META_SERVER_INFO = "io.modelcontextprotocol/serverInfo"
 
 INSTRUCTIONS = (
-    "kr-apt-school-mcp serves a 2026-12-20 normalized snapshot of 9,737 apartment complexes in Seoul, Gyeonggi, "
-    "and Incheon, South Korea: MOLIT resale/lease prices, K-apt maintenance fees & parking, assigned elementary "
+    "kr-apt-school-mcp serves a 2026-12-23 normalized snapshot of 12,501 apartment complexes in 93 city/district "
+    "regions of Seoul, Gyeonggi, Incheon, Busan, Daegu, Daejeon, Gwangju, Ulsan and Sejong, South Korea: MOLIT resale/lease prices, K-apt maintenance fees & parking, assigned elementary "
     "schools, schoolinfo advancement rates, academy counts, transit and living amenities, and transparent 0-100 "
     "percentile scores. Start with list_regions if you need region ids. All tools are read-only and require no API "
     "key inside this server. Scores are relative reference indices, not quality rankings or appraisals. "

@@ -524,7 +524,7 @@ class RequestHandler(BaseHTTPRequestHandler):
                     "ok": True,
                     "product": PRODUCT,
                     "version": __version__,
-                    "description": "Korean apartment · resale price · maintenance fee · school data MCP server & REST API (Seoul/Gyeonggi/Incheon, 9,737 complexes)",
+                    "description": "Korean apartment · resale price · maintenance fee · school data MCP server & REST API (Seoul/Gyeonggi/Incheon/Busan/Daegu/Daejeon/Gwangju/Ulsan/Sejong, 12,501 complexes)",
                     "data_as_of": self.ds.meta.get("data_as_of"),
                     "endpoints": {
                         "rest": ["/health", "/healthz", "/v1/meta", "/v1/sources", "/v1/regions", "/v1/search_complex",

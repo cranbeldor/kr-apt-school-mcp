@@ -6,6 +6,7 @@
     "sido": "인천광역시",
     "region": "bp",
     "region_label": "부평구",
+    "region_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/",
     "age_profile": "elem",
     "school_weight": 0.5,
     "weights": null,
@@ -48,7 +49,7 @@
       ]
     },
     "final_score": "final = round((1 - 0.5) × base + 0.5 × school_axis)",
-    "note": "Sorted by user-selected weighted percentile scores (0-100 relative positions among all 9,737 monitored complexes). This is a reference sorting index, NOT a quality rating, school ranking, recommendation, or appraisal. Coordinates-approximate complexes (coord_approx=true) and complexes missing data are excluded."
+    "note": "Sorted by user-selected weighted percentile scores (0-100 relative positions among all 12,501 monitored complexes). This is a reference sorting index, NOT a quality rating, school ranking, recommendation, or appraisal. Coordinates-approximate complexes (coord_approx=true) and complexes missing data are excluded."
   },
   "results": [
     {
@@ -82,25 +83,28 @@
       "station_walk_min": 11,
       "scores": {
         "school": 93,
-        "care": 74,
-        "transit": 69,
-        "life": 72,
-        "housing": 42,
+        "care": 76,
+        "transit": 68,
+        "life": 74,
+        "housing": 41,
         "balance": 67,
         "profile": {
-          "infant": 76,
-          "elem": 84,
+          "infant": 78,
+          "elem": 85,
           "mid": 64,
-          "high": 68,
+          "high": 67,
           "plan": 67
         }
       },
+      "url": "https://hakgun.pages.dev/apt/bp-162/",
+      "region_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/",
+      "dong_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/galsan-dong/",
       "data_quality": {
         "incheon_hira_amenities": true
       },
       "score_breakdown": {
         "final_score": 89,
-        "base_score": 84,
+        "base_score": 85,
         "school_axis_score": 93,
         "school_weight": 0.5,
         "base_profile": "elem"
@@ -136,27 +140,30 @@
       "academy_3km": 1821,
       "station_walk_min": 18,
       "scores": {
-        "school": 90,
-        "care": 79,
+        "school": 91,
+        "care": 82,
         "transit": 60,
-        "life": 74,
+        "life": 75,
         "housing": 1,
-        "balance": 27,
+        "balance": 28,
         "profile": {
-          "infant": 83,
-          "elem": 84,
+          "infant": 84,
+          "elem": 85,
           "mid": 60,
           "high": 47,
-          "plan": 27
+          "plan": 28
         }
       },
+      "url": "https://hakgun.pages.dev/apt/bp-275/",
+      "region_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/",
+      "dong_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/bugae-dong/",
       "data_quality": {
         "incheon_hira_amenities": true
       },
       "score_breakdown": {
-        "final_score": 87,
-        "base_score": 84,
-        "school_axis_score": 90,
+        "final_score": 88,
+        "base_score": 85,
+        "school_axis_score": 91,
         "school_weight": 0.5,
         "base_profile": "elem"
       }
@@ -191,27 +198,30 @@
       "academy_3km": 1553,
       "station_walk_min": 35,
       "scores": {
-        "school": 84,
-        "care": 79,
+        "school": 85,
+        "care": 81,
         "transit": 10,
         "life": 74,
-        "housing": 52,
+        "housing": 50,
         "balance": 43,
         "profile": {
-          "infant": 83,
-          "elem": 85,
-          "mid": 62,
-          "high": 50,
+          "infant": 85,
+          "elem": 86,
+          "mid": 63,
+          "high": 51,
           "plan": 43
         }
       },
+      "url": "https://hakgun.pages.dev/apt/bp-159/",
+      "region_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/",
+      "dong_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/samsan-dong/",
       "data_quality": {
         "incheon_hira_amenities": true
       },
       "score_breakdown": {
-        "final_score": 85,
-        "base_score": 85,
-        "school_axis_score": 84,
+        "final_score": 86,
+        "base_score": 86,
+        "school_axis_score": 85,
         "school_weight": 0.5,
         "base_profile": "elem"
       }
@@ -246,27 +256,30 @@
       "academy_3km": 1840,
       "station_walk_min": 17,
       "scores": {
-        "school": 93,
-        "care": 55,
-        "transit": 58,
-        "life": 66,
-        "housing": 19,
+        "school": 94,
+        "care": 58,
+        "transit": 57,
+        "life": 68,
+        "housing": 18,
         "balance": 50,
         "profile": {
-          "infant": 65,
-          "elem": 74,
+          "infant": 67,
+          "elem": 75,
           "mid": 64,
-          "high": 52,
+          "high": 53,
           "plan": 50
         }
       },
+      "url": "https://hakgun.pages.dev/apt/bp-254/",
+      "region_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/",
+      "dong_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/bugae-dong/",
       "data_quality": {
         "incheon_hira_amenities": true
       },
       "score_breakdown": {
-        "final_score": 84,
-        "base_score": 74,
-        "school_axis_score": 93,
+        "final_score": 85,
+        "base_score": 75,
+        "school_axis_score": 94,
         "school_weight": 0.5,
         "base_profile": "elem"
       }
@@ -301,37 +314,47 @@
       "academy_3km": 1546,
       "station_walk_min": 35,
       "scores": {
-        "school": 82,
-        "care": 70,
+        "school": 83,
+        "care": 73,
         "transit": 10,
-        "life": 69,
-        "housing": 62,
+        "life": 70,
+        "housing": 61,
         "balance": 43,
         "profile": {
-          "infant": 77,
-          "elem": 83,
-          "mid": 50,
-          "high": 49,
+          "infant": 79,
+          "elem": 84,
+          "mid": 51,
+          "high": 50,
           "plan": 43
         }
       },
+      "url": "https://hakgun.pages.dev/apt/bp-132/",
+      "region_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/",
+      "dong_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/samsan-dong/",
       "data_quality": {
         "incheon_hira_amenities": true
       },
       "score_breakdown": {
-        "final_score": 83,
-        "base_score": 83,
-        "school_axis_score": 82,
+        "final_score": 84,
+        "base_score": 84,
+        "school_axis_score": 83,
         "school_weight": 0.5,
         "base_profile": "elem"
       }
     }
   ],
+  "links": {
+    "hakgun": "https://hakgun.pages.dev/",
+    "wizard": "https://hakgun.pages.dev/#recommendHero",
+    "directory": "https://hakgun.pages.dev/region/",
+    "fee_meter": "https://apt-fee-meter.pages.dev/",
+    "littly": "https://litt.ly/cranbeldor"
+  },
   "meta": {
     "product": "kr-apt-school-mcp",
-    "version": "1.1.0",
-    "dataset_version": "1.8.0",
-    "data_as_of": "2026-12-20",
+    "version": "1.2.0",
+    "dataset_version": "1.9.4",
+    "data_as_of": "2026-12-23",
     "price_window": "2026-10 ~ 2026-12 (3-month median resale price; lease: new contracts after 2026-09)",
     "attribution": [
       "국토교통부 실거래가 공개시스템 (MOLIT Real Transaction Public System)",
@@ -347,7 +370,7 @@
       "행정안전부 주민등록인구통계",
       "© OpenStreetMap contributors (ODbL 1.0)"
     ],
-    "disclaimer": "Reference index derived from public Korean data (MOLIT real transactions, K-apt, schoolinfo, education offices, HIRA, MOIS, and OpenStreetMap ODbL 1.0). Percentile scores are relative positions among the 9,737 monitored complexes and are NOT evaluations, rankings, or guarantees of any apartment, school, or neighborhood. No personal data is included. Values are not appraisals; verify with the original sources before any financial or housing decision.",
+    "disclaimer": "Reference index derived from public Korean data (MOLIT real transactions, K-apt, schoolinfo, education offices, HIRA, MOIS, and OpenStreetMap ODbL 1.0). Percentile scores are relative positions among the 12,501 monitored complexes and are NOT evaluations, rankings, or guarantees of any apartment, school, or neighborhood. No personal data is included. Values are not appraisals; verify with the original sources before any financial or housing decision.",
     "licenses": {
       "osm_derived_fields": "ODbL 1.0 — © OpenStreetMap contributors (https://www.openstreetmap.org/copyright) · ODbL 1.0 offer: https://cranbeldor.github.io/kr-apt-school-mcp/odbl/osm_derived_fields.json.gz",
       "public_data": "공공누리/공공데이터포털 조건 — 출처표시 (see data/sources.json)",

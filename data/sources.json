@@ -16,7 +16,7 @@
    "used_for": "최근 1년 매매·전월세·분양권 전매 실거래. 매매 3개월 중위(2026-10~12)·3.3㎡당 실거래가·전세가율·전월세 보증금/월세",
    "license": "공공데이터포털 공개 데이터 — 출처표시.",
    "url": "https://rt.molit.go.kr/",
-   "as_of": "2026-12-20"
+   "as_of": "2026-12-18 (metro) / 2026-12-22 (3 local districts) / 2026-12-23 (8 local districts)"
   },
   {
    "id": "applyhome",
@@ -106,10 +106,10 @@
    "used_for": "지하철역·노선·도보 추정, 공원·도서관·대형마트 거리, 도서관·마트/편의점 반경 개수, 통학길 큰길 교차 추정, 일부 단지의 동 단위 근사 좌표(ODbL 1.0). ※ 학교 거리(elem/mid/high)는 학교위치 공시(한국교육시설안전원), 소아청소년과·약국 수는 심평원, 학원·독서실은 상가·교육청 자료입니다.",
    "license": "ODbL 1.0 (Open Database License) — © OpenStreetMap contributors · https://www.openstreetmap.org/copyright",
    "url": "https://www.openstreetmap.org/copyright",
-   "as_of": "2026-12",
    "odbl_offer_url": "https://cranbeldor.github.io/kr-apt-school-mcp/odbl/osm_derived_fields.json.gz",
    "odbl_notice_url": "https://cranbeldor.github.io/kr-apt-school-mcp/odbl/README.md",
-   "odbl_license_url": "https://opendatacommons.org/licenses/odbl/1-0/"
+   "odbl_license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "as_of": "2026-12"
   },
   {
    "id": "derived",
@@ -118,8 +118,8 @@
    "used_for": "5축 백분위 점수, 나이별 가중 점수, 84㎡ 환산 참고가, 전세가율",
    "license": "파생 지표는 원천별 라이선스(공공데이터 출처표시 / OSM ODbL 1.0)를 승계합니다.",
    "url": "https://cranbeldor.github.io/kr-apt-school-mcp/ATTRIBUTION.md",
-   "as_of": "2026-12-20"
+   "as_of": "2026-12-23"
   }
  ],
- "generated_at": "2026-12-20T11:41:16Z"
+ "generated_at": "2026-12-25T00:53:53Z"
 }

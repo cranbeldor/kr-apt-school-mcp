@@ -2,7 +2,7 @@
 
 > Live (free, read-only): POST https://kr-apt-school-mcp.onrender.com/mcp · GET https://kr-apt-school-mcp.onrender.com/healthz · source https://github.com/cranbeldor/kr-apt-school-mcp (Render free instance: sleeps when idle, first request may take a while to wake)
 
-> Read-only MCP server and REST API over a 2026-12-20 normalized snapshot of 9,737 apartment complexes in Seoul, Gyeonggi, and Incheon (South Korea): MOLIT resale/jeonse/monthly/presale prices, K-apt common-area maintenance fees & reserve fund & parking, assigned elementary schools, nearest middle/high schools and schoolinfo advancement rates, academies (500m/1km/3km), daycare/kindergarten, subway access, living amenities, population, and transparent 0–100 percentile scores. No API keys required on a default instance. No personal data. In-process warm queries complete in ~1 ms (excluding network RTT).
+> Read-only MCP server and REST API over a 2026-12-23 normalized snapshot of 12,501 apartment complexes in 93 city/district regions of South Korea (Seoul, Gyeonggi, Incheon, Busan, Daegu, Daejeon, Gwangju, Ulsan, Sejong): MOLIT resale/jeonse/monthly/presale prices, K-apt common-area maintenance fees & reserve fund & parking, assigned elementary schools, nearest middle/high schools and schoolinfo advancement rates, academies (500m/1km/3km), daycare/kindergarten, subway access, living amenities, population, and transparent 0–100 percentile scores. No API keys required on a default instance. No personal data. In-process warm queries complete in ~1 ms (excluding network RTT).
 
 ## Tools (MCP) / Endpoints (REST)
 
@@ -16,18 +16,18 @@
   Sort complexes within `budget_eok` and `sido`/`region` by transparent weighted percentile scores (a reference sorting tool, NOT a quality rating or recommendation). `age_profile`: infant | elem | mid | high | plan (5-axis balance). `school_weight` (0–1): final = round((1-w) × base + w × school_axis). `weights`: custom axis weights {school, care, transit, life, housing}, values > 0. Optional filters: `min_households`, `built_after`, `min_sale_count_3m`. Returns `order` (1-based sort position), `score_breakdown`, exclusion counts (coord_approx, no_price, over_budget, filtered_out, insufficient_data) and each same pSEO deep-link fields (`url`, `region_url`, `dong_url`, `fee_meter_url`) + top-level `links`.
 
 - `list_regions` — GET `/v1/regions`
-  List the 82 covered city/district regions (region_id, label, sido, complexes, `url` = exact 학군 region page, `dong_count`).
+  List the 93 covered city/district regions (region_id, label, sido, complexes, `url` = exact 학군 region page, `dong_count`).
 
 ## Companion pSEO deep links — 학군 (hakgun.pages.dev) ↔ MCP
 
-Every tool response is pre-linked to the companion **학군** pSEO site (10,752 pages: 9,737 complex + 82 region + 932 dong + 1 directory, snapshot 2026-12-18) and **관리비미터** (800 complex pages), all free (0 KRW):
+Every tool response is pre-linked to the companion **학군** pSEO site (13,724 pages: 12,501 complex + 93 region + 1,129 dong + 1 directory, snapshot 2026-12-23) and **관리비미터** (800 complex pages), all free (0 KRW):
 - Complex card / `complex` object fields: `url` = `https://hakgun.pages.dev/apt/{complex_id}/`, `region_url` = `https://hakgun.pages.dev/region/{region_slug}/`, `dong_url` = `https://hakgun.pages.dev/region/{region_slug}/{dong_slug}/` (omitted for 205 presale/public-sale complexes without a dong), `fee_meter_url` = `https://apt-fee-meter.pages.dev/complex/{kapt_code}/` (present for the 800 covered complexes).
 - Every response carries top-level `links`: `hakgun` (https://hakgun.pages.dev/), `wizard` (https://hakgun.pages.dev/#recommendHero, 3-step recommendation wizard), `directory` (https://hakgun.pages.dev/region/), `fee_meter` (https://apt-fee-meter.pages.dev/), `littly` (https://litt.ly/cranbeldor).
 - `query.region_url` is set when a region filter is used; `/v1/meta` → `pseo_links` documents counts, URL patterns and CTA links. The 학군 pSEO pages link back to this MCP/REST API and to 관리비미터/리틀리.
 
 ## Score definition (reference only, not a rating)
 
-All scores are percentiles 0–100 among the 9,737 complexes that have the indicator (higher = relatively more in the stated direction; inv = lower is better). Missing indicators drop out and weights are renormalized (an axis needs ≥50% weight coverage; an age profile needs ≥60%). Balance = round(0.6 × harmonic mean(5 axes) + 0.4 × arithmetic mean(5 axes)).
+All scores are percentiles 0–100 among the 12,501 complexes that have the indicator (higher = relatively more in the stated direction; inv = lower is better). Missing indicators drop out and weights are renormalized (an axis needs ≥50% weight coverage; an age profile needs ≥60%). Balance = round(0.6 × harmonic mean(5 axes) + 0.4 × arithmetic mean(5 axes)).
 - school: 0.35×elem_dist_m (inv) + 0.25×mid_dist_m (inv) + 0.15×high_dist_m (inv) + 0.25×academy_3km (school distances are public school-location data, NOT OSM)
 - care: 0.45×daycare_1km + 0.35×kinder_1km + 0.20×kinder_nearest_m (inv)
 - transit: 0.50×station_walk_min (inv) + 0.25×lines_1_5km_cnt + 0.25×stations_1_5km_cnt (OSM-derived, ODbL 1.0)
@@ -42,9 +42,9 @@ All scores are percentiles 0–100 among the 9,737 complexes that have the indic
 - Common maintenance fee 84m2 = K-apt common-area cost converted to 84m2 of BILLED area (부과면적; ≈ exclusive 57–64m2). It excludes individual utilities (electricity/water/heating) and the reserve fund, and differs from the fee for an exclusive 84m2 unit.
 - Elementary school = assigned school (attendance zone, 2026-09-20). Middle/high school = nearest by coordinates, NOT an assignment. general_high_univ4y_rate = 4-year share among university entrants (re-takers, employed, non-enrolled excluded from the denominator). mid_special_private_rate denominator differs by province (Seoul/Incheon: graduates; Gyeonggi: enrolled applicants). *_students_per_teacher = students per teacher (lower is roomier).
 
-## Coverage (snapshot 2026-12-20, dataset v1.8.0)
+## Coverage (snapshot 2026-12-23, dataset v1.9.4)
 
-- 9,737 complexes, 82 regions (Incheon 10, Gyeonggi 47, Seoul 25)
+- 12,501 complexes, 93 regions (Seoul 25, Gyeonggi 47, Incheon 10, Busan 4, Daegu 2, Daejeon 2, Gwangju 1, Ulsan 1, Sejong 1)
 - 3-month resale price 5,852 · common maintenance fee 84m2 8,565 · reserve fund/m2 8,044 · parking per household 8,787 · assigned elementary school 9,445
 - 228 complexes have approximate (district-level) coordinates and are flagged `coord_approx=true`; recommend_by_budget excludes them.
 - Incheon complexes: pediatric-clinic and pharmacy indicators (`pediatric_clinic_dist_m`, `pediatric_clinic_1km`, `pharmacy_1km`) are null because source HIRA coverage for Incheon is incomplete in this snapshot; they are excluded from percentile distributions and from Incheon's `life`/`infant` scores (remaining weights renormalized). Records carry `data_quality.incheon_hira_amenities`.
@@ -78,4 +78,4 @@ All scores are percentiles 0–100 among the 9,737 complexes that have the indic
 
 ## Disclaimer
 
-Reference index only. Percentile scores are relative positions among the 9,737 monitored complexes and are NOT evaluations, rankings, recommendations, or appraisals of any apartment, school, or neighborhood. Prices are reported transactions only (no asking prices). Verify with original sources before housing or financial decisions.
+Reference index only. Percentile scores are relative positions among the 12,501 monitored complexes and are NOT evaluations, rankings, recommendations, or appraisals of any apartment, school, or neighborhood. Prices are reported transactions only (no asking prices). Verify with original sources before housing or financial decisions.
