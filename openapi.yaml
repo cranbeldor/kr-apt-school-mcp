@@ -31,11 +31,11 @@ info:
     - `list_regions` — GET `/v1/regions`
 
 
-    **Companion pSEO deep links (학군 ↔ MCP)**: every complex card/metrics object carries `url` (exact 학군 pSEO page `https://hakgun.pages.dev/apt/{complex_id}/`),
-    `region_url` (`https://hakgun.pages.dev/region/{region_slug}/`), `dong_url` (`https://hakgun.pages.dev/region/{region_slug}/{dong_slug}/`)
-    and `fee_meter_url` (`https://apt-fee-meter.pages.dev/complex/{kapt_code}/`, 12,155 covered complexes). Every response
-    carries a top-level `links` object with CTA links: recommendation wizard `https://hakgun.pages.dev/#recommendHero`, 관리비미터
-    `https://apt-fee-meter.pages.dev/`, 리틀리 `https://litt.ly/cranbeldor`. All companion sites are free (0 KRW).
+    **Companion pSEO deep links (학군 ↔ MCP)**: every complex card/metrics object carries `url` (exact 학군 pSEO page `https://hakgun.net/apt/{complex_id}/`),
+    `region_url` (`https://hakgun.net/region/{region_slug}/`), `dong_url` (`https://hakgun.net/region/{region_slug}/{dong_slug}/`)
+    and `fee_meter_url` (`https://aptfee.hakgun.net/complex/{kapt_code}/`, 12,158 covered complexes). Every response carries
+    a top-level `links` object with CTA links: recommendation wizard `https://hakgun.net/#recommendHero`, 관리비미터 `https://aptfee.hakgun.net/`,
+    리틀리 `https://litt.ly/cranbeldor`. All companion sites are free (0 KRW).
 
 
     **Properties**: 100% local normalized JSON snapshot (no upstream calls, sub-50 ms warm queries, no personal data). Attribution:
@@ -192,19 +192,19 @@ paths:
                   label: 부평구
                   sido: 인천광역시
                   complexes: 215
-                  url: https://hakgun.pages.dev/region/incheon-bupyeong-gu/
+                  url: https://hakgun.net/region/incheon-bupyeong-gu/
                   dong_count: 9
                 - region_id: gy
                   label: 계양구
                   sido: 인천광역시
                   complexes: 152
-                  url: https://hakgun.pages.dev/region/incheon-gyeyang-gu/
+                  url: https://hakgun.net/region/incheon-gyeyang-gu/
                   dong_count: 13
                 links:
-                  hakgun: https://hakgun.pages.dev/
-                  wizard: https://hakgun.pages.dev/#recommendHero
-                  directory: https://hakgun.pages.dev/region/
-                  fee_meter: https://apt-fee-meter.pages.dev/
+                  hakgun: https://hakgun.net/
+                  wizard: https://hakgun.net/#recommendHero
+                  directory: https://hakgun.net/region/
+                  fee_meter: https://aptfee.hakgun.net/
                   littly: https://litt.ly/cranbeldor
                 meta:
                   product: kr-apt-school-mcp
@@ -351,10 +351,10 @@ paths:
                       mid: 64
                       high: 58
                       plan: 68
-                  url: https://hakgun.pages.dev/apt/gA42084906/
-                  region_url: https://hakgun.pages.dev/region/gyeonggi-bucheon-si-wonmi-gu/
-                  dong_url: https://hakgun.pages.dev/region/gyeonggi-bucheon-si-wonmi-gu/jung-dong/
-                  fee_meter_url: https://apt-fee-meter.pages.dev/complex/A42084906/
+                  url: https://hakgun.net/apt/gA42084906/
+                  region_url: https://hakgun.net/region/gyeonggi-bucheon-si-wonmi-gu/
+                  dong_url: https://hakgun.net/region/gyeonggi-bucheon-si-wonmi-gu/jung-dong/
+                  fee_meter_url: https://aptfee.hakgun.net/complex/A42084906/
                 - id: gA42084903
                   kapt_code: A42084903
                   name: 중흥마을(극동)
@@ -395,15 +395,15 @@ paths:
                       mid: 67
                       high: 55
                       plan: 63
-                  url: https://hakgun.pages.dev/apt/gA42084903/
-                  region_url: https://hakgun.pages.dev/region/gyeonggi-bucheon-si-wonmi-gu/
-                  dong_url: https://hakgun.pages.dev/region/gyeonggi-bucheon-si-wonmi-gu/jung-dong/
-                  fee_meter_url: https://apt-fee-meter.pages.dev/complex/A42084903/
+                  url: https://hakgun.net/apt/gA42084903/
+                  region_url: https://hakgun.net/region/gyeonggi-bucheon-si-wonmi-gu/
+                  dong_url: https://hakgun.net/region/gyeonggi-bucheon-si-wonmi-gu/jung-dong/
+                  fee_meter_url: https://aptfee.hakgun.net/complex/A42084903/
                 links:
-                  hakgun: https://hakgun.pages.dev/
-                  wizard: https://hakgun.pages.dev/#recommendHero
-                  directory: https://hakgun.pages.dev/region/
-                  fee_meter: https://apt-fee-meter.pages.dev/
+                  hakgun: https://hakgun.net/
+                  wizard: https://hakgun.net/#recommendHero
+                  directory: https://hakgun.net/region/
+                  fee_meter: https://aptfee.hakgun.net/
                   littly: https://litt.ly/cranbeldor
                 meta:
                   product: kr-apt-school-mcp
@@ -786,19 +786,19 @@ paths:
                       mid: 38
                       high: 45
                       plan: 56
-                  url: https://hakgun.pages.dev/apt/bp-101/
-                  region_url: https://hakgun.pages.dev/region/incheon-bupyeong-gu/
-                  dong_url: https://hakgun.pages.dev/region/incheon-bupyeong-gu/sipjeong-dong/
-                  fee_meter_url: https://apt-fee-meter.pages.dev/complex/A10023810/
+                  url: https://hakgun.net/apt/bp-101/
+                  region_url: https://hakgun.net/region/incheon-bupyeong-gu/
+                  dong_url: https://hakgun.net/region/incheon-bupyeong-gu/sipjeong-dong/
+                  fee_meter_url: https://aptfee.hakgun.net/complex/A10023810/
                   data_quality:
                     incheon_hira_amenities: pediatric_clinic_dist_m, pediatric_clinic_1km and pharmacy_1km are null for Incheon
                       complexes because source HIRA coverage for Incheon is incomplete in this snapshot; they are excluded
                       from the life/infant scores for Incheon.
                 links:
-                  hakgun: https://hakgun.pages.dev/
-                  wizard: https://hakgun.pages.dev/#recommendHero
-                  directory: https://hakgun.pages.dev/region/
-                  fee_meter: https://apt-fee-meter.pages.dev/
+                  hakgun: https://hakgun.net/
+                  wizard: https://hakgun.net/#recommendHero
+                  directory: https://hakgun.net/region/
+                  fee_meter: https://aptfee.hakgun.net/
                   littly: https://litt.ly/cranbeldor
                 meta:
                   product: kr-apt-school-mcp
@@ -1016,7 +1016,7 @@ paths:
                   sido: 인천광역시
                   region: bp
                   region_label: 부평구
-                  region_url: https://hakgun.pages.dev/region/incheon-bupyeong-gu/
+                  region_url: https://hakgun.net/region/incheon-bupyeong-gu/
                   age_profile: elem
                   school_weight: 0.5
                   weights: null
@@ -1101,10 +1101,10 @@ paths:
                       mid: 64
                       high: 67
                       plan: 67
-                  url: https://hakgun.pages.dev/apt/bp-162/
-                  region_url: https://hakgun.pages.dev/region/incheon-bupyeong-gu/
-                  dong_url: https://hakgun.pages.dev/region/incheon-bupyeong-gu/galsan-dong/
-                  fee_meter_url: https://apt-fee-meter.pages.dev/complex/A40378909/
+                  url: https://hakgun.net/apt/bp-162/
+                  region_url: https://hakgun.net/region/incheon-bupyeong-gu/
+                  dong_url: https://hakgun.net/region/incheon-bupyeong-gu/galsan-dong/
+                  fee_meter_url: https://aptfee.hakgun.net/complex/A40378909/
                   data_quality:
                     incheon_hira_amenities: true
                   score_breakdown:
@@ -1154,9 +1154,9 @@ paths:
                       mid: 60
                       high: 47
                       plan: 28
-                  url: https://hakgun.pages.dev/apt/bp-275/
-                  region_url: https://hakgun.pages.dev/region/incheon-bupyeong-gu/
-                  dong_url: https://hakgun.pages.dev/region/incheon-bupyeong-gu/bugae-dong/
+                  url: https://hakgun.net/apt/bp-275/
+                  region_url: https://hakgun.net/region/incheon-bupyeong-gu/
+                  dong_url: https://hakgun.net/region/incheon-bupyeong-gu/bugae-dong/
                   data_quality:
                     incheon_hira_amenities: true
                   score_breakdown:
@@ -1166,10 +1166,10 @@ paths:
                     school_weight: 0.5
                     base_profile: elem
                 links:
-                  hakgun: https://hakgun.pages.dev/
-                  wizard: https://hakgun.pages.dev/#recommendHero
-                  directory: https://hakgun.pages.dev/region/
-                  fee_meter: https://apt-fee-meter.pages.dev/
+                  hakgun: https://hakgun.net/
+                  wizard: https://hakgun.net/#recommendHero
+                  directory: https://hakgun.net/region/
+                  fee_meter: https://aptfee.hakgun.net/
                   littly: https://litt.ly/cranbeldor
                 meta:
                   product: kr-apt-school-mcp
@@ -1592,22 +1592,22 @@ components:
           plan: 68
     Links:
       type: object
-      description: 'Companion-site CTA links embedded in every response (all free, 0 KRW): hakgun (https://hakgun.pages.dev/),
-        wizard (https://hakgun.pages.dev/#recommendHero, 3-step recommendation wizard), directory (https://hakgun.pages.dev/region/),
-        fee_meter (https://apt-fee-meter.pages.dev/, 관리비미터), littly (https://litt.ly/cranbeldor, 리틀리).'
+      description: 'Companion-site CTA links embedded in every response (all free, 0 KRW): hakgun (https://hakgun.net/), wizard
+        (https://hakgun.net/#recommendHero, 3-step recommendation wizard), directory (https://hakgun.net/region/), fee_meter
+        (https://aptfee.hakgun.net/, 관리비미터), littly (https://litt.ly/cranbeldor, 리틀리).'
       properties:
         hakgun:
           type: string
-          example: https://hakgun.pages.dev/
+          example: https://hakgun.net/
         wizard:
           type: string
-          example: https://hakgun.pages.dev/#recommendHero
+          example: https://hakgun.net/#recommendHero
         directory:
           type: string
-          example: https://hakgun.pages.dev/region/
+          example: https://hakgun.net/region/
         fee_meter:
           type: string
-          example: https://apt-fee-meter.pages.dev/
+          example: https://aptfee.hakgun.net/
         littly:
           type: string
           example: https://litt.ly/cranbeldor
@@ -1711,24 +1711,23 @@ components:
           description: Estimated walking minutes to nearest subway station (OSM-derived, ODbL 1.0)
         url:
           type: string
-          description: 'Exact 학군 pSEO deep link for this complex: https://hakgun.pages.dev/apt/{complex_id}/'
-          example: https://hakgun.pages.dev/apt/gA42084906/
+          description: 'Exact 학군 pSEO deep link for this complex: https://hakgun.net/apt/{complex_id}/'
+          example: https://hakgun.net/apt/gA42084906/
         region_url:
           type: string
-          description: 'Exact 학군 pSEO region page: https://hakgun.pages.dev/region/{region_slug}/'
-          example: https://hakgun.pages.dev/region/gyeonggi-bucheon-si-wonmi-gu/
+          description: 'Exact 학군 pSEO region page: https://hakgun.net/region/{region_slug}/'
+          example: https://hakgun.net/region/gyeonggi-bucheon-si-wonmi-gu/
         dong_url:
           type: string
           nullable: true
-          description: 'Exact 학군 pSEO dong page: https://hakgun.pages.dev/region/{region_slug}/{dong_slug}/ (omitted for the
-            205 presale/public-sale complexes that have no dong)'
-          example: https://hakgun.pages.dev/region/gyeonggi-bucheon-si-wonmi-gu/jung-dong/
+          description: 'Exact 학군 pSEO dong page: https://hakgun.net/region/{region_slug}/{dong_slug}/ (omitted for the 205
+            presale/public-sale complexes that have no dong)'
+          example: https://hakgun.net/region/gyeonggi-bucheon-si-wonmi-gu/jung-dong/
         fee_meter_url:
           type: string
           nullable: true
-          description: 관리비미터 complex page https://apt-fee-meter.pages.dev/complex/{kapt_code}/; present for the 12,155 covered
-            complexes
-          example: https://apt-fee-meter.pages.dev/complex/A10023810/
+          description: 관리비미터 complex page https://aptfee.hakgun.net/complex/{kapt_code}/; present for the 12,158 covered complexes
+          example: https://aptfee.hakgun.net/complex/A10023810/
         scores:
           $ref: '#/components/schemas/Scores'
         data_quality:
@@ -2388,22 +2387,22 @@ components:
               nullable: true
         url:
           type: string
-          description: 'Exact 학군 pSEO deep link: https://hakgun.pages.dev/apt/{complex_id}/'
-          example: https://hakgun.pages.dev/apt/bp-101/
+          description: 'Exact 학군 pSEO deep link: https://hakgun.net/apt/{complex_id}/'
+          example: https://hakgun.net/apt/bp-101/
         region_url:
           type: string
-          description: 'Exact 학군 pSEO region page: https://hakgun.pages.dev/region/{region_slug}/'
-          example: https://hakgun.pages.dev/region/incheon-bupyeong-gu/
+          description: 'Exact 학군 pSEO region page: https://hakgun.net/region/{region_slug}/'
+          example: https://hakgun.net/region/incheon-bupyeong-gu/
         dong_url:
           type: string
           nullable: true
           description: Exact 학군 pSEO dong page (omitted when the complex has no dong)
-          example: https://hakgun.pages.dev/region/incheon-bupyeong-gu/sipjeong-dong/
+          example: https://hakgun.net/region/incheon-bupyeong-gu/sipjeong-dong/
         fee_meter_url:
           type: string
           nullable: true
-          description: 관리비미터 complex page https://apt-fee-meter.pages.dev/complex/{kapt_code}/ (12,155 covered complexes)
-          example: https://apt-fee-meter.pages.dev/complex/A10023810/
+          description: 관리비미터 complex page https://aptfee.hakgun.net/complex/{kapt_code}/ (12,158 covered complexes)
+          example: https://aptfee.hakgun.net/complex/A10023810/
         scores:
           $ref: '#/components/schemas/Scores'
         data_quality:
@@ -2822,7 +2821,7 @@ components:
           type: integer
         url:
           type: string
-          description: 'Exact 학군 pSEO region page: https://hakgun.pages.dev/region/{region_slug}/'
+          description: 'Exact 학군 pSEO region page: https://hakgun.net/region/{region_slug}/'
         dong_count:
           type: integer
           description: Number of dong pSEO pages under this region

@@ -1,26 +1,26 @@
 {
- "ran_at": "2026-12-25T07:44:27Z",
+ "ran_at": "2026-12-26T08:10:44Z",
  "passed": 185,
  "failed": 0,
  "total": 185,
  "benchmark_ms": {
   "search": {
-   "mean_ms": 3.58,
-   "p95_ms": 5.71,
-   "max_ms": 6.05
+   "mean_ms": 1.56,
+   "p95_ms": 2.1,
+   "max_ms": 2.59
   },
   "recommend": {
-   "mean_ms": 3.83,
-   "p95_ms": 5.29,
-   "max_ms": 5.63
+   "mean_ms": 1.87,
+   "p95_ms": 2.69,
+   "max_ms": 3.08
   },
   "metrics": {
-   "mean_ms": 0.07,
-   "p95_ms": 0.09,
-   "max_ms": 0.11
+   "mean_ms": 0.04,
+   "p95_ms": 0.05,
+   "max_ms": 0.07
   },
-  "index_load_ms": 676.1,
-  "details_load_ms": 1384.3
+  "index_load_ms": 517.0,
+  "details_load_ms": 883.0
  },
  "results": [
   {
@@ -196,7 +196,7 @@
   {
    "test": "all warm queries < 50 ms (p95 & max)",
    "ok": true,
-   "detail": "{'search': {'mean_ms': 3.58, 'p95_ms': 5.71, 'max_ms': 6.05}, 'recommend': {'mean_ms': 3.83, 'p95_ms': 5.29, 'max_ms': 5.63}, 'metrics': {'mean_ms': 0.07, 'p95_ms': 0.09, 'max_ms': 0.11}, 'index_load_ms': 676.1, 'details_load_ms': 1384.3}"
+   "detail": "{'search': {'mean_ms': 1.56, 'p95_ms': 2.1, 'max_ms': 2.59}, 'recommend': {'mean_ms': 1.87, 'p95_ms': 2.69, 'max_ms': 3.08}, 'metrics': {'mean_ms': 0.04, 'p95_ms': 0.05, 'max_ms': 0.07}, 'index_load_ms': 517.0, 'details_load_ms': 883.0}"
   },
   {
    "test": "CLI search --q 중흥 --limit 2",
@@ -276,7 +276,7 @@
   {
    "test": "server /health ready",
    "ok": true,
-   "detail": "{'ok': True, 'status': 'ok', 'product': 'kr-apt-school-mcp', 'version': '1.2.1', 'dataset_version': '1.9.4', 'data_as_of': '2026-12-23', 'complexes': 12498, 'regions': 93, 'load_ms': 438.8, 'charging': {'apify_run_detected': False, 'charging_disabled': False, 'events': {'search_complex': 'search-complex', 'get_complex_metrics': 'get-complex-metrics', 'recommend_by_budget': 'recommend-by-budget'}, 'charged_ok': 0, 'failed': 0}}"
+   "detail": "{'ok': True, 'status': 'ok', 'product': 'kr-apt-school-mcp', 'version': '1.2.1', 'dataset_version': '1.9.4', 'data_as_of': '2026-12-23', 'complexes': 12498, 'regions': 93, 'load_ms': 314.9, 'charging': {'apify_run_detected': False, 'charging_disabled': False, 'events': {'search_complex': 'search-complex', 'get_complex_metrics': 'get-complex-metrics', 'recommend_by_budget': 'recommend-by-budget'}, 'charged_ok': 0, 'failed': 0}}"
   },
   {
    "test": "GET /v1/search_complex q=중흥",
@@ -286,7 +286,7 @@
   {
    "test": "CORS header + X-Elapsed-Ms present",
    "ok": true,
-   "detail": "14.92"
+   "detail": "10.16"
   },
   {
    "test": "GET /v1/complex/bp-101",
@@ -321,7 +321,7 @@
   {
    "test": "GET /openapi.yaml served (OpenAPI 3.0)",
    "ok": true,
-   "detail": "100635"
+   "detail": "100215"
   },
   {
    "test": "POST /mcp initialize (JSON response)",
@@ -854,12 +854,12 @@
    "detail": "2"
   },
   {
-   "test": "M1 pseo link map loaded: 12,498 complexes + 93 regions + 1,129 dongs = 13,721 학군 pages, 12,155 관리비미터 pages",
+   "test": "M1 pseo link map loaded: 12,498 complexes + 93 regions + 1,129 dongs = 13,721 학군 pages, 12,158 관리비미터 pages",
    "ok": true,
-   "detail": "{'regions': 93, 'dongs': 1129, 'complexes': 12498, 'pages_total': 13721, 'fee_meter_complexes': 12155, 'complexes_without_dong': 205}"
+   "detail": "{'regions': 93, 'dongs': 1129, 'complexes': 12498, 'pages_total': 13721, 'fee_meter_complexes': 12158, 'complexes_without_dong': 205}"
   },
   {
-   "test": "M2 every dataset complex maps to its exact pSEO URL https://hakgun.pages.dev/apt/{id}/",
+   "test": "M2 every dataset complex maps to its exact pSEO URL https://hakgun.net/apt/{id}/",
    "ok": true,
    "detail": ""
   },
@@ -871,12 +871,12 @@
   {
    "test": "M4 CTA links exactly match the brief (wizard #recommendHero, 관리비미터, 리틀리) and COMPANION_CTA",
    "ok": true,
-   "detail": "{'hakgun': 'https://hakgun.pages.dev/', 'wizard': 'https://hakgun.pages.dev/#recommendHero', 'directory': 'https://hakgun.pages.dev/region/', 'fee_meter': 'https://apt-fee-meter.pages.dev/', 'littly': 'https://litt.ly/cranbeldor'}"
+   "detail": "{'hakgun': 'https://hakgun.net/', 'wizard': 'https://hakgun.net/#recommendHero', 'directory': 'https://hakgun.net/region/', 'fee_meter': 'https://aptfee.hakgun.net/', 'littly': 'https://litt.ly/cranbeldor'}"
   },
   {
    "test": "M5 search_complex(q=중흥) cards carry exact url/region_url/dong_url + response links",
    "ok": true,
-   "detail": "('https://hakgun.pages.dev/apt/gA42084906/', 'https://hakgun.pages.dev/#recommendHero')"
+   "detail": "('https://hakgun.net/apt/gA42084906/', 'https://hakgun.net/#recommendHero')"
   },
   {
    "test": "M6 중흥 cards include 관리비미터 fee_meter_url for covered complexes (24 of 25) with exact kapt_code URL",
@@ -886,12 +886,12 @@
   {
    "test": "M7 get_complex_metrics(bp-101) exposes exact 학군 deep links + 관리비미터 complex page + CTA",
    "ok": true,
-   "detail": "{'url': 'https://hakgun.pages.dev/apt/bp-101/', 'region_url': 'https://hakgun.pages.dev/region/incheon-bupyeong-gu/', 'dong_url': 'https://hakgun.pages.dev/region/incheon-bupyeong-gu/sipjeong-dong/', 'fee_meter_url': 'https://apt-fee-meter.pages.dev/complex/A10023810/'}"
+   "detail": "{'url': 'https://hakgun.net/apt/bp-101/', 'region_url': 'https://hakgun.net/region/incheon-bupyeong-gu/', 'dong_url': 'https://hakgun.net/region/incheon-bupyeong-gu/sipjeong-dong/', 'fee_meter_url': 'https://aptfee.hakgun.net/complex/A10023810/'}"
   },
   {
    "test": "M8 get_complex_metrics by kapt_code resolves id-based pSEO url (동진맨션 → gA44080402) + fee_meter_url",
    "ok": true,
-   "detail": "https://apt-fee-meter.pages.dev/complex/A44080402/"
+   "detail": "https://aptfee.hakgun.net/complex/A44080402/"
   },
   {
    "test": "M9 dong-less presale complex gets url + region_url but no dong_url/fee_meter_url",
@@ -911,7 +911,7 @@
   {
    "test": "M12 list_regions: all 93 rows carry exact region url + dong_count (부평구 9 dongs) + response links",
    "ok": true,
-   "detail": "{'region_id': 'bp', 'label': '부평구', 'sido': '인천광역시', 'complexes': 215, 'url': 'https://hakgun.pages.dev/region/incheon-bupyeong-gu/', 'dong_count': 9}"
+   "detail": "{'region_id': 'bp', 'label': '부평구', 'sido': '인천광역시', 'complexes': 215, 'url': 'https://hakgun.net/region/incheon-bupyeong-gu/', 'dong_count': 9}"
   },
   {
    "test": "M13 public meta (/v1/meta, kr-apt://meta) documents pseo deep-link counts, patterns and CTA",
@@ -919,7 +919,7 @@
    "detail": ""
   },
   {
-   "test": "M14 all 12,155 관리비미터 codes are real K-apt codes present in the dataset",
+   "test": "M14 all 12,158 관리비미터 codes are real K-apt codes present in the dataset",
    "ok": true,
    "detail": ""
   },
@@ -931,7 +931,7 @@
   {
    "test": "M16 POST /mcp tools/call search_complex returns pSEO deep links in structuredContent + text JSON",
    "ok": true,
-   "detail": "{'hakgun': 'https://hakgun.pages.dev/', 'wizard': 'https://hakgun.pages.dev/#recommendHero', 'directory': 'https://hakgun.pages.dev/region/', 'fee_meter': 'https://apt-fee-meter.pages.dev/', 'littly': 'https://litt.ly/cranbeldor'}"
+   "detail": "{'hakgun': 'https://hakgun.net/', 'wizard': 'https://hakgun.net/#recommendHero', 'directory': 'https://hakgun.net/region/', 'fee_meter': 'https://aptfee.hakgun.net/', 'littly': 'https://litt.ly/cranbeldor'}"
   },
   {
    "test": "M17 REST /v1/search_complex includes pSEO deep links + CTA links",

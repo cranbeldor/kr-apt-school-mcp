@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Build data/pseo_links.json.gz — the exact 학군 (hakgun.pages.dev) pSEO deep-link map.
+"""Build data/pseo_links.json.gz — the exact 학군 (hakgun.net) pSEO deep-link map.
 
 Source (confirmed pSEO URL map, 13,721 pages = 1 directory + 93 regions + 1,129 dongs + 12,498 complexes):
     ../hakgun_pseo/urls.json
-Companion 관리비미터 (apt-fee-meter.pages.dev) complex pages (keyed by K-apt code; count = intersection with the dataset):
+Companion 관리비미터 (aptfee.hakgun.net) complex pages (keyed by K-apt code; count = intersection with the dataset):
     ../apt_fee_meter/dist/search.json
 
 Usage:
@@ -27,11 +27,11 @@ from typing import Any, Dict, List
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-HAKGUN_BASE = "https://hakgun.pages.dev"
+HAKGUN_BASE = "https://hakgun.net"
 HAKGUN_SITE = HAKGUN_BASE + "/"
 HAKGUN_WIZARD = HAKGUN_BASE + "/#recommendHero"
 HAKGUN_DIRECTORY = HAKGUN_BASE + "/region/"
-FEE_METER_SITE = "https://apt-fee-meter.pages.dev/"
+FEE_METER_SITE = "https://aptfee.hakgun.net/"
 FEE_METER_COMPLEX_BASE = FEE_METER_SITE + "complex/"
 LITTLY_URL = "https://litt.ly/cranbeldor"
 

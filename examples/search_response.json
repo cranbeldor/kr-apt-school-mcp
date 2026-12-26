@@ -68,10 +68,10 @@
           "plan": 68
         }
       },
-      "url": "https://hakgun.pages.dev/apt/gA42084906/",
-      "region_url": "https://hakgun.pages.dev/region/gyeonggi-bucheon-si-wonmi-gu/",
-      "dong_url": "https://hakgun.pages.dev/region/gyeonggi-bucheon-si-wonmi-gu/jung-dong/",
-      "fee_meter_url": "https://apt-fee-meter.pages.dev/complex/A42084906/"
+      "url": "https://hakgun.net/apt/gA42084906/",
+      "region_url": "https://hakgun.net/region/gyeonggi-bucheon-si-wonmi-gu/",
+      "dong_url": "https://hakgun.net/region/gyeonggi-bucheon-si-wonmi-gu/jung-dong/",
+      "fee_meter_url": "https://aptfee.hakgun.net/complex/A42084906/"
     },
     {
       "id": "gA42084903",
@@ -116,17 +116,17 @@
           "plan": 63
         }
       },
-      "url": "https://hakgun.pages.dev/apt/gA42084903/",
-      "region_url": "https://hakgun.pages.dev/region/gyeonggi-bucheon-si-wonmi-gu/",
-      "dong_url": "https://hakgun.pages.dev/region/gyeonggi-bucheon-si-wonmi-gu/jung-dong/",
-      "fee_meter_url": "https://apt-fee-meter.pages.dev/complex/A42084903/"
+      "url": "https://hakgun.net/apt/gA42084903/",
+      "region_url": "https://hakgun.net/region/gyeonggi-bucheon-si-wonmi-gu/",
+      "dong_url": "https://hakgun.net/region/gyeonggi-bucheon-si-wonmi-gu/jung-dong/",
+      "fee_meter_url": "https://aptfee.hakgun.net/complex/A42084903/"
     }
   ],
   "links": {
-    "hakgun": "https://hakgun.pages.dev/",
-    "wizard": "https://hakgun.pages.dev/#recommendHero",
-    "directory": "https://hakgun.pages.dev/region/",
-    "fee_meter": "https://apt-fee-meter.pages.dev/",
+    "hakgun": "https://hakgun.net/",
+    "wizard": "https://hakgun.net/#recommendHero",
+    "directory": "https://hakgun.net/region/",
+    "fee_meter": "https://aptfee.hakgun.net/",
     "littly": "https://litt.ly/cranbeldor"
   },
   "meta": {

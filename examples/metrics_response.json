@@ -318,19 +318,19 @@
         "plan": 56
       }
     },
-    "url": "https://hakgun.pages.dev/apt/bp-101/",
-    "region_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/",
-    "dong_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/sipjeong-dong/",
-    "fee_meter_url": "https://apt-fee-meter.pages.dev/complex/A10023810/",
+    "url": "https://hakgun.net/apt/bp-101/",
+    "region_url": "https://hakgun.net/region/incheon-bupyeong-gu/",
+    "dong_url": "https://hakgun.net/region/incheon-bupyeong-gu/sipjeong-dong/",
+    "fee_meter_url": "https://aptfee.hakgun.net/complex/A10023810/",
     "data_quality": {
       "incheon_hira_amenities": "pediatric_clinic_dist_m, pediatric_clinic_1km and pharmacy_1km are null for Incheon complexes because source HIRA coverage for Incheon is incomplete in this snapshot; they are excluded from the life/infant scores for Incheon."
     }
   },
   "links": {
-    "hakgun": "https://hakgun.pages.dev/",
-    "wizard": "https://hakgun.pages.dev/#recommendHero",
-    "directory": "https://hakgun.pages.dev/region/",
-    "fee_meter": "https://apt-fee-meter.pages.dev/",
+    "hakgun": "https://hakgun.net/",
+    "wizard": "https://hakgun.net/#recommendHero",
+    "directory": "https://hakgun.net/region/",
+    "fee_meter": "https://aptfee.hakgun.net/",
     "littly": "https://litt.ly/cranbeldor"
   },
   "meta": {

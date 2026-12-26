@@ -6,7 +6,7 @@
     "sido": null,
     "region": "bp",
     "region_label": "부평구",
-    "region_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/",
+    "region_url": "https://hakgun.net/region/incheon-bupyeong-gu/",
     "budget_max_eok": 5.0,
     "budget_min_eok": null,
     "min_school_score": null,
@@ -68,10 +68,10 @@
           "plan": 71
         }
       },
-      "url": "https://hakgun.pages.dev/apt/bp-107/",
-      "region_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/",
-      "dong_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/bugae-dong/",
-      "fee_meter_url": "https://apt-fee-meter.pages.dev/complex/A40373010/",
+      "url": "https://hakgun.net/apt/bp-107/",
+      "region_url": "https://hakgun.net/region/incheon-bupyeong-gu/",
+      "dong_url": "https://hakgun.net/region/incheon-bupyeong-gu/bugae-dong/",
+      "fee_meter_url": "https://aptfee.hakgun.net/complex/A40373010/",
       "data_quality": {
         "incheon_hira_amenities": true
       }
@@ -119,10 +119,10 @@
           "plan": 69
         }
       },
-      "url": "https://hakgun.pages.dev/apt/bp-06/",
-      "region_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/",
-      "dong_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/galsan-dong/",
-      "fee_meter_url": "https://apt-fee-meter.pages.dev/complex/A40375111/",
+      "url": "https://hakgun.net/apt/bp-06/",
+      "region_url": "https://hakgun.net/region/incheon-bupyeong-gu/",
+      "dong_url": "https://hakgun.net/region/incheon-bupyeong-gu/galsan-dong/",
+      "fee_meter_url": "https://aptfee.hakgun.net/complex/A40375111/",
       "data_quality": {
         "incheon_hira_amenities": true
       }
@@ -170,10 +170,10 @@
           "plan": 69
         }
       },
-      "url": "https://hakgun.pages.dev/apt/bp-130/",
-      "region_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/",
-      "dong_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/bugae-dong/",
-      "fee_meter_url": "https://apt-fee-meter.pages.dev/complex/A40373105/",
+      "url": "https://hakgun.net/apt/bp-130/",
+      "region_url": "https://hakgun.net/region/incheon-bupyeong-gu/",
+      "dong_url": "https://hakgun.net/region/incheon-bupyeong-gu/bugae-dong/",
+      "fee_meter_url": "https://aptfee.hakgun.net/complex/A40373105/",
       "data_quality": {
         "incheon_hira_amenities": true
       }
@@ -221,10 +221,10 @@
           "plan": 68
         }
       },
-      "url": "https://hakgun.pages.dev/apt/bp-161/",
-      "region_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/",
-      "dong_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/bugae-dong/",
-      "fee_meter_url": "https://apt-fee-meter.pages.dev/complex/A40372803/",
+      "url": "https://hakgun.net/apt/bp-161/",
+      "region_url": "https://hakgun.net/region/incheon-bupyeong-gu/",
+      "dong_url": "https://hakgun.net/region/incheon-bupyeong-gu/bugae-dong/",
+      "fee_meter_url": "https://aptfee.hakgun.net/complex/A40372803/",
       "data_quality": {
         "incheon_hira_amenities": true
       }
@@ -272,20 +272,20 @@
           "plan": 68
         }
       },
-      "url": "https://hakgun.pages.dev/apt/bp-116/",
-      "region_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/",
-      "dong_url": "https://hakgun.pages.dev/region/incheon-bupyeong-gu/sangok-dong/",
-      "fee_meter_url": "https://apt-fee-meter.pages.dev/complex/A40377312/",
+      "url": "https://hakgun.net/apt/bp-116/",
+      "region_url": "https://hakgun.net/region/incheon-bupyeong-gu/",
+      "dong_url": "https://hakgun.net/region/incheon-bupyeong-gu/sangok-dong/",
+      "fee_meter_url": "https://aptfee.hakgun.net/complex/A40377312/",
       "data_quality": {
         "incheon_hira_amenities": true
       }
     }
   ],
   "links": {
-    "hakgun": "https://hakgun.pages.dev/",
-    "wizard": "https://hakgun.pages.dev/#recommendHero",
-    "directory": "https://hakgun.pages.dev/region/",
-    "fee_meter": "https://apt-fee-meter.pages.dev/",
+    "hakgun": "https://hakgun.net/",
+    "wizard": "https://hakgun.net/#recommendHero",
+    "directory": "https://hakgun.net/region/",
+    "fee_meter": "https://aptfee.hakgun.net/",
     "littly": "https://litt.ly/cranbeldor"
   },
   "meta": {

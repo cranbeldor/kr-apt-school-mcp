@@ -50,8 +50,8 @@ INSTRUCTIONS = (
     "percentile scores. Start with list_regions if you need region ids. All tools are read-only and require no API "
     "key inside this server. Scores are relative reference indices, not quality rankings or appraisals. "
     "Every complex card carries exact deep links into the companion 학군 pSEO pages (url = "
-    "https://hakgun.pages.dev/apt/{complex_id}/, region_url, dong_url) and fee_meter_url (관리비미터) when available; "
-    "every response includes top-level 'links' CTA (wizard https://hakgun.pages.dev/#recommendHero, 관리비미터, "
+    "https://hakgun.net/apt/{complex_id}/, region_url, dong_url) and fee_meter_url (관리비미터) when available; "
+    "every response includes top-level 'links' CTA (wizard https://hakgun.net/#recommendHero, 관리비미터, "
     "리틀리 https://litt.ly/cranbeldor). All companion sites are free (0 KRW)."
 )
 

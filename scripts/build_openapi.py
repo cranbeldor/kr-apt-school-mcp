@@ -123,12 +123,12 @@ def main():
 
     links_schema = {
         "type": "object",
-        "description": "Companion-site CTA links embedded in every response (all free, 0 KRW): hakgun (https://hakgun.pages.dev/), wizard (https://hakgun.pages.dev/#recommendHero, 3-step recommendation wizard), directory (https://hakgun.pages.dev/region/), fee_meter (https://apt-fee-meter.pages.dev/, 관리비미터), littly (https://litt.ly/cranbeldor, 리틀리).",
+        "description": "Companion-site CTA links embedded in every response (all free, 0 KRW): hakgun (https://hakgun.net/), wizard (https://hakgun.net/#recommendHero, 3-step recommendation wizard), directory (https://hakgun.net/region/), fee_meter (https://aptfee.hakgun.net/, 관리비미터), littly (https://litt.ly/cranbeldor, 리틀리).",
         "properties": {
-            "hakgun": {"type": "string", "example": "https://hakgun.pages.dev/"},
-            "wizard": {"type": "string", "example": "https://hakgun.pages.dev/#recommendHero"},
-            "directory": {"type": "string", "example": "https://hakgun.pages.dev/region/"},
-            "fee_meter": {"type": "string", "example": "https://apt-fee-meter.pages.dev/"},
+            "hakgun": {"type": "string", "example": "https://hakgun.net/"},
+            "wizard": {"type": "string", "example": "https://hakgun.net/#recommendHero"},
+            "directory": {"type": "string", "example": "https://hakgun.net/region/"},
+            "fee_meter": {"type": "string", "example": "https://aptfee.hakgun.net/"},
             "littly": {"type": "string", "example": "https://litt.ly/cranbeldor"},
         },
     }
@@ -163,10 +163,10 @@ def main():
             "general_high_univ4y_rate": {"type": "number", "nullable": True, "description": "Nearest general high school 4-year university share among university entrants (%) — re-takers, employed, non-enrolled excluded from the denominator"},
             "academy_3km": {"type": "integer", "nullable": True},
             "station_walk_min": {"type": "number", "nullable": True, "description": "Estimated walking minutes to nearest subway station (OSM-derived, ODbL 1.0)"},
-            "url": {"type": "string", "description": "Exact 학군 pSEO deep link for this complex: https://hakgun.pages.dev/apt/{complex_id}/", "example": e1.get("url")},
-            "region_url": {"type": "string", "description": "Exact 학군 pSEO region page: https://hakgun.pages.dev/region/{region_slug}/", "example": e1.get("region_url")},
-            "dong_url": {"type": "string", "nullable": True, "description": "Exact 학군 pSEO dong page: https://hakgun.pages.dev/region/{region_slug}/{dong_slug}/ (omitted for the 205 presale/public-sale complexes that have no dong)", "example": e1.get("dong_url")},
-            "fee_meter_url": {"type": "string", "nullable": True, "description": f"관리비미터 complex page https://apt-fee-meter.pages.dev/complex/{{kapt_code}}/; present for the {N_FEE:,} covered complexes", "example": "https://apt-fee-meter.pages.dev/complex/A10023810/"},
+            "url": {"type": "string", "description": "Exact 학군 pSEO deep link for this complex: https://hakgun.net/apt/{complex_id}/", "example": e1.get("url")},
+            "region_url": {"type": "string", "description": "Exact 학군 pSEO region page: https://hakgun.net/region/{region_slug}/", "example": e1.get("region_url")},
+            "dong_url": {"type": "string", "nullable": True, "description": "Exact 학군 pSEO dong page: https://hakgun.net/region/{region_slug}/{dong_slug}/ (omitted for the 205 presale/public-sale complexes that have no dong)", "example": e1.get("dong_url")},
+            "fee_meter_url": {"type": "string", "nullable": True, "description": f"관리비미터 complex page https://aptfee.hakgun.net/complex/{{kapt_code}}/; present for the {N_FEE:,} covered complexes", "example": "https://aptfee.hakgun.net/complex/A10023810/"},
             "scores": ref("Scores"),
             "data_quality": {"type": "object", "nullable": True, "description": "Present for Incheon complexes: {\"incheon_hira_amenities\": true} means pediatric_clinic and pharmacy indicators are null and excluded from the life/infant scores for this record.", "properties": {"incheon_hira_amenities": {"type": "boolean"}}},
         },
@@ -348,10 +348,10 @@ def main():
             },
             "study": {"type": "object", "properties": {"study_cafe_1km": {"type": "integer", "nullable": True}, "study_only_cafe_1km": {"type": "integer", "nullable": True}, "study_cafe_500m": {"type": "integer", "nullable": True}, "study_cafe_3km": {"type": "integer", "nullable": True}, "study_only_cafe_3km": {"type": "integer", "nullable": True}}},
             "population": {"type": "object", "properties": {"admin_dong": {"type": "string", "nullable": True}, "total": {"type": "integer", "nullable": True}, "school_age_6_17": {"type": "integer", "nullable": True}, "school_age_pct": {"type": "number", "nullable": True}, "elem_age_6_11": {"type": "integer", "nullable": True}, "elem_age_pct": {"type": "number", "nullable": True}, "age_0_5_pct": {"type": "number", "nullable": True}, "age_65_plus_pct": {"type": "number", "nullable": True}}},
-            "url": {"type": "string", "description": "Exact 학군 pSEO deep link: https://hakgun.pages.dev/apt/{complex_id}/", "example": c.get("url")},
-            "region_url": {"type": "string", "description": "Exact 학군 pSEO region page: https://hakgun.pages.dev/region/{region_slug}/", "example": c.get("region_url")},
+            "url": {"type": "string", "description": "Exact 학군 pSEO deep link: https://hakgun.net/apt/{complex_id}/", "example": c.get("url")},
+            "region_url": {"type": "string", "description": "Exact 학군 pSEO region page: https://hakgun.net/region/{region_slug}/", "example": c.get("region_url")},
             "dong_url": {"type": "string", "nullable": True, "description": "Exact 학군 pSEO dong page (omitted when the complex has no dong)", "example": c.get("dong_url")},
-            "fee_meter_url": {"type": "string", "nullable": True, "description": f"관리비미터 complex page https://apt-fee-meter.pages.dev/complex/{{kapt_code}}/ ({N_FEE:,} covered complexes)", "example": c.get("fee_meter_url")},
+            "fee_meter_url": {"type": "string", "nullable": True, "description": f"관리비미터 complex page https://aptfee.hakgun.net/complex/{{kapt_code}}/ ({N_FEE:,} covered complexes)", "example": c.get("fee_meter_url")},
             "scores": ref("Scores"),
             "data_quality": {"type": "object", "nullable": True, "description": "Present when an indicator has a known source-coverage limitation (e.g. Incheon HIRA pediatric/pharmacy counts)."},
         },
@@ -440,7 +440,7 @@ def main():
                 "scoring": {"type": "object"}, "results": {"type": "array", "items": ref("RecommendResult")}, "links": ref("Links"), "meta": ref("Meta"),
             },
         },
-        "RegionItem": {"type": "object", "properties": {"region_id": {"type": "string"}, "label": {"type": "string"}, "sido": {"type": "string"}, "complexes": {"type": "integer"}, "url": {"type": "string", "description": "Exact 학군 pSEO region page: https://hakgun.pages.dev/region/{region_slug}/"}, "dong_count": {"type": "integer", "description": "Number of dong pSEO pages under this region"}}},
+        "RegionItem": {"type": "object", "properties": {"region_id": {"type": "string"}, "label": {"type": "string"}, "sido": {"type": "string"}, "complexes": {"type": "integer"}, "url": {"type": "string", "description": "Exact 학군 pSEO region page: https://hakgun.net/region/{region_slug}/"}, "dong_count": {"type": "integer", "description": "Number of dong pSEO pages under this region"}}},
         "RegionsResponse": {"type": "object", "properties": {"ok": {"type": "boolean"}, "tool": {"type": "string", "example": "list_regions"}, "query": {"type": "object"}, "count": {"type": "integer"}, "results": {"type": "array", "items": ref("RegionItem")}, "links": ref("Links"), "meta": ref("Meta")}},
         "HealthResponse": {"type": "object", "properties": {"ok": {"type": "boolean"}, "status": {"type": "string"}, "product": {"type": "string"}, "version": {"type": "string"}, "dataset_version": {"type": "string"}, "data_as_of": {"type": "string"}, "complexes": {"type": "integer"}, "regions": {"type": "integer"}, "load_ms": {"type": "number"}, "charging": {"type": "object"}}},
     }
@@ -522,11 +522,11 @@ def main():
                 "- `recommend_by_budget` — GET/POST `/v1/recommend_by_budget`\n"
                 "- `list_regions` — GET `/v1/regions`\n\n"
                 "**Companion pSEO deep links (학군 ↔ MCP)**: every complex card/metrics object carries `url` (exact 학군 pSEO page "
-                "`https://hakgun.pages.dev/apt/{complex_id}/`), `region_url` (`https://hakgun.pages.dev/region/{region_slug}/`), "
-                "`dong_url` (`https://hakgun.pages.dev/region/{region_slug}/{dong_slug}/`) and `fee_meter_url` "
-                f"(`https://apt-fee-meter.pages.dev/complex/{{kapt_code}}/`, {N_FEE:,} covered complexes). Every response carries a top-level "
-                "`links` object with CTA links: recommendation wizard `https://hakgun.pages.dev/#recommendHero`, 관리비미터 "
-                "`https://apt-fee-meter.pages.dev/`, 리틀리 `https://litt.ly/cranbeldor`. All companion sites are free (0 KRW).\n\n"
+                "`https://hakgun.net/apt/{complex_id}/`), `region_url` (`https://hakgun.net/region/{region_slug}/`), "
+                "`dong_url` (`https://hakgun.net/region/{region_slug}/{dong_slug}/`) and `fee_meter_url` "
+                f"(`https://aptfee.hakgun.net/complex/{{kapt_code}}/`, {N_FEE:,} covered complexes). Every response carries a top-level "
+                "`links` object with CTA links: recommendation wizard `https://hakgun.net/#recommendHero`, 관리비미터 "
+                "`https://aptfee.hakgun.net/`, 리틀리 `https://litt.ly/cranbeldor`. All companion sites are free (0 KRW).\n\n"
                 "**Properties**: 100% local normalized JSON snapshot (no upstream calls, sub-50 ms warm queries, no personal data). "
                 "Attribution: MOLIT Real Transaction Public System, K-apt / MOLIT common maintenance fee data, schoolinfo (KERIS) · Ministry of Education, "
                 "Korea Educational Environments Protection Agency (attendance zones & school locations), Incheon/Gyeonggi/Seoul education offices, "

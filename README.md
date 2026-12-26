@@ -8,14 +8,14 @@
 
 **Korean apartment · resale price · maintenance fee · school data — MCP server and REST API for Seoul, Gyeonggi, Incheon, Busan, Daegu, Daejeon, Gwangju, Ulsan, and Sejong.**
 
-A self-contained, zero-dependency Python package (standard library only) that serves a normalized 2026-12-23 snapshot of **12,498 apartment complexes across 93 city/district regions** in South Korea (Seoul Capital Area + Busan, Daegu, Daejeon, Gwangju, Ulsan, Sejong). The companion **학군** site (<https://hakgun.pages.dev>, v2.2) covers **12,498 complexes across 93 regions** (capital area 10,563 + 11 local districts 1,935: Busan 4 · Daegu 2 · Daejeon 2 · Gwangju Nam-gu · Ulsan Nam-gu · Sejong) and this package bundles the matching 12,498-complex snapshot described below. It exposes three data tools plus a region helper over **MCP (stdio, Streamable HTTP — MCP 2026-07-28 stateless modern protocol + legacy dual-era, legacy HTTP+SSE)**, **REST (RapidAPI-ready OpenAPI 3.0.3)**, **CLI**, and as an **Apify Actor / Server Actor**.
+A self-contained, zero-dependency Python package (standard library only) that serves a normalized 2026-12-23 snapshot of **12,498 apartment complexes across 93 city/district regions** in South Korea (Seoul Capital Area + Busan, Daegu, Daejeon, Gwangju, Ulsan, Sejong). The companion **학군** site (<https://hakgun.net>, v2.2) covers **12,498 complexes across 93 regions** (capital area 10,563 + 11 local districts 1,935: Busan 4 · Daegu 2 · Daejeon 2 · Gwangju Nam-gu · Ulsan Nam-gu · Sejong) and this package bundles the matching 12,498-complex snapshot described below. It exposes three data tools plus a region helper over **MCP (stdio, Streamable HTTP — MCP 2026-07-28 stateless modern protocol + legacy dual-era, legacy HTTP+SSE)**, **REST (RapidAPI-ready OpenAPI 3.0.3)**, **CLI**, and as an **Apify Actor / Server Actor**.
 
 > Built for AI agents (Claude, ChatGPT, Gemini, Cursor, n8n) and developers who need structured, English-keyed Korean housing data without parsing MOLIT, K-apt, schoolinfo, and education-office files or managing public-data API keys.
 
 > **Live, free and read-only:** `POST https://kr-apt-school-mcp.onrender.com/mcp` · `GET https://kr-apt-school-mcp.onrender.com/healthz` · source: <https://github.com/cranbeldor/kr-apt-school-mcp> · ODbL 1.0 offer: <https://cranbeldor.github.io/kr-apt-school-mcp/odbl/osm_derived_fields.json.gz>
 > The live instance runs on Render's free tier (0.1 CPU · 512 MB RAM · spins down after inactivity, so the first request after a sleep may take a while to wake). No API key, no payment, no write operations.
 
-> **Free Korean housing & finance tools from the same maintainer:** [학군 — 아파트·학군 비교 (hakgun.pages.dev)](https://hakgun.pages.dev) · [관리비미터 — 아파트 관리비 비교 (apt-fee-meter.pages.dev)](https://apt-fee-meter.pages.dev) · [계산해봄 — 2026 세금·생활 계산기 (cranbeldor.github.io)](https://cranbeldor.github.io/) · [리틀리 — 디지털 템플릿·가이드 (litt.ly/cranbeldor)](https://litt.ly/cranbeldor)
+> **Free Korean housing & finance tools from the same maintainer:** [학군 — 아파트·학군 비교 (hakgun.net)](https://hakgun.net) · [관리비미터 — 아파트 관리비 비교 (aptfee.hakgun.net)](https://aptfee.hakgun.net) · [계산해봄 — 2026 세금·생활 계산기 (cranbeldor.github.io)](https://cranbeldor.github.io/) · [리틀리 — 디지털 템플릿·가이드 (litt.ly/cranbeldor)](https://litt.ly/cranbeldor)
 
 ---
 
@@ -30,7 +30,7 @@ A self-contained, zero-dependency Python package (standard library only) that se
 - **Three transports, one core** — MCP stdio, MCP Streamable HTTP (`POST /mcp`), MCP HTTP+SSE (`/sse` + `/messages`), REST `/v1/*`, CLI — all share the same query engine.
 - **2026 MCP standard** — `POST /mcp` serves the **MCP 2026-07-28 stateless** protocol (`server/discover`, per-request `_meta`, `MCP-Protocol-Version` / `Mcp-Method` / `Mcp-Name` headers, `resultType: "complete"`) and remains dual-era compatible with initialize-based clients (`2025-11-25`, `2025-06-18`, `2025-03-26`, `2024-11-05`).
 - **Registry-ready** — `server.json` (official MCP Registry), `glama.json`, `smithery.yaml` and `.actor/pay_per_event.json` are included; validate with `python scripts/preflight_registry.py`. (This is the free, non-monetized release: no paid plan or x402 template is shipped.)
-- **Companion pSEO deep links (학군 ↔ MCP)** — every complex card / metrics object carries exact deep links into the companion **학군** pSEO pages (`url` = `https://hakgun.pages.dev/apt/{complex_id}/`, `region_url`, `dong_url`) and **관리비미터** (`fee_meter_url` = `https://apt-fee-meter.pages.dev/complex/{kapt_code}/`, 12,155 covered complexes); every response carries a top-level `links` CTA object (recommendation wizard `https://hakgun.pages.dev/#recommendHero`, 관리비미터, 리틀리 `https://litt.ly/cranbeldor`). See [Companion pSEO deep links](#companion-pseo-deep-links-학군--mcp).
+- **Companion pSEO deep links (학군 ↔ MCP)** — every complex card / metrics object carries exact deep links into the companion **학군** pSEO pages (`url` = `https://hakgun.net/apt/{complex_id}/`, `region_url`, `dong_url`) and **관리비미터** (`fee_meter_url` = `https://aptfee.hakgun.net/complex/{kapt_code}/`, 12,158 covered complexes); every response carries a top-level `links` CTA object (recommendation wizard `https://hakgun.net/#recommendHero`, 관리비미터, 리틀리 `https://litt.ly/cranbeldor`). See [Companion pSEO deep links](#companion-pseo-deep-links-학군--mcp).
 
 ---
 
@@ -62,15 +62,15 @@ Auxiliary endpoints: `GET /health` and `GET /healthz` (status + charging stats),
 
 ### Companion pSEO deep links (학군 ↔ MCP)
 
-The MCP responses are wired bidirectionally with the companion **학군** pSEO site (`https://hakgun.pages.dev`). As of 2026-12-25 (v2.2) the live site covers **12,498 complexes · 93 regions · 1,129 dong** (수도권 10,563 + 지방 11개 구 1,935: 부산 4·대구 2·대전 2·광주 남구·울산 남구·세종; 13,721 static pages). The link map bundled here was built 2026-12-25 for the 12,498-complex snapshot (13,721 pages: 12,498 complex + 93 region + 1,129 dong + 1 directory), and **관리비미터** (`https://apt-fee-meter.pages.dev`, 12,155 complex pages). All companion sites are free (0 KRW). The link map is built from the confirmed URL map by `scripts/build_pseo_links.py` into `data/pseo_links.json.gz` and cross-checked 1:1 against the dataset.
+The MCP responses are wired bidirectionally with the companion **학군** pSEO site (`https://hakgun.net`). As of 2026-12-25 (v2.2) the live site covers **12,498 complexes · 93 regions · 1,129 dong** (수도권 10,563 + 지방 11개 구 1,935: 부산 4·대구 2·대전 2·광주 남구·울산 남구·세종; 13,721 static pages). The link map bundled here was built 2026-12-25 for the 12,498-complex snapshot (13,721 pages: 12,498 complex + 93 region + 1,129 dong + 1 directory), and **관리비미터** (`https://aptfee.hakgun.net`, 12,158 complex pages). All companion sites are free (0 KRW). The link map is built from the confirmed URL map by `scripts/build_pseo_links.py` into `data/pseo_links.json.gz` and cross-checked 1:1 against the dataset.
 
 | Field | Where | Value |
 |---|---|---|
-| `url` | every complex card (`search_complex`, `recommend_by_budget`) and `get_complex_metrics.complex` | `https://hakgun.pages.dev/apt/{complex_id}/` (e.g. `https://hakgun.pages.dev/apt/bp-101/`) |
-| `region_url` | same objects, plus `query.region_url` when a region filter is given | `https://hakgun.pages.dev/region/{region_slug}/` (e.g. `https://hakgun.pages.dev/region/incheon-bupyeong-gu/`) |
-| `dong_url` | same objects (omitted for the 205 presale/public-sale complexes without a dong) | `https://hakgun.pages.dev/region/{region_slug}/{dong_slug}/` |
-| `fee_meter_url` | same objects (12,155 covered complexes) | `https://apt-fee-meter.pages.dev/complex/{kapt_code}/` (e.g. `https://apt-fee-meter.pages.dev/complex/A10023810/`) |
-| `links` | top level of every response (and MCP error payloads) | `{"hakgun": "https://hakgun.pages.dev/", "wizard": "https://hakgun.pages.dev/#recommendHero", "directory": "https://hakgun.pages.dev/region/", "fee_meter": "https://apt-fee-meter.pages.dev/", "littly": "https://litt.ly/cranbeldor"}` |
+| `url` | every complex card (`search_complex`, `recommend_by_budget`) and `get_complex_metrics.complex` | `https://hakgun.net/apt/{complex_id}/` (e.g. `https://hakgun.net/apt/bp-101/`) |
+| `region_url` | same objects, plus `query.region_url` when a region filter is given | `https://hakgun.net/region/{region_slug}/` (e.g. `https://hakgun.net/region/incheon-bupyeong-gu/`) |
+| `dong_url` | same objects (omitted for the 205 presale/public-sale complexes without a dong) | `https://hakgun.net/region/{region_slug}/{dong_slug}/` |
+| `fee_meter_url` | same objects (12,158 covered complexes) | `https://aptfee.hakgun.net/complex/{kapt_code}/` (e.g. `https://aptfee.hakgun.net/complex/A10023810/`) |
+| `links` | top level of every response (and MCP error payloads) | `{"hakgun": "https://hakgun.net/", "wizard": "https://hakgun.net/#recommendHero", "directory": "https://hakgun.net/region/", "fee_meter": "https://aptfee.hakgun.net/", "littly": "https://litt.ly/cranbeldor"}` |
 | `url`, `dong_count` | each `list_regions` row | exact 학군 region page + number of dong pages under it |
 | `pseo_links` | `/v1/meta` and the `kr-apt://meta` MCP resource | counts, URL patterns and CTA links |
 
@@ -80,15 +80,15 @@ Example (`GET /v1/search_complex?q=중흥&limit=1`, excerpt):
 {
   "results": [{
     "id": "gA42084906", "name": "중흥마을(주공)",
-    "url": "https://hakgun.pages.dev/apt/gA42084906/",
-    "region_url": "https://hakgun.pages.dev/region/gyeonggi-bucheon-si-wonmi-gu/",
-    "dong_url": "https://hakgun.pages.dev/region/gyeonggi-bucheon-si-wonmi-gu/jung-dong/"
+    "url": "https://hakgun.net/apt/gA42084906/",
+    "region_url": "https://hakgun.net/region/gyeonggi-bucheon-si-wonmi-gu/",
+    "dong_url": "https://hakgun.net/region/gyeonggi-bucheon-si-wonmi-gu/jung-dong/"
   }],
   "links": {
-    "hakgun": "https://hakgun.pages.dev/",
-    "wizard": "https://hakgun.pages.dev/#recommendHero",
-    "directory": "https://hakgun.pages.dev/region/",
-    "fee_meter": "https://apt-fee-meter.pages.dev/",
+    "hakgun": "https://hakgun.net/",
+    "wizard": "https://hakgun.net/#recommendHero",
+    "directory": "https://hakgun.net/region/",
+    "fee_meter": "https://aptfee.hakgun.net/",
     "littly": "https://litt.ly/cranbeldor"
   }
 }
@@ -733,7 +733,7 @@ Use the contact / Issues link on the marketplace listing (Apify Store or RapidAP
 
 ### 개요
 
-**kr-apt-school-mcp**는 전국 93개 시·군·구 아파트 단지 **12,498곳**의 공공데이터 정제 스냅샷(2026-12-23, v1.9.4)을 AI 에이전트와 개발자에게 AI 친화적 JSON으로 제공하는 **MCP 서버 겸 REST API**입니다. 자매 사이트 **`학군`**(<https://hakgun.pages.dev>)은 2026-12-25 v2.2 기준 **12,498단지 · 93개 지역**(수도권 10,563 + 지방 11개 구 1,935: 부산 4·대구 2·대전 2·광주 남구·울산 남구·세종, 1,129개 동)을 제공하며, 이 MCP 패키지의 내장 스냅샷도 같은 12,498단지·93개 지역(2026-12-23, v1.9.4) 기준입니다. 외부 API 키나 실시간 공공 API 호출 없이 로컬 정제 JSON으로 즉시 응답합니다(브라우저·프록시 왕복 제외, 프로세스 내 웜 응답 약 1ms, 목표 서버 응답 < 50ms). 데이터 갱신은 버전이 붙은 스냅샷 단위이며 SLA는 없습니다. 현재 버전은 `GET /health` 또는 `GET /v1/meta`의 `dataset_version`·`data_as_of`에서 확인할 수 있습니다.
+**kr-apt-school-mcp**는 전국 93개 시·군·구 아파트 단지 **12,498곳**의 공공데이터 정제 스냅샷(2026-12-23, v1.9.4)을 AI 에이전트와 개발자에게 AI 친화적 JSON으로 제공하는 **MCP 서버 겸 REST API**입니다. 자매 사이트 **`학군`**(<https://hakgun.net>)은 2026-12-25 v2.2 기준 **12,498단지 · 93개 지역**(수도권 10,563 + 지방 11개 구 1,935: 부산 4·대구 2·대전 2·광주 남구·울산 남구·세종, 1,129개 동)을 제공하며, 이 MCP 패키지의 내장 스냅샷도 같은 12,498단지·93개 지역(2026-12-23, v1.9.4) 기준입니다. 외부 API 키나 실시간 공공 API 호출 없이 로컬 정제 JSON으로 즉시 응답합니다(브라우저·프록시 왕복 제외, 프로세스 내 웜 응답 약 1ms, 목표 서버 응답 < 50ms). 데이터 갱신은 버전이 붙은 스냅샷 단위이며 SLA는 없습니다. 현재 버전은 `GET /health` 또는 `GET /v1/meta`의 `dataset_version`·`data_as_of`에서 확인할 수 있습니다.
 
 ### 제공 툴
 
@@ -742,7 +742,7 @@ Use the contact / Issues link on the marketplace listing (Apify Store or RapidAP
 3. **`recommend_by_budget`** — 예산·지역 안에서 아이 나이 프로필(`infant`/`elem`/`mid`/`high`/`plan`)과 `school_weight`(0~1) 또는 사용자 정의 축 `weights`로 단지를 정렬하는 참고 도구. `limit` 1~20(기본 10)·`offset` 0~100, `min_households`·`built_after`·`min_sale_count_3m` 필터 지원. 응답의 각 항목은 `order`(정렬 순번)와 `score_breakdown`(점수 산출 내역), 제외 수(`coord_approx`, `no_price`, `over_budget`, `filtered_out`, `insufficient_data`)를 포함합니다. **우열 평가나 추천 보증이 아닌 사용자 가중치 기반 상대 백분위 정렬입니다.**
 4. **`list_regions`** — 93개 지역 ID·라벨·시도·단지 수 목록(무료). 각 행에 `학군` 지역 페이지 `url`과 `dong_count`를 포함합니다.
 
-**반환 링크(학군 ↔ MCP 양방향 연동)**: 모든 단지 항목에는 `url`(`https://hakgun.pages.dev/apt/{complex_id}/`), `region_url`(`https://hakgun.pages.dev/region/{region_slug}/`), `dong_url`(`https://hakgun.pages.dev/region/{region_slug}/{dong_slug}/`, 동 없는 분양·공공분양 205곳은 생략), 관리비미터 페이지가 있는 12,155곳에는 `fee_meter_url`(`https://apt-fee-meter.pages.dev/complex/{kapt_code}/`)이 붙습니다. 모든 응답 최상위 `links`에는 메인 마법사(`https://hakgun.pages.dev/#recommendHero`), 관리비미터(`https://apt-fee-meter.pages.dev/`), 리틀리(`https://litt.ly/cranbeldor`) CTA가 들어 있습니다(모두 무료). 링크 맵은 `scripts/build_pseo_links.py`가 확정 URL 매핑으로부터 `data/pseo_links.json.gz`로 생성하며 데이터셋과 1:1 대조합니다.
+**반환 링크(학군 ↔ MCP 양방향 연동)**: 모든 단지 항목에는 `url`(`https://hakgun.net/apt/{complex_id}/`), `region_url`(`https://hakgun.net/region/{region_slug}/`), `dong_url`(`https://hakgun.net/region/{region_slug}/{dong_slug}/`, 동 없는 분양·공공분양 205곳은 생략), 관리비미터 페이지가 있는 12,158곳에는 `fee_meter_url`(`https://aptfee.hakgun.net/complex/{kapt_code}/`)이 붙습니다. 모든 응답 최상위 `links`에는 메인 마법사(`https://hakgun.net/#recommendHero`), 관리비미터(`https://aptfee.hakgun.net/`), 리틀리(`https://litt.ly/cranbeldor`) CTA가 들어 있습니다(모두 무료). 링크 맵은 `scripts/build_pseo_links.py`가 확정 URL 매핑으로부터 `data/pseo_links.json.gz`로 생성하며 데이터셋과 1:1 대조합니다.
 
 ### 사용 예시
 

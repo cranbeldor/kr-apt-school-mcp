@@ -17,7 +17,7 @@ Covers:
   J. MCP 2026-07-28 stateless Streamable HTTP (dual-era)
   K. Security hardening & strict input validation
   L. Registry / marketplace package (server.json, Glama, Smithery, Apify PPE, free-only)
-  M. pSEO deep links — 학군 (hakgun.pages.dev) ↔ MCP bidirectional links (19 checks)
+  M. pSEO deep links — 학군 (hakgun.net) ↔ MCP bidirectional links (19 checks)
 """
 from __future__ import annotations
 
@@ -904,23 +904,23 @@ def main():
         shutil.rmtree(tmpd, ignore_errors=True)
 
     # =====================================================================================
-    section("M. pSEO deep links — 학군 (hakgun.pages.dev) ↔ MCP bidirectional links")
+    section("M. pSEO deep links — 학군 (hakgun.net) ↔ MCP bidirectional links")
     # =====================================================================================
     from kr_apt_mcp.data import COMPANION_CTA
-    HAKGUN = "https://hakgun.pages.dev"
+    HAKGUN = "https://hakgun.net"
     CTA_EXPECT = {
-        "hakgun": "https://hakgun.pages.dev/",
-        "wizard": "https://hakgun.pages.dev/#recommendHero",
-        "directory": "https://hakgun.pages.dev/region/",
-        "fee_meter": "https://apt-fee-meter.pages.dev/",
+        "hakgun": "https://hakgun.net/",
+        "wizard": "https://hakgun.net/#recommendHero",
+        "directory": "https://hakgun.net/region/",
+        "fee_meter": "https://aptfee.hakgun.net/",
         "littly": "https://litt.ly/cranbeldor",
     }
     pseo_counts = (ds.pseo or {}).get("counts", {})
-    check("M1 pseo link map loaded: 12,498 complexes + 93 regions + 1,129 dongs = 13,721 학군 pages, 12,155 관리비미터 pages",
+    check("M1 pseo link map loaded: 12,498 complexes + 93 regions + 1,129 dongs = 13,721 학군 pages, 12,158 관리비미터 pages",
           len(ds.pseo_complexes) == 12498 and len(ds.pseo_regions) == 93
           and sum(len(r.get("dongs") or {}) for r in ds.pseo_regions.values()) == 1129
-          and pseo_counts.get("pages_total") == 13721 and len(ds.pseo_fee_codes) == 12155, pseo_counts)
-    check("M2 every dataset complex maps to its exact pSEO URL https://hakgun.pages.dev/apt/{id}/",
+          and pseo_counts.get("pages_total") == 13721 and len(ds.pseo_fee_codes) == 12158, pseo_counts)
+    check("M2 every dataset complex maps to its exact pSEO URL https://hakgun.net/apt/{id}/",
           all(ds.pseo_complexes.get(it["id"]) == f"{HAKGUN}/apt/{it['id']}/" for it in ds.items))
     region_urls_ok = True
     dong_urls_ok = True
@@ -942,21 +942,21 @@ def main():
           and rs_link["links"] == CTA_EXPECT, (cards_link[0].get("url"), rs_link["links"].get("wizard")))
     check("M6 중흥 cards include 관리비미터 fee_meter_url for covered complexes (24 of 25) with exact kapt_code URL",
           sum(1 for c in cards_link if c.get("fee_meter_url")) == 24
-          and all(c["fee_meter_url"] == f"https://apt-fee-meter.pages.dev/complex/{c['kapt_code']}/" for c in cards_link if c.get("fee_meter_url")))
+          and all(c["fee_meter_url"] == f"https://aptfee.hakgun.net/complex/{c['kapt_code']}/" for c in cards_link if c.get("fee_meter_url")))
     rm_link = ds.get_complex_metrics(id="bp-101")
     cm_link = rm_link["complex"]
     check("M7 get_complex_metrics(bp-101) exposes exact 학군 deep links + 관리비미터 complex page + CTA",
-          cm_link.get("url") == "https://hakgun.pages.dev/apt/bp-101/"
-          and cm_link.get("region_url") == "https://hakgun.pages.dev/region/incheon-bupyeong-gu/"
-          and cm_link.get("dong_url") == "https://hakgun.pages.dev/region/incheon-bupyeong-gu/sipjeong-dong/"
-          and cm_link.get("fee_meter_url") == "https://apt-fee-meter.pages.dev/complex/A10023810/"
+          cm_link.get("url") == "https://hakgun.net/apt/bp-101/"
+          and cm_link.get("region_url") == "https://hakgun.net/region/incheon-bupyeong-gu/"
+          and cm_link.get("dong_url") == "https://hakgun.net/region/incheon-bupyeong-gu/sipjeong-dong/"
+          and cm_link.get("fee_meter_url") == "https://aptfee.hakgun.net/complex/A10023810/"
           and rm_link["links"] == CTA_EXPECT,
           {k: cm_link.get(k) for k in ("url", "region_url", "dong_url", "fee_meter_url")})
     cm2_link = ds.get_complex_metrics(kapt_code="A44080402")["complex"]
     check("M8 get_complex_metrics by kapt_code resolves id-based pSEO url (동진맨션 → gA44080402) + fee_meter_url",
           cm2_link.get("url") == f"{HAKGUN}/apt/{cm2_link['id']}/" and cm2_link["id"] == "gA44080402"
           and cm2_link.get("dong_url", "").endswith("/songjuk-dong/")
-          and cm2_link.get("fee_meter_url") == "https://apt-fee-meter.pages.dev/complex/A44080402/", cm2_link.get("fee_meter_url"))
+          and cm2_link.get("fee_meter_url") == "https://aptfee.hakgun.net/complex/A44080402/", cm2_link.get("fee_meter_url"))
     cm3_link = ds.get_complex_metrics(id="g41360-p001")["complex"]
     check("M9 dong-less presale complex gets url + region_url but no dong_url/fee_meter_url",
           cm3_link.get("url") == f"{HAKGUN}/apt/g41360-p001/"
@@ -979,14 +979,14 @@ def main():
     pm_link = ds.public_meta()
     check("M13 public meta (/v1/meta, kr-apt://meta) documents pseo deep-link counts, patterns and CTA",
           pm_link["pseo_links"]["counts"].get("pages_total") == 13721 and pm_link["pseo_links"]["cta"] == CTA_EXPECT
-          and pm_link["pseo_links"]["patterns"].get("complex") == "https://hakgun.pages.dev/apt/{complex_id}/")
+          and pm_link["pseo_links"]["patterns"].get("complex") == "https://hakgun.net/apt/{complex_id}/")
     kapt_in_ds = {it.get("kapt_code") for it in ds.items if it.get("kapt_code")}
-    check("M14 all 12,155 관리비미터 codes are real K-apt codes present in the dataset",
-          len(ds.pseo_fee_codes) == 12155 and ds.pseo_fee_codes.issubset(kapt_in_ds))
+    check("M14 all 12,158 관리비미터 codes are real K-apt codes present in the dataset",
+          len(ds.pseo_fee_codes) == 12158 and ds.pseo_fee_codes.issubset(kapt_in_ds))
     from kr_apt_mcp.schema import TOOLS as _TOOLS
     check("M15 tools/list outputSchema declares links + descriptions mention 학군 pSEO deep links / 리틀리",
           all("links" in t["outputSchema"]["properties"] for t in _TOOLS)
-          and all("hakgun.pages.dev" in t["description"] for t in _TOOLS)
+          and all("hakgun.net" in t["description"] for t in _TOOLS)
           and "litt.ly/cranbeldor" in _TOOLS[0]["description"])
     port7 = _free_port()
     base7 = f"http://127.0.0.1:{port7}"
@@ -1029,7 +1029,7 @@ def main():
           "Links" in oas3["components"]["schemas"]
           and all(k in oas3["components"]["schemas"]["ComplexCard"]["properties"] for k in ("url", "region_url", "dong_url", "fee_meter_url"))
           and "links" in oas3["components"]["schemas"]["SearchResponse"]["properties"]
-          and "hakgun.pages.dev/apt/{complex_id}/" in oas3["info"]["description"])
+          and "hakgun.net/apt/{complex_id}/" in oas3["info"]["description"])
 
     total_failed = len(FAILED)
     print(f"\n==== SUMMARY: {len(RESULTS) - total_failed}/{len(RESULTS)} passed, {total_failed} failed, {time.perf_counter() - t_all:.1f}s ====")

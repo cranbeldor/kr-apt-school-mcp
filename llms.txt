@@ -18,11 +18,11 @@
 - `list_regions` — GET `/v1/regions`
   List the 93 covered city/district regions (region_id, label, sido, complexes, `url` = exact 학군 region page, `dong_count`).
 
-## Companion pSEO deep links — 학군 (hakgun.pages.dev) ↔ MCP
+## Companion pSEO deep links — 학군 (hakgun.net) ↔ MCP
 
-Every tool response is pre-linked to the companion **학군** pSEO site (13,721 pages: 12,498 complex + 93 region + 1,129 dong + 1 directory, snapshot 2026-12-23) and **관리비미터** (12,155 complex pages), all free (0 KRW):
-- Complex card / `complex` object fields: `url` = `https://hakgun.pages.dev/apt/{complex_id}/`, `region_url` = `https://hakgun.pages.dev/region/{region_slug}/`, `dong_url` = `https://hakgun.pages.dev/region/{region_slug}/{dong_slug}/` (omitted for 205 presale/public-sale complexes without a dong), `fee_meter_url` = `https://apt-fee-meter.pages.dev/complex/{kapt_code}/` (present for the 12,155 covered complexes).
-- Every response carries top-level `links`: `hakgun` (https://hakgun.pages.dev/), `wizard` (https://hakgun.pages.dev/#recommendHero, 3-step recommendation wizard), `directory` (https://hakgun.pages.dev/region/), `fee_meter` (https://apt-fee-meter.pages.dev/), `littly` (https://litt.ly/cranbeldor).
+Every tool response is pre-linked to the companion **학군** pSEO site (13,721 pages: 12,498 complex + 93 region + 1,129 dong + 1 directory, snapshot 2026-12-23) and **관리비미터** (12,158 complex pages), all free (0 KRW):
+- Complex card / `complex` object fields: `url` = `https://hakgun.net/apt/{complex_id}/`, `region_url` = `https://hakgun.net/region/{region_slug}/`, `dong_url` = `https://hakgun.net/region/{region_slug}/{dong_slug}/` (omitted for 205 presale/public-sale complexes without a dong), `fee_meter_url` = `https://aptfee.hakgun.net/complex/{kapt_code}/` (present for the 12,158 covered complexes).
+- Every response carries top-level `links`: `hakgun` (https://hakgun.net/), `wizard` (https://hakgun.net/#recommendHero, 3-step recommendation wizard), `directory` (https://hakgun.net/region/), `fee_meter` (https://aptfee.hakgun.net/), `littly` (https://litt.ly/cranbeldor).
 - `query.region_url` is set when a region filter is used; `/v1/meta` → `pseo_links` documents counts, URL patterns and CTA links. The 학군 pSEO pages link back to this MCP/REST API and to 관리비미터/리틀리.
 
 ## Score definition (reference only, not a rating)

@@ -57,15 +57,15 @@ PROFILE_KEYS = ("infant", "elem", "mid", "high", "plan")
 
 # Companion-site CTA links embedded in every tool response (all free, 0 KRW).
 COMPANION_CTA = {
-    "hakgun": "https://hakgun.pages.dev/",
-    "wizard": "https://hakgun.pages.dev/#recommendHero",
-    "directory": "https://hakgun.pages.dev/region/",
-    "fee_meter": "https://apt-fee-meter.pages.dev/",
+    "hakgun": "https://hakgun.net/",
+    "wizard": "https://hakgun.net/#recommendHero",
+    "directory": "https://hakgun.net/region/",
+    "fee_meter": "https://aptfee.hakgun.net/",
     "littly": "https://litt.ly/cranbeldor",
 }
 PSEO_LINKS_NOTE = (
     "Every complex card carries precomputed deep links into the companion 학군 pSEO pages "
-    "(url = https://hakgun.pages.dev/apt/{complex_id}/, region_url, dong_url) and, when the complex has a "
+    "(url = https://hakgun.net/apt/{complex_id}/, region_url, dong_url) and, when the complex has a "
     "관리비미터 page, fee_meter_url. Top-level 'links' are CTA links for the 학군 recommendation wizard, "
     "관리비미터 and the 리틀리 store. All companion sites are free (0 KRW)."
 )
@@ -193,7 +193,7 @@ class Dataset:
         self.pseo_complexes: Dict[str, str] = (self.pseo or {}).get("complexes") or {}
         self.pseo_regions: Dict[str, dict] = (self.pseo or {}).get("regions") or {}
         _fee = (self.pseo or {}).get("fee_meter") or {}
-        self.pseo_fee_base: str = _fee.get("base_url") or "https://apt-fee-meter.pages.dev/complex/"
+        self.pseo_fee_base: str = _fee.get("base_url") or "https://aptfee.hakgun.net/complex/"
         self.pseo_fee_codes = set(_fee.get("kapt_codes") or [])
         self.pseo_cta: Dict[str, str] = {**COMPANION_CTA, **((self.pseo or {}).get("cta") or {})}
         self.regions: List[dict] = idx_doc.get("regions", [])
