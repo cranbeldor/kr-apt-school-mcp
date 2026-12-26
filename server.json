@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.cranbeldor/kr-apt-school-mcp",
-  "title": "Korea Apartment & School Data (Seoul · Gyeonggi · Incheon · Busan · Daegu · Daejeon · Gwangju · Ulsan · Sejong)",
+  "title": "Korea Apartment & School Data (12,498 Complexes, 9 Regions)",
   "description": "Read-only MCP server & REST API for 12,498 Korean apartments: prices, maintenance, schools.",
   "version": "1.2.1",
   "remotes": [
